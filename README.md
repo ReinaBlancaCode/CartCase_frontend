@@ -86,15 +86,12 @@ src/
 │   ├── ui/                   # Базовые UI компоненты
 │   │   ├── Button/
 │   │   ├── Input/
-│   │   ├── Card/
-│   │   ├── Dialog/
-│   │   ├── Badge/
-│   │   └── index.ts
+│   │   └── Card/
 │   ├── layout/              # Компоненты макетов
 │   │   ├── Header/
 │   │   ├── Footer/
-│   │   ├── Sidebar/
-│   │   └── Container/
+│   │   └── Sidebar/
+│   │  
 │   ├── cart/                # Компоненты корзины
 │   │   ├── CartItem/
 │   │   ├── CartSummary/
@@ -105,9 +102,11 @@ src/
 │   │   ├── ProductGrid/
 │   │   ├── ProductImage/
 │   │   └── ProductActions/
-│   └── promocodes/          # Компоненты промокодов
-│       ├── PromoInput/
-│       └── PromoBadge/
+│   ├── promocodes/          # Компоненты промокодов
+│   │   ├── PromoInput/
+│   │   └── PromoBadge/
+│   └───common/              # Loader
+│       └── Loader.tsx
 ├── pages/                    # Страницы приложения
 │   ├── CartPage/           # Страница корзины
 │   ├── CatalogPage/        # Страница каталога
@@ -117,41 +116,33 @@ src/
 │   ├── useCart.ts
 │   ├── useProducts.ts
 │   ├── usePromocode.ts
+│   ├── useModal.ts
 │   └── useToast.ts
 ├── services/                # Сервисы для работы с API
-│   ├── api/
-│   │   ├── client.ts      # HTTP клиент
-│   │   ├── cart.ts        # Методы работы с корзиной
-│   │   ├── products.ts    # Методы работы с товарами
-│   │   ├── orders.ts      # Методы оформления заказов
-│   │   └── promocodes.ts  # Методы работы с промокодами
-│   └── cache/
-│       └── redis.ts       # Работа с кэшем (симуляция)
-├── stores/                  # Хранилища состояния
-│   ├── cart.store.ts
-│   ├── ui.store.ts
-│   └── index.ts
+│   └─ api/
+│      ├── cart.service.ts        # Методы работы с корзиной
+│      ├── products.service.ts    # Методы работы с товарами
+│      ├── orders.service.s      # Методы оформления заказов
+│      └── promocodes.service.ts  # Методы работы с промокодами
 ├── types/                   # TypeScript типы
-│   ├── cart.types.ts
-│   ├── product.types.ts
-│   ├── api.types.ts
+│   ├── cart.ts
+│   ├── product.ts
+│   ├── api.ts
 │   └── index.ts
 ├── utils/                   # Вспомогательные функции
 │   ├── format.ts          # Форматирование данных
 │   ├── validation.ts      # Валидация
-│   ├── constants.ts       # Константы
-│   └── helpers.ts
+│   └── constants.ts       # Константы
+│  
 ├── styles/                  # Глобальные стили
-│   ├── globals.css
-│   ├── tailwind.css
-│   └── animations.css
+│   └── globals.css
+│ 
 ├── assets/                  # Статические ресурсы
 │   ├── images/
 │   ├── fonts/
 │   └── icons/
 ├── App.tsx                  # Главный компонент
-├── main.tsx                 # Точка входа
-└── routes.tsx               # Конфигурация маршрутов
+└── main.tsx                 # Точка входа
 ```
 
 ## UI/UX Особенности
@@ -175,7 +166,6 @@ src/
    - Кнопка "Оформить заказ"
 
 3. **Загрузка данных**
-   - Skeleton-экраны
    - Индикаторы загрузки
    - Состояние кнопок (disabled)
 
@@ -194,7 +184,7 @@ src/
 
 ### Базовый URL
 ```typescript
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 ```
 
 ### Основные эндпоинты
@@ -240,7 +230,7 @@ await cartApi.applyPromoCode('PROMO10');
 
 ```env
 # Базовый URL API
-VITE_API_URL=http://localhost:8000/api
+VITE_API_URL=http://localhost: 3000/api
 ```
 
 ##  Тестирование
@@ -249,11 +239,7 @@ VITE_API_URL=http://localhost:8000/api
 ```bash
 # Запуск тестов
 npm run test
-# или
-npm run test:watch
 
-# Покрытие кода
-npm run test:coverage
 ```
 
 ### E2E тестирование
@@ -285,8 +271,6 @@ npm run test:e2e
 
 ### Валидация данных
 - Валидация промокодов (10 символов, латиница/цифры)
-- Проверка диапазона количеств товаров
-- Защита от XSS-инъекций
 
 ### Защита API
 - Обработка ошибок сети
