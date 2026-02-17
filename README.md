@@ -1,93 +1,309 @@
-# Frontend
+# CartCase - Сервис корзины для e-commerce платформы
 
+## О проекте
 
+**CartCase Frontend** - это пользовательский интерфейс для сервиса корзины e-commerce платформы. Приложение предоставляет интуитивно понятный интерфейс для управления корзиной: добавления товаров, применения промокодов, оформления заказов и просмотра каталога товаров.
 
-## Getting started
+### Ключевые особенности
+-  Полное управление корзиной покупок
+-  Современный адаптивный дизайн
+-  Быстрая загрузка и отзывчивый интерфейс
+-  Реальное время обновления данных
+-  Полная поддержка мобильных устройств
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Быстрый старт
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### Предварительные требования
+- Node.js 18+ 
+- npm 9+
 
-## Add your files
+### Установка и запуск
+```bash
+# Клонирование репозитория
+git clone <repository-url>
+cd cartcase-frontend
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+# Установка зависимостей
+npm install
+
+# Запуск в режиме разработки
+npm run dev
+
+# Приложение будет доступно по адресу:
+# http://localhost:3000
+```
+
+### Сборка для production
+```bash
+# Сборка проекта
+npm run build
+# или
+yarn build
+# или
+pnpm build
+
+# Просмотр сборки
+npm run preview
+# или
+yarn preview
+# или
+pnpm preview
+```
+
+## Технологический стек
+
+### Основные технологии
+- **React 18** - Библиотека для построения пользовательских интерфейсов
+- **TypeScript 5** - Статическая типизация
+- **SCSS Modules** - Модульная система стилей
+- **Vite 5** - Сборщик и dev-сервер
+- **Zod** - Валидации данных
+
+### Роутинг
+- **React Router v7** - Маршрутизация
+
+### Управление состоянием
+- **Redux Toolkit** - Клиентское состояние (опционально)
+
+### HTTP клиент
+- **Axios**
+
+### Тестирование
+- **Vitest** / **Jest** - Unit тестирование
+- **Cypress**  - E2E тестирование
+
+### Инструменты разработки
+- **ESLint** - Линтинг кода
+- **Prettier** - Форматирование кода
+- **Husky** - Git hooks
+- **Commitlint** - Валидация коммитов
+
+## Структура проекта (примерная)
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.pointpulse.ru/l1/cartcase/frontend.git
-git branch -M main
-git push -uf origin main
+src/
+├── components/                 # React компоненты
+│   ├── ui/                   # Базовые UI компоненты
+│   │   ├── Button/
+│   │   ├── Input/
+│   │   └── Card/
+│   ├── layout/              # Компоненты макетов
+│   │   ├── Header/
+│   │   ├── Footer/
+│   │   └── Sidebar/
+│   │  
+│   ├── cart/                # Компоненты корзины
+│   │   ├── CartItem/
+│   │   ├── CartSummary/
+│   │   ├── CartEmptyState/
+│   │   └── CartActions/
+│   ├── products/            # Компоненты товаров
+│   │   ├── ProductCard/
+│   │   ├── ProductGrid/
+│   │   ├── ProductImage/
+│   │   └── ProductActions/
+│   ├── promocodes/          # Компоненты промокодов
+│   │   ├── PromoInput/
+│   │   └── PromoBadge/
+│   └───common/              # Loader
+│       └── Loader.tsx
+├── pages/                    # Страницы приложения
+│   ├── CartPage/           # Страница корзины
+│   ├── CatalogPage/        # Страница каталога
+│   ├── ProductPage/        # Детальная страница товара
+│   └── NotFoundPage/       # 404 страница
+├── hooks/                   # Кастомные React хуки
+│   ├── useCart.ts
+│   ├── useProducts.ts
+│   ├── usePromocode.ts
+│   ├── useModal.ts
+│   └── useToast.ts
+├── services/                # Сервисы для работы с API
+│   └─ api/
+│      ├── cart.service.ts        # Методы работы с корзиной
+│      ├── products.service.ts    # Методы работы с товарами
+│      ├── orders.service.s      # Методы оформления заказов
+│      └── promocodes.service.ts  # Методы работы с промокодами
+├── types/                   # TypeScript типы
+│   ├── cart.ts
+│   ├── product.ts
+│   ├── api.ts
+│   └── index.ts
+├── utils/                   # Вспомогательные функции
+│   ├── format.ts          # Форматирование данных
+│   ├── validation.ts      # Валидация
+│   └── constants.ts       # Константы
+│  
+├── styles/                  # Глобальные стили
+│   └── globals.css
+│ 
+├── assets/                  # Статические ресурсы
+│   ├── images/
+│   ├── fonts/
+│   └── icons/
+├── App.tsx                  # Главный компонент
+└── main.tsx                 # Точка входа
 ```
 
-## Integrate with your tools
+## UI/UX Особенности
 
-- [ ] [Set up project integrations](https://gitlab.pointpulse.ru/l1/cartcase/frontend/-/settings/integrations)
+### Адаптивный дизайн
+- **Десктоп**: 1280px - 1920px
+- **Планшеты**: 768px - 1279px
+- **Мобильные**: до 767px
 
-## Collaborate with your team
+### Состояния интерфейса
+1. **Корзина пуста**
+   - Сообщение "Ваша корзина пуста"
+   - Кнопка "Перейти в каталог"
+   - Иллюстрация пустой корзины
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+2. **Корзина с товарами**
+   - Список товаров с карточками
+   - Интерактивные счетчики количества
+   - Блок промокода
+   - Итоговый расчет
+   - Кнопка "Оформить заказ"
 
-## Test and Deploy
+3. **Загрузка данных**
+   - Индикаторы загрузки
+   - Состояние кнопок (disabled)
 
-Use the built-in continuous integration in GitLab.
+4. **Ошибки**
+   - Валидация промокодов
+   - Ошибки сети
+   - Недостаточное количество товаров
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### Интерактивные элементы
+- **Кнопки**: Все состояния (default, hover, active, disabled)
+- **Инпуты**: Валидация в реальном времени
+- **Счетчики**: Ограничение по остаткам
+- **Уведомления**: Toast-уведомления о действиях
 
-***
+##  Интеграция с Backend API
 
-# Editing this README
+### Базовый URL
+```typescript
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### Основные эндпоинты
+```typescript
+// Корзина
+GET    /cart              // Получить корзину
+POST   /cart/items        // Добавить товар
+PUT    /cart/items/{id}   // Изменить количество
+DELETE /cart/items/{id}   // Удалить товар
+DELETE /cart              // Очистить корзину
 
-## Suggestions for a good README
+// Промокоды
+POST   /cart/promo        // Применить промокод
+DELETE /cart/promo        // Удалить промокод
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+// Товары
+GET    /products          // Получить каталог
+GET    /products/{id}     // Получить товар
 
-## Name
-Choose a self-explaining name for your project.
+// Заказы
+POST   /orders            // Оформить заказ
+```
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### Примеры использования
+```typescript
+// Работа с корзиной
+import { cartApi } from '@/services/api/cart';
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+// Добавить товар
+await cartApi.addItem({ productId: 1, quantity: 1 });
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+// Получить корзину
+const cart = await cartApi.getCart();
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+// Применить промокод
+await cartApi.applyPromoCode('PROMO10');
+```
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## Конфигурация
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Переменные окружения
+Создайте файл `.env` в корне проекта:
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+```env
+# Базовый URL API
+VITE_API_URL=http://localhost: 3000/api
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+##  Тестирование
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Unit тесты
+```bash
+# Запуск тестов
+npm run test
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+```
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### E2E тестирование
+```bash
+# Запуск Cypress
+npm run cypress:open
 
-## License
-For open source projects, say how it is licensed.
+# Запуск Playwright
+npm run test:e2e
+```
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## Поддержка браузеров
+
+Приложение поддерживает современные браузеры:
+- **Google Chrome** 129+
+- **Mozilla Firefox** 118+
+- **Safari** 16+
+- **Microsoft Edge** 129+
+- **Yandex.Browser** 22+
+
+## Производительность
+
+### Оптимизации
+- **Code splitting**: Разделение кода по маршрутам
+- **Lazy loading**: Ленивая загрузка компонентов
+- **Image optimization**: Оптимизация изображений
+
+## Безопасность
+
+### Валидация данных
+- Валидация промокодов (10 символов, латиница/цифры)
+
+### Защита API
+- Обработка ошибок сети
+
+### Code style
+```bash
+# Проверка линтером
+npm run lint
+
+# Автоисправление ошибок
+npm run lint:fix
+
+# Форматирование кода
+npm run format
+```
+
+### Коммиты
+Используйте Conventional Commits:
+- `feat:` Новая функциональность
+- `fix:` Исправление бага
+- `docs:` Изменение документации
+- `style:` Форматирование кода
+- `refactor:` Рефакторинг кода
+- `test:` Добавление тестов
+- `chore:` Обновление зависимостей
+
+
+## Полезные ссылки
+
+- [Figma макеты](https://www.figma.com/design/FvE9egbcz28iAdtthmQjIZ/CartCase?node-id=7-4&p=f&t=yczOgu6jf8Hl9uDi-0)
+
+### Планируется
+- [ ] Темная тема
+- [ ] История заказов
+- [ ] Система рекомендаций
+- [ ] Интеграция с платежными системами
