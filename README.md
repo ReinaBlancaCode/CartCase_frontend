@@ -230,7 +230,7 @@ await cartApi.applyPromoCode('PROMO10');
 
 ```env
 # Базовый URL API
-VITE_API_URL=http://localhost: 3000/api
+VITE_API_URL=http://localhost: 8000/api
 ```
 
 ##  Тестирование
