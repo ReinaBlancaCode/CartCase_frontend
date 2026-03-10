@@ -1,9 +1,11 @@
+import { Header } from "./components/layout/Header/Header";
+
 function App() {
   return (
     <div className="p-5">
-      <h1>
-        CartCase
-      </h1>
+      <Header />
+      {/* Роутинг */}
+      {/* Футер */}
     </div>
   );
 }
