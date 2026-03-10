@@ -1,9 +1,10 @@
+
+import { CatalogPage } from "./pages/CatalogPage/CatalogPage";
+
 function App() {
   return (
     <div className="p-5">
-      <h1>
-        CartCase
-      </h1>
+      <CatalogPage />
     </div>
   );
 }
