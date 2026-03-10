@@ -1,0 +1,82 @@
+.header {
+  padding: 36px 0;
+  width: 100%;
+}
+.header__wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.header__btn-burger {
+  padding: 0;
+  border: none;
+  background-color: inherit;
+  cursor: pointer;
+}
+.header__center-block {
+  display: flex;
+  justify-content: space-between;
+  gap: 52px;
+}
+@media (max-width: 1023px) {
+  .header__center-block {
+    gap: 24px;
+  }
+}
+.header__buttons-block {
+  display: flex;
+  gap: 32px;
+}
+.header__input.custom-input {
+  width: 480px;
+}
+@media (max-width: 1023px) {
+  .header__input.custom-input {
+    width: 329px;
+  }
+}
+@media (max-width: 767px) {
+  .header__input.custom-input {
+    width: 343px;
+  }
+}
+.header__logo {
+  width: 155px;
+  height: 32px;
+  color: #202020;
+}
+@media (max-width: 1023px) {
+  .header__logo {
+    width: 134px;
+  }
+}
+@media (max-width: 767px) {
+  .header__logo {
+    display: none;
+  }
+}
+.header__logo:hover {
+  color: #E8D105;
+}
+.header__icon-search {
+  color: #999999;
+}
+.header__icon-like {
+  color: #202020;
+}
+.header__icon-like:hover {
+  color: #E8D105;
+}
+.header__icon-basket {
+  color: #202020;
+}
+.header__icon-basket:hover {
+  color: #E8D105;
+}
+.header__icon-user {
+  color: #202020;
+}
+.header__icon-user:hover {
+  color: #E8D105;
+}/*# sourceMappingURL=Header.css.map */
