@@ -1,5 +1,36 @@
-.filters {
-  max-width: 268px;
+.filters__iconWrapper {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.filters__iconWrapper--open .filters__icon,
+.filters__iconWrapper--open .filters__title {
+  color: #E8D105;
+}
+.filters__icon {
+  color: #202020;
+  cursor: pointer;
+  width: 24px;
+  height: 18px;
+}
+.filters__btn {
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.filters__title {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 27px;
+  color: #202020;
+  margin: 0;
+}
+@media (max-width: 1023px) {
+  .filters__title {
+    font-size: 16px;
+  }
 }
 .filters__list {
   margin: 0;
@@ -9,35 +40,11 @@
   gap: 24px;
   flex-direction: column;
 }
-.filters__iconWrapper {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  cursor: pointer;
-  margin-bottom: 32px;
-}
-.filters__iconWrapper:active .filters__icon,
-.filters__iconWrapper:active .filters__title {
-  color: #E8D105;
-}
-.filters__icon {
-  color: #202020;
-}
-.filters__title {
-  font-weight: 600;
-  font-size: 20px;
-  line-height: 27px;
-  color: #202020;
-  margin: 0;
-}
-.filters__btn {
-  border: none;
-  background-color: transparent;
-}
 .filters__label {
   font-size: 20px;
-  font-weight: 600;
   display: block;
+}
+.filters__label--price {
   margin-bottom: 12px;
 }
 .filters__priceRange {
@@ -48,6 +55,29 @@
   display: flex;
   gap: 12px;
   align-items: center;
+}
+@media (max-width: 1023px) {
+  .filters__priceLabelFrom, .filters__priceLabelTo {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .filters__priceLabelFrom, .filters__priceLabelTo {
+    display: block;
+  }
+}
+.filters__stripe {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .filters__stripe {
+    display: block;
+  }
+}
+@media (max-width: 767px) {
+  .filters__stripe {
+    display: none;
+  }
 }
 .filters__priceField {
   border: none;
@@ -64,7 +94,7 @@
   width: 68px;
 }
 .filters__switch {
-  display: inline-block;
+  display: flex;
 }
 .filters__checkbox {
   position: absolute;
@@ -77,13 +107,20 @@
 }
 .filters__labelSwitch {
   font-size: 20px;
-  font-weight: 600;
   display: inline-block;
   position: relative;
-  padding-right: 74px;
-  padding-bottom: 8px;
   cursor: pointer;
-  min-width: 160px;
+  width: 100%;
+}
+@media (max-width: 1023px) {
+  .filters__labelSwitch {
+    font-size: 16px;
+  }
+}
+@media (max-width: 767px) {
+  .filters__labelSwitch {
+    font-size: 20px;
+  }
 }
 .filters__labelSwitch::before {
   content: "";
@@ -114,79 +151,4 @@
 }
 .filters__checkbox:checked + .filters__labelSwitch::after {
   transform: translateX(24px);
-}
-.filters__accordion {
-  list-style: none;
-  width: 100%;
-  gap: 24px;
-  display: flex;
-  flex-direction: column;
-}
-.filters__sublist {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-.filters__accordBtn {
-  display: flex;
-  margin: 0;
-  justify-content: space-between;
-  align-items: center;
-  border: none;
-  background-color: transparent;
-  cursor: pointer;
-  width: 100%;
-  margin-bottom: 16px;
-}
-.filters__arrow {
-  margin-left: 20px;
-  display: block;
-  flex-shrink: 0;
-}
-.filters__collapse {
-  overflow: hidden;
-  max-height: 0;
-  transition: max-height 0.3s ease;
-}
-.filters__collapse.open {
-  max-height: 158px;
-}
-.filters__checkboxLabel {
-  display: flex;
-  align-items: center;
-  padding: 0 0 0 34px;
-  gap: 10px;
-  font-size: 16px;
-  line-height: 22.4px;
-  position: relative;
-  cursor: pointer;
-  transition: opacity ease-in 0.3s;
-}
-.filters__checkboxLabel::before {
-  content: "";
-  height: 20px;
-  width: 20px;
-  position: absolute;
-  border: 1px solid #999999;
-  border-radius: 3px;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  transition: border-color ease-in 0.3s, background-color ease-in 0.3s;
-}
-.filters__checkboxIcon {
-  position: absolute;
-  left: 2px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 17px;
-  height: 17px;
-  display: none;
-  z-index: 2;
-}
-.filters__checkbox:checked + .filters__checkboxLabel .filters__checkboxIcon {
-  display: block;
 }/*# sourceMappingURL=Filters.module.css.map */
