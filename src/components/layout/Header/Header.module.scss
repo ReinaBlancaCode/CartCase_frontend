@@ -7,11 +7,6 @@
 
   @include vp-767 {
     padding: 17px 0;
-
-    .container {
-      padding: 0 24px;
-    }
-
     position: fixed;
     bottom: 0;
     left: 0;
@@ -32,14 +27,14 @@
     }
   }
 
-  &__btn-burger {
+  &__btnBurger {
     padding: 0;
     border: none;
     background-color: inherit;
     cursor: pointer;
   }
 
-  &__center-block {
+  &__centerBlock {
     display: flex;
     justify-content: space-between;
     gap: 52px;
@@ -53,7 +48,7 @@
     }
   }
 
-  &__buttons-block {
+  &__buttonsBlock {
     display: flex;
     gap: 32px;
     justify-content: center;
@@ -67,7 +62,7 @@
     }
   }
 
-  &__input.custom-input {
+  &__input {
     width: 480px;
 
     @include vp-1023 {
@@ -84,7 +79,7 @@
     align-items: center;
     justify-content: center;
 
-    &:has(.header__icon-search) {
+    &:has(&__iconSearch) {
       display: none;
 
       @include vp-767 {
@@ -112,11 +107,11 @@
     }
   }
 
-  &__icon-search-input {
+  &__iconSearchInput {
     color: $text-secondary;
   }
 
-  &__icon-search {
+  &__iconSearch {
     color: $text;
 
     &:hover {
@@ -124,9 +119,9 @@
     }
   }
 
-  &__icon-like,
-  &__icon-user,
-  &__icon-basket {
+  &__iconLike,
+  &__iconUser,
+  &__iconBasket {
     color: $text;
 
     &:hover {

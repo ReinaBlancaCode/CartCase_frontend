@@ -1,7 +1,5 @@
-import "./Header.scss";
+import styles from '@/components/layout/Header/Header.module.scss';
 
-import "../../../styles/globals/_container.scss";
-import "../../../components/ui/Input/Input.scss";
 //странный импорт - можно обойтись без дополнительного импорта
 // сейчас сложно отследить - какие именно стили надо подклчать в компонент
 
@@ -23,18 +21,23 @@ export const Header = () => {
   const [search, setSearch] = useState("");
 
   return (
-    <header className="header">
-      <div className="container">
-        <div className="header__wrapper">
+    <header className={styles.header}>
+      <div className={styles.container}>
+        <div className={styles.header__wrapper}>
           {/* лого */}
-          <IconLogo width={155} height={32} className="header__logo" />
+          <IconLogo
+            width={155}
+            height={32}
+            className={styles.header__logo}
+          />
+
           {/* инпут + меню */}
-          <div className="header__center-block">
-            <button type="button" className="header__btn-burger">
+          <div className={styles.header__centerBlock}>
+            <button type="button" className={styles.header__btnBurger}>
               <IconBurgerMenu
                 width={32}
                 height={30}
-                className="header__icon-burger"
+                className={styles.header__iconBurger}
               />
             </button>
 
@@ -43,57 +46,67 @@ export const Header = () => {
               type="search"
               value={search}
               onChange={setSearch}
-              className="header__input"
+              className={styles.header__input}
               icon={
                 <IconSearch
                   width={24}
                   height={24}
-                  className="header__icon-search-input"
+                  className={styles.header__iconSearchInput}
                 />
               }
             />
           </div>
+
           {/* иконки */}
-          <div className="header__buttons-block">
+          <div className={styles.header__buttonsBlock}>
             <a
-              className="header__link"
+              className={styles.header__link}
               href="#"
               aria-label="Перейти на страницу Поиск"
             >
               <IconSearch
                 width={32}
                 height={32}
-                className="header__icon-search"
+                className={styles.header__iconSearch}
               />
             </a>
             <a
-              className="header__link"
+              className={styles.header__link}
               href="#"
               aria-label="Перейти на страницу Избранное"
             >
-              <IconLike width={24} height={24} className="header__icon-like" />
+              <IconLike
+                width={24}
+                height={24}
+                className={styles.header__iconLike}
+              />
             </a>
             <a
-              className="header__link"
+              className={styles.header__link}
               href="#"
               aria-label="Перейти на страницу В корзине"
             >
               <IconBasket
                 width={24}
                 height={24}
-                className="header__icon-basket"
+                className={styles.header__iconBasket}
               />
             </a>
             <a
-              className="header__link"
+              className={styles.header__link}
               href="#"
               aria-label="Перейти на страницу Личный кабинет"
             >
-              <IconUser width={24} height={24} className="header__icon-user" />
+              <IconUser
+                width={24}
+                height={24}
+                className={styles.header__iconUser}
+              />
             </a>
           </div>
         </div>
       </div>
     </header>
+
   );
 };

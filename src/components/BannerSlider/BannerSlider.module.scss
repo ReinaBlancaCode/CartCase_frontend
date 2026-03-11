@@ -1,19 +1,22 @@
+@use "../../styles/globals/mixins" as *;
+@use "../../styles/globals/variables" as *;
+
 .embla {
   max-width: 100%;
   margin: 0 auto;
-  
+
   --slide-height: 340px;
   --slide-spacing: 32px;
-  --slide-size: 70%;         
-  
+  --slide-size: 70%;
+
   position: relative;
 
-  @media (max-width: 1024px) {
+  @include vp-1023 {
     --slide-height: 236px;
     --slide-spacing: 24px;
   }
 
-  @media (max-width: 768px) {
+  @include vp-767 {
     --slide-height: 180px;
     --slide-spacing: 16px;
   }

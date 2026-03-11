@@ -10,8 +10,10 @@ function App() {
     <div className="p-5">
       <Header />
       <EmblaCarousel slides={[
-        { id: 1, image: '/banner1.webp' },
-        { id: 2, image: '/banner2.webp' }
+        { id: 1, image: '/src/assets/images/image1-banner.webp' },
+        { id: 2, image: '/src/assets/images/image2-banner.webp' },
+        { id: 3, image: '/src/assets/images/image3-banner.webp' }
+
       ]} />
       <CatalogPage />
       {/* Роутинг */}
