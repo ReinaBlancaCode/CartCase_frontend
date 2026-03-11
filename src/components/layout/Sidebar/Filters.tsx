@@ -1,5 +1,4 @@
 import styles from './Filters.module.scss';
-// import SvgFilter from "../../../assets/icons/icon-filter.svg?react"
 import '../../../styles/globals/_container.scss';
 import clsx from 'clsx';
 import { Accordion } from './Accordion';

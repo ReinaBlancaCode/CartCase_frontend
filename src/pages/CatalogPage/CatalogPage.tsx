@@ -22,7 +22,9 @@ export const CatalogPage = () => {
                     { id: 3, image: '/src/assets/images/image3-banner.webp' }
                 ]}
             />
-            <FiltersButton onClick={toggleFilters} />
+            <FiltersButton
+                isOpen={isFiltersOpen}
+                onClick={toggleFilters} />
             <aside className={clsx(styles.filtersSidebar, {
                 [styles['filtersSidebar--open']]: isFiltersOpen
             })}>

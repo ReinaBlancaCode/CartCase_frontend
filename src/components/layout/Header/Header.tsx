@@ -22,7 +22,7 @@ export const Header = () => {
 
   return (
     <header className={styles.header}>
-      <div className={styles.container}>
+      <div className='container'>
         <div className={styles.header__wrapper}>
           {/* лого */}
           <IconLogo
