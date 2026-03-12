@@ -1,5 +1,12 @@
+import { CustomInput } from "@/components/ui/Input/Input";
+import { useState } from "react";
+import IconLogo from "../../../assets/icons/icon-logo-descktop.svg?react";
+import IconBurgerMenu from "../../../assets/icons/icon-burger-menu.svg?react";
+import IconLike from "../../../assets/icons/icon-like.svg?react";
+import IconBasket from "../../../assets/icons/icon-basket.svg?react";
+import IconUser from "../../../assets/icons/icon-user.svg?react";
+import IconSearch from "../../../assets/icons/icon-search.svg?react";
 import styles from '@/components/layout/Header/Header.module.scss';
-
 //странный импорт - можно обойтись без дополнительного импорта
 // сейчас сложно отследить - какие именно стили надо подклчать в компонент
 
@@ -8,14 +15,6 @@ import styles from '@/components/layout/Header/Header.module.scss';
 // -что за global.css?
 // -что за index.scss?
 
-import IconLogo from "../../../assets/icons/icon-logo-descktop.svg?react";
-import IconBurgerMenu from "../../../assets/icons/icon-burger-menu.svg?react";
-import IconLike from "../../../assets/icons/icon-like.svg?react";
-import IconBasket from "../../../assets/icons/icon-basket.svg?react";
-import IconUser from "../../../assets/icons/icon-user.svg?react";
-import IconSearch from "../../../assets/icons/icon-search.svg?react";
-import { CustomInput } from "@/components/ui/Input/Input";
-import { useState } from "react";
 
 export const Header = () => {
   const [search, setSearch] = useState("");
