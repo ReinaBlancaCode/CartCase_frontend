@@ -5,7 +5,7 @@ import { useState } from "react";
 import styles from './CatalogPage.module.scss';
 import EmblaCarousel from "@/components/BannerSlider/BannerSlider";
 
-export const CatalogPage = () => {
+ const CatalogPage = () => {
     const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
     const toggleFilters = () => {
@@ -35,3 +35,4 @@ export const CatalogPage = () => {
     )
 
 }
+export default CatalogPage;

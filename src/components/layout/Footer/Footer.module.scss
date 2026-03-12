@@ -1,0 +1,76 @@
+@use '../../../styles/globals/variables' as *;
+@use "../../../styles/globals/mixins" as *;
+
+.footer {
+    @include vp-767 {
+        display: none;
+    }
+
+    &__wrapper {
+        padding: 32px 56px;
+        display: flex;
+    }
+
+    &__content {
+        max-width: 226px;
+        margin-right: auto;
+    }
+
+    &__logo {
+        margin-bottom: 24px;
+        width: 155px;
+        height: 32px;
+    }
+
+    &__socialText {
+        margin: 0 0 20px 0;
+        font-weight: 400;
+        font-size: 16px;
+        color: $text;
+    }
+
+    &__socialList {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 24px;
+    }
+
+    &__links {
+        display: flex;
+        gap: 32px;
+    }
+
+    &__columnTitle {
+        margin: 0 0 16px 0;
+        font-weight: 600;
+        font-size: 20px;
+
+        @include vp-1023 {
+            font-size: 16px;
+            margin: 0 0 12px 0;
+        }
+    }
+
+    &__columnList {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        @include vp-1023 {
+            gap: 4px;
+        }
+    }
+
+    &__columnLink {
+        font-weight: 400;
+        font-size: 16px;
+        color: $text;
+        cursor: pointer;
+        text-decoration: none;
+    }
+}
