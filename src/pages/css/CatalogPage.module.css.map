@@ -1,1 +1,0 @@
-{"version":3,"sources":["../CatalogPage/CatalogPage.module.scss","CatalogPage.module.css","../../styles/globals/_mixins.scss"],"names":[],"mappings":"AAIA;EAEI,2BAAA;EACA,+BAAA;EACA,eAAA;EACA,MAAA;EACA,OAAA;EACA,YAAA;EACE,YAAA;EACF,aAAA;EACA,iBAAA;ACJJ;ADMI;EACI,6BAAA;ACJR;ACVE;EFCF;IAiBQ,gBAAA;ECJN;AACF;ACTE;EFLF;IAqBQ,eAAA;ECHN;AACF","file":"CatalogPage.module.css"}

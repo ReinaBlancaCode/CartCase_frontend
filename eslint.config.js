@@ -26,6 +26,38 @@ export default defineConfig([
         'warn',
         { allowConstantExport: true },
       ],
+      // Запрещаем импорт CSS файлов (кроме модулей)
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['*.css', '!*.module.css'],
+              message: 'Используйте SCSS модули (.module.scss) вместо CSS файлов. Импортируйте через import styles from "./Component.module.scss"',
+            },
+            {
+              group: ['*.scss', '!*.module.scss'],
+              message: 'Используйте SCSS модули (.module.scss) с префиксом "module". Обычные .scss файлы только для глобальных стилей в src/styles/',
+            },
+          ],
+        },
+      ],
+      // Предупреждаем о возможных проблемах с путями
+      'import/no-unresolved': 'off', // отключаем, так как у нас алиасы
+    },
+    settings: {
+      'import/resolver': {
+        typescript: {
+          alwaysTryTypes: true,
+          project: './tsconfig.json',
+        },
+      },
+    },
+  },
+   {
+    files: ['src/main.tsx'],
+    rules: {
+      'no-restricted-imports': 'off', // Отключаем правило для main.tsx
     },
   },
   ...pluginQuery.configs['flat/recommended'],

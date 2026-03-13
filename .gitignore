@@ -1,1 +1,6 @@
 node_modules
+# Ignore compiled CSS files
+*.css
+*.css.map
+!*.module.css
+!*.module.css.map
