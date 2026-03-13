@@ -5,6 +5,7 @@ import { useState } from "react";
 import styles from './CatalogPage.module.scss';
 import EmblaCarousel from "@/components/BannerSlider/BannerSlider";
 
+
  const CatalogPage = () => {
     const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
@@ -30,7 +31,7 @@ import EmblaCarousel from "@/components/BannerSlider/BannerSlider";
             })}>
                 <Filters />
             </aside>
-        </>
+                   </>
 
     )
 
