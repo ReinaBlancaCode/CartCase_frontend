@@ -7,7 +7,7 @@
     "price": { "new": 11540 , "old": 15300 , "currency": "₽" },
     "rating": 4.8,
     "reviewsCount": 326,
-    "stock": 1576,
+    "stock": 0,
     "manufacturerCountry": "Италия",
     "deliveryDays": "3-5 дней",
     "thumbnail": "/images/products/italica/1.png",
@@ -21,7 +21,7 @@
     "descriptionShort": "Гурманский аромат с нотами миндаля и ванили.",
     "descriptionFull": "Casamorati Italica — насыщенный гурманский аромат с мягкими миндальными и сливочными аккордами. Композиция постепенно раскрывается карамельными оттенками, ванилью и теплыми древесными нотами. Аромат создает атмосферу уюта и роскоши, оставляя стойкий, глубокий и элегантный шлейф.",
     "isAvailable": true,
-    "isDiscounted": true,
+    "isDiscounted": false,
   "discountNumber":-60
   },
   {

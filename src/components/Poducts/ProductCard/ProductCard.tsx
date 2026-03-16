@@ -107,7 +107,8 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
                         : `${product.stock} в наличии`
                     }
                 </p>
-                <CustomButton
+                        </div>
+                            <CustomButton
                     text={isOutOfStock ? "Нет в наличии" : "Добавить"}
                     variant={isOutOfStock ? "not-available" : "add"}
                     disabled={isOutOfStock}
@@ -116,7 +117,6 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
                         isFiltersOpen && styles['productCard__button--filtersOpen']
                     )}
                 />
-            </div>
         </div>
     )
 }
