@@ -1,0 +1,143 @@
+@use "../../../styles//globals/variables.scss" as *;
+
+
+.productCard {
+        height: 100%;
+    width: 268px;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    justify-content: space-around;
+
+
+    &--outOfStock {
+        opacity: 0.7;
+    }
+
+ // При открытых фильтрах - уменьшаем ширину
+    &--filtersOpen {
+        width: 190px;
+    }
+
+
+//Оверлей
+    &__outOfStockOverlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        pointer-events: none;
+        border-radius: inherit;
+    }
+
+
+
+    &__img {
+        background-color: #d3e190;
+        border-radius: 16px;
+        width: 268px;
+        height: 190px;
+        margin-bottom: 20px;
+        position: relative;
+         &--filtersOpen {
+            width: 190px;
+            height: 190px; 
+        }
+    }
+
+    &__likeSvg {
+        position: absolute;
+        right: 8px;
+        top: 8px;
+        width: 21px;
+        height: 18px;
+        cursor: pointer;
+    }
+
+    &__discount {
+        border-radius: 0 20px 20px 0;
+        padding: 4px 12px 4px 4px;
+        width: 47px;
+        height: 24px;
+        background-color: $bage;
+        position: absolute;
+        bottom: 18px;
+    }
+
+    &__discountText {
+        color: $base;
+        font-size: 12px;
+    }
+
+    &__price {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    &__priceOld {
+        &--grey {
+            font-weight: 500;
+            color: $text-secondary;
+            text-decoration: line-through;
+        }
+    }
+
+    &__number,
+    &__currency {
+        font-weight: 600;
+        font-size: 20px;
+    }
+
+    &__subtitle{
+        margin-bottom: 12px;
+    }
+    &__title {
+        margin: 0 0 4px 0;
+        font-weight: 600;
+        font-size: 16px;
+    }
+
+    &__text {
+        margin: 0 0 12px 0;
+        font-size: 16px;
+        color: $text-secondary;
+    }
+
+    &__rating {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 4px;
+    }
+
+    &__starsWrapper {
+        display: flex;
+        gap: 3px;
+    }
+
+    &__assessment {
+        display: flex;
+        gap: 2px;
+        color: $text-secondary;
+        font-size: 16px;
+    }
+
+    &__availability {
+        margin: 0 0 20px 0;
+        color: $text-secondary;
+        font-size: 16px;
+    }
+
+    &__button {
+          width: 268px;
+        &--filtersOpen {
+        width: 190px;
+    }
+    }
+}

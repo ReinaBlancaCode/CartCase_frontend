@@ -1,0 +1,122 @@
+import { Product } from '@/types/product';
+import styles from './ProductCard.module.scss';
+import IconStar from '../../../assets/icons/Icon-star-grey.svg?react'
+import clsx from 'clsx';
+import { CustomButton } from '@/components/ui/button/Button';
+import IconLike from "../../../assets/icons/icon-like.svg?react";
+
+
+interface ProductCardProps {
+    product: Product;
+    isFiltersOpen?: boolean;
+}
+
+export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
+    const isOutOfStock = product.stock === 0;
+
+    return (
+        <div className={clsx(
+            styles.productCard,
+            isOutOfStock && styles['productCard--outOfStock'],
+            isFiltersOpen && styles['productCard--filtersOpen']
+        )}>
+
+            {/* Оверлей "Нет в наличии"*/}
+            {isOutOfStock && (
+                <div className={styles.productCard__outOfStockOverlay}>
+
+                </div>
+            )}
+
+            {/* сейчас div, но потом будет img */}
+            <div className={clsx(
+                styles.productCard__img,
+                isFiltersOpen && styles['productCard__img--filtersOpen']
+            )} >
+                <IconLike
+                    width={21}
+                    height={18}
+                    className={styles.productCard__likeSvg}
+                />
+                {product.isDiscounted
+                    && (<div className={styles.productCard__discount}>
+
+                        <span className={styles.productCard__discountText}>
+                            {product.discountNumber}%
+                        </span>
+
+                    </div>)}
+            </div>
+
+            <div className={styles.productCard__info}>
+                <div className={styles.productCard__price}>
+                    <span className={styles.productCard__priceNew}>
+                        <span className={styles.productCard__number}>
+                            {product.price.new.toLocaleString('ru-RU')}
+                        </span>
+                        <span className={styles.productCard__currency}>
+                            {product.price.currency}
+                        </span>
+                    </span>
+                    {product.price.old ? (
+                        <span className={clsx(
+                            styles.productCard__priceOld,
+                            styles['productCard__priceOld--grey']
+                        )}>
+                            <span className={styles.productCard__number}>
+                                {product.price.old.toLocaleString('ru-RU')}
+                            </span>
+                            <span className={styles.productCard__currency}>
+                                {product.price.currency}
+                            </span>
+                        </span>) : null}
+                </div>
+
+                <div className={styles.productCard__subtitle}>
+                    <h2 className={styles.productCard__title}>
+                        {product.name}
+                    </h2>
+                    <p className={styles.productCard__text}>
+                        {product.type}
+                    </p>
+                </div>
+
+                <div className={styles.productCard__rating}>
+                    <div className={styles.productCard__starsWrapper}>
+                        <span className={styles.productCard__stars}>
+                            <IconStar
+                                width={14}
+                                height={13} />
+                        </span>
+                        <span className={styles.productCard__ratingNumber}>
+                            {product.rating}
+                        </span>
+                    </div>
+
+                    <div className={styles.productCard__assessment}>
+                        <span className={styles.productCard__reviews}>
+                            {product.reviewsCount}
+                        </span>
+
+                        <span className={styles.productCard__ratings}>оценок</span>
+                    </div>
+                </div>
+                <p className={styles.productCard__availability}>
+                    {isOutOfStock
+                        ? 'Нет в наличии'
+                        : `${product.stock} в наличии`
+                    }
+                </p>
+                <CustomButton
+                    text={isOutOfStock ? "Нет в наличии" : "Добавить"}
+                    variant={isOutOfStock ? "not-available" : "add"}
+                    disabled={isOutOfStock}
+                    className={clsx(
+                        styles.productCard__button,
+                        isFiltersOpen && styles['productCard__button--filtersOpen']
+                    )}
+                />
+            </div>
+        </div>
+    )
+}
