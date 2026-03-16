@@ -95,6 +95,58 @@ const EmblaCarousel: React.FC<EmblaCarouselProps> = ({ slides, options = {} }) =
     
     if (!container || !viewport) return;
 
+       const handleMouseDown = (e: MouseEvent) => {
+      if (isTransitioning) return;
+      startXRef.current = e.clientX;
+      isDraggingRef.current = true;
+      container.style.transition = 'none';
+      container.style.cursor = 'grabbing';
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!isDraggingRef.current || isTransitioning) return;
+      
+      const currentX = e.clientX;
+      const diff = currentX - startXRef.current;
+      
+      const currentTransform = container.style.transform;
+      const currentTranslate = currentTransform ? 
+        parseFloat(currentTransform.replace('translateX(', '').replace('px)', '')) || 0 : 0;
+      
+      container.style.transform = `translateX(${currentTranslate + diff}px)`;
+      startXRef.current = currentX;
+    };
+
+    
+    const handleMouseUp = () => {
+      if (!isDraggingRef.current || isTransitioning) return;
+      
+      isDraggingRef.current = false;
+      container.style.transition = 'transform 0.4s ease';
+      container.style.cursor = 'grab';
+      
+      const currentTransform = container.style.transform;
+      const currentTranslate = currentTransform ? 
+        parseFloat(currentTransform.replace('translateX(', '').replace('px)', '')) || 0 : 0;
+      
+      const slideElements = container.children;
+      if (slideElements.length === 0) return;
+      
+      const slideWidth = (slideElements[0] as HTMLElement).offsetWidth;
+      let targetIndex = selectedIndex;
+      const threshold = slideWidth * 0.3;
+      
+    if (currentTranslate > -threshold) { // 👈 ВЛЕВО
+    targetIndex = Math.max(0, selectedIndex - 1);
+  } else if (currentTranslate < -threshold * 2) { // 👉 ВПРАВО  
+    targetIndex = Math.min(slides.length - 1, selectedIndex + 1);
+  }
+  
+  // ✅ ВСЕГДА переходим к targetIndex (НЕ возвращаемся назад!)
+  scrollTo(targetIndex);
+    };
+
+    
     const handleTouchStart = (e: TouchEvent) => {
       if (isTransitioning) return;
       startXRef.current = e.touches[0].clientX;
@@ -147,11 +199,19 @@ const EmblaCarousel: React.FC<EmblaCarouselProps> = ({ slides, options = {} }) =
       }
     };
 
+ viewport.addEventListener('mousedown', handleMouseDown);
+    document.addEventListener('mousemove', handleMouseMove); // document для плавности
+    document.addEventListener('mouseup', handleMouseUp);
+
     container.addEventListener('touchstart', handleTouchStart, { passive: false });
     container.addEventListener('touchmove', handleTouchMove, { passive: false });
     container.addEventListener('touchend', handleTouchEnd);
 
     return () => {
+viewport.removeEventListener('mousedown', handleMouseDown);
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+
       container.removeEventListener('touchstart', handleTouchStart);
       container.removeEventListener('touchmove', handleTouchMove);
       container.removeEventListener('touchend', handleTouchEnd);
