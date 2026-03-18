@@ -79,11 +79,11 @@
     align-items: center;
     justify-content: center;
 
-    &:has(&__iconSearch) {
+    &:has(.header__iconSearch) {
       display: none;
 
       @include vp-767 {
-        display: block;
+        display: flex;
       }
     }
   }
