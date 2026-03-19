@@ -1,4 +1,5 @@
 @use "../../../styles//globals/variables.scss" as *;
+@use '../../../styles/globals/mixins.scss' as *;
 
 
 .productCard {
@@ -45,9 +46,20 @@
         margin-bottom: 20px;
         position: relative;
 
+
+        @include vp-1023 {
+            width: 240px;
+            height: 172px;
+        }
+
         &--filtersOpen {
             width: 190px;
             height: 190px;
+
+            @include vp-1023 {
+                width: 172px;
+                height: 172px;
+            }
         }
     }
 
