@@ -3,12 +3,13 @@
 .sliderContainer {
   width: 100%;
   position: relative;
-    margin: 0 auto;
+  margin-bottom: 32px;
 }
 
 .bannerSwiper {
   width: 100%;
   height: auto;
+  padding-bottom: 16px
 }
 
 .bannerImage {
@@ -21,22 +22,23 @@
 
 // Правильный способ использования :global в SCSS модулях
 :global {
-  .swiper-pagination {  // 👈 Добавь этот блок
-    bottom: -8px !important; // или 20px, или 0px - меняй значение
+  .swiper-pagination {
+    bottom: -3px !important; 
   }
+
   .swiper-pagination-bullet {
-    width: 10px;
-    height: 10px;
-    background: #10f94a;
+    width: 8px;
+    height: 8px;
+    background: #D9D9D9;
     opacity: 0.5;
     margin: 0 5px;
   }
-  
+
   .swiper-pagination-bullet-active {
     opacity: 1;
-    background: #9e0d0d;
+    background: #9E9E9E;
   }
-  
+
   .swiper-button-prev,
   .swiper-button-next {
     color: #fff;
@@ -44,11 +46,11 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    
+
     &::after {
       font-size: 18px;
     }
-    
+
     &:hover {
       background: rgba(0, 0, 0, 0.5);
     }

@@ -1,5 +1,4 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
-//import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import { Pagination } from 'swiper/modules'
 // Стили Swiper
 import 'swiper/css';
@@ -20,18 +19,19 @@ const BannerSlider = () => {
     return (
         <div className={styles.sliderContainer}>
             <Swiper
-               modules={[Pagination]}
-               spaceBetween={32} // уменьшил с 400 до 32px
+                modules={[Pagination]}
+                spaceBetween={32} 
                 slidesPerView={1} // показываем 1 слайд
-                // centeredSlides={true} // убрал, так как у нас 1 слайд
+                // centeredSlides={true} // убрала, так как у нас 1 слайд
                 loop={true}
                 loopAdditionalSlides={1} // добавляем 1 дополнительный клон
-  pagination={{ 
+                pagination={{
                     clickable: true, // точки можно нажимать
                     dynamicBullets: false, // можно включить для динамических точек
-                }}                autoplay={false} // отключил автоплей для теста
+                }} 
+                autoplay={false} // отключил автоплей для теста
                 className={styles.bannerSwiper}
-            >
+                            >
                 {slides.map(slide => (
                     <SwiperSlide key={slide.id}>
                         <img
@@ -45,6 +45,7 @@ const BannerSlider = () => {
 
                 ))}
             </Swiper>
+        
         </div>
     );
 };
