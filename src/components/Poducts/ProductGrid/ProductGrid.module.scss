@@ -9,19 +9,27 @@
     grid-template-columns: repeat(4, 1fr);
     transition: all 0.3s ease;
 
-        @include vp-1023 {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 25px;
+    @include vp-1023 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
     }
+
+    @include vp-767 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
     // Когда фильтры открыты - меняем количество колонок и размер карточек
     &--filtersOpen {
-        grid-template-columns: repeat(4, 1fr); // оставляем 4 колонки
-        gap: 20px; // уменьшаем gap
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
 
-            @include vp-1023 {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 25px;
-    }
+        @include vp-1023 {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        
 
         .productGrid__item {
             // Карточка автоматически подстроится под новую ширину колонки

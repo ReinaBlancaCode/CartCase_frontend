@@ -57,7 +57,7 @@ export const Filters = () => {
                     <span className={styles.filters__labelSwitch}>В наличии</span>
                 </label>
             </li>
-    <li>
+            <li>
                 <label className={styles.filters__switch}>
                     <input className={styles.filters__checkbox} type="checkbox" />
                     <span className={styles.filters__labelSwitch}>Рейтинг от 4.7</span>

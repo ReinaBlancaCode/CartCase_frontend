@@ -3,39 +3,50 @@
 
 // Стили для сайдбара с фильтрами
 .filtersSidebar {
-    // По умолчанию ЗАКРЫТО
-    transform: translate(-100%);
-    transition: transform 0.3s ease;
-    position: relative;
-    top: -208px;
-    left: 0;
-    width: 268px;
-    height: 48vh;
+    width: 100%;
+    height: auto;
+    background: white;
     z-index: 1000;
     display: none;
-    background: white;
 
     &--open {
-        transform: translate(3%, 81%);
         display: block;
     }
 
     @include vp-1023 {
-        max-width: 175px;
+        grid-template-columns: 175px 1fr;
+        gap: 30px;
     }
 
     @include vp-767 {
-        max-width: 100%;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
     }
+
 }
-.catalog{
-        margin-bottom: 41px;
+
+.catalog {
+    margin-bottom: 41px;
+
+    @include vp-1023 {
+        margin-bottom: 60px;
+    }
 }
 
 .catalogLayout {
-    position: relative;
-    display: flex;
-    gap: 32px; // расстояние между фильтрами и сеткой
+    display: grid;
+    grid-template-columns: 268px 1fr;
+    align-items: start;
+
+    @include vp-1023 {
+        gap: 30px;
+        grid-template-columns: 175px 1fr;
+
+    }
+
+    @include vp-767 {
+        grid-template-columns: 1fr;
+    }
 }
 
 .productsWrapper {
@@ -48,5 +59,9 @@
     // Когда фильтры открыты - автоматическая ширина (оставшееся пространство)
     &--filtersOpen {
         width: auto;
+
+        @include vp-767 {
+            display: none;
+        }
     }
 }

@@ -59,17 +59,22 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
                         </span>
                     </span>
                     {product.price.old ? (
-                        <span className={clsx(
-                            styles.productCard__priceOld,
-                            styles['productCard__priceOld--grey']
-                        )}>
-                            <span className={styles.productCard__number}>
-                                {product.price.old.toLocaleString('ru-RU')}
+                                                    <span className={styles.productCard__priceOld}>
+                                <span className={clsx(
+                                    styles.productCard__number,
+                                    styles['productCard__number--grey']  
+                                )}>
+                                    {product.price.old.toLocaleString('ru-RU')}
+                                </span>
+                                <span className={clsx(
+                                    styles.productCard__currency,
+                                    styles['productCard__currency--grey']  
+                                )}>
+                                    {product.price.currency}
+                                </span>
                             </span>
-                            <span className={styles.productCard__currency}>
-                                {product.price.currency}
-                            </span>
-                        </span>) : null}
+                    ) : null}
+
                 </div>
 
                 <div className={styles.productCard__subtitle}>
@@ -107,16 +112,16 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
                         : `${product.stock} в наличии`
                     }
                 </p>
-                        </div>
-                            <CustomButton
-                    text={isOutOfStock ? "Нет в наличии" : "Добавить"}
-                    variant={isOutOfStock ? "not-available" : "add"}
-                    disabled={isOutOfStock}
-                    className={clsx(
-                        styles.productCard__button,
-                        isFiltersOpen && styles['productCard__button--filtersOpen']
-                    )}
-                />
+            </div>
+            <CustomButton
+                text={isOutOfStock ? "Нет в наличии" : "Добавить"}
+                variant={isOutOfStock ? "not-available" : "add"}
+                disabled={isOutOfStock}
+                className={clsx(
+                    styles.productCard__button,
+                    isFiltersOpen && styles['productCard__button--filtersOpen']
+                )}
+            />
         </div>
     )
 }
