@@ -7,7 +7,7 @@ import BannerSlider from "@/components/BannerSlider/BannerSlider";
 // import EmblaCarousel from "@/components/BannerSlider/BannerSlider";
 
 
- const CatalogPage = () => {
+const CatalogPage = () => {
     const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
     const toggleFilters = () => {
@@ -35,7 +35,36 @@ import BannerSlider from "@/components/BannerSlider/BannerSlider";
             </aside>
                    </>
 
+            <section className={styles.catalog}>
+                <div className="container">
+
+                    <FiltersButton
+                        isOpen={isFiltersOpen}
+                        onClick={toggleFilters} />
+
+                    <div className={styles.catalogLayout}>
+                        <aside className={clsx(styles.filtersSidebar, {
+                            [styles['filtersSidebar--open']]: isFiltersOpen
+                        })}>
+                            <Filters />
+                        </aside>
+
+
+
+                        <div className={clsx(styles.productsWrapper, {
+                            [styles['productsWrapper--filtersOpen']]: isFiltersOpen
+                        })}>
+                            <ProductGrid
+                                productsData={productsData}
+                                isFiltersOpen={isFiltersOpen}
+                            />
+                        </div>
+                    </div>
+                </div>
+            </section>
+            </>
     )
+
 
 }
 export default CatalogPage;
