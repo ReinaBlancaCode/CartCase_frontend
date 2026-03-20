@@ -3,7 +3,7 @@ import { ProductCard } from "../ProductCard/ProductCard"
 import styles from './ProductGrid.module.scss';
 import clsx from "clsx";
 
-interface productGridProps{
+export interface productGridProps{
 productsData:Product[];  
 isFiltersOpen?: boolean;  
 }

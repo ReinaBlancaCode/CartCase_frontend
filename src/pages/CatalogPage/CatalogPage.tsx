@@ -4,8 +4,10 @@ import clsx from "clsx";
 import { useState } from "react";
 import styles from './CatalogPage.module.scss';
 import BannerSlider from "@/components/BannerSlider/BannerSlider";
+import { ProductGrid } from "@/components/Poducts/ProductGrid/ProductGrid";
 // import EmblaCarousel from "@/components/BannerSlider/BannerSlider";
-
+import productsData from "@/data/products.json"  
+import { Product } from "@/types/product"; 
 
 const CatalogPage = () => {
     const [isFiltersOpen, setIsFiltersOpen] = useState(false);
@@ -18,14 +20,8 @@ const CatalogPage = () => {
 
         <>
         <BannerSlider/>
-            {/* <EmblaCarousel
-                slides={[
-                    { id: 1, image: '/src/assets/images/image1-banner.webp' },
-                    { id: 2, image: '/src/assets/images/image2-banner.webp' },
-                    { id: 3, image: '/src/assets/images/image3-banner.webp' }
-                ]}
-            /> */}
-            <FiltersButton
+        
+            {/* <FiltersButton
                 isOpen={isFiltersOpen}
                 onClick={toggleFilters} />
             <aside className={clsx(styles.filtersSidebar, {
@@ -33,7 +29,7 @@ const CatalogPage = () => {
             })}>
                 <Filters />
             </aside>
-                   </>
+             */}
 
             <section className={styles.catalog}>
                 <div className="container">
@@ -55,7 +51,7 @@ const CatalogPage = () => {
                             [styles['productsWrapper--filtersOpen']]: isFiltersOpen
                         })}>
                             <ProductGrid
-                                productsData={productsData}
+                                productsData={productsData as Product[]}
                                 isFiltersOpen={isFiltersOpen}
                             />
                         </div>

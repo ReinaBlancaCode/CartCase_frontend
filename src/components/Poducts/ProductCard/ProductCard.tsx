@@ -47,7 +47,6 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
 
                     </div>)}
             </div>
-<div>тест</div>
             <div className={styles.productCard__info}>
                 <div className={styles.productCard__price}>
                     <span className={styles.productCard__priceNew}>
