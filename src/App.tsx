@@ -23,6 +23,7 @@ function App() {
       {/* <Suspense fallback={<LoadingFallback />}> */}
       <Header />
       <main>
+        
         <BasketPage />
         
         <Routes>
