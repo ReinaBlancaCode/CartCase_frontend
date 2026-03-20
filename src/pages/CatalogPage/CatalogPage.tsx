@@ -20,18 +20,7 @@ const CatalogPage = () => {
 
         <>
         <BannerSlider/>
-        
-            {/* <FiltersButton
-                isOpen={isFiltersOpen}
-                onClick={toggleFilters} />
-            <aside className={clsx(styles.filtersSidebar, {
-                [styles['filtersSidebar--open']]: isFiltersOpen
-            })}>
-                <Filters />
-            </aside>
-             */}
-
-            <section className={styles.catalog}>
+                    <section className={styles.catalog}>
                 <div className="container">
 
                     <FiltersButton
