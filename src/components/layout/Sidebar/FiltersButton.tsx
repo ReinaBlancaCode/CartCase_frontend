@@ -1,5 +1,4 @@
 import styles from './Filters.module.scss';
-import '../../../styles/globals/_container.scss';
 import clsx from 'clsx';
 
 
