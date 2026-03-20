@@ -13,14 +13,17 @@
 
         @include vp-767 {
             padding: 32px 0 81px 32px;
-            flex-direction: column-reverse;
+            flex-direction: column;
         }
     }
 
-    &__content {
-        max-width: 226px;
-        margin-right: auto;
-    }
+    // &__content {
+    //     max-width: 226px;
+    //     margin-right: auto;
+    //     @include vp-767{
+    //         margin-right: 0;
+    //     }
+    // }
 
     &__logo {
         margin-bottom: 24px;
@@ -28,6 +31,10 @@
         height: 32px;
     }
 
+    &__content{
+        display: flex;
+        flex-direction: column-reverse;;
+    }
     &__socialText {
         margin: 0 0 20px 0;
         font-weight: 400;

@@ -16,7 +16,6 @@ export const Footer = () => {
                             className={styles.footer__logo}
                         />
                     </a>
-
                     <div className={styles.footer__content}>
                         <div className={styles.footer__social}>
                             <p className={styles.footer__socialText}>
@@ -35,53 +34,53 @@ export const Footer = () => {
                                 </li>
                             </ul>
                         </div>
-                    </div>
-                    <div className={styles.footer__links}>
+                        <div className={styles.footer__links}>
                             {/* Колонка "О нас" */}
-                        <div>
-                            <h3 className={styles.footer__columnTitle}>О нас</h3>
-                            <ul className={styles.footer__columnList}>
-                                <li className={styles.footer__columnItem}>
-                                    <a href="#" className={styles.footer__columnLink}>История компании</a>
-                                </li>
-                                <li className={styles.footer__columnItem}>
-                                    <a href="#" className={styles.footer__columnLink}>Вакансии</a>
-                                </li>
-                                <li className={styles.footer__columnItem}>
-                                    <a href="#" className={styles.footer__columnLink}>Контакты</a>
-                                </li>
-                            </ul>
-                        </div>
-                        {/* Колонка "Помощь" */}
-                        <div className={styles.footer__column}>
-                            <h3 className={styles.footer__columnTitle}>Помощь</h3>
-                            <ul className={styles.footer__columnList}>
-                                <li className={styles.footer__columnItem}>
-                                    <a href="#" className={styles.footer__columnLink}>Возврат товаров</a>
-                                </li>
-                                <li className={styles.footer__columnItem}>
-                                    <a href="#" className={styles.footer__columnLink}>Как сделать заказ</a>
-                                </li>
-                                <li className={styles.footer__columnItem}>
-                                    <a href="#" className={styles.footer__columnLink}>Условия доставки</a>
-                                </li>
-                            </ul>
-                        </div>
-                    
-                        {/* Колонка "Сотрудничество" */}
-                        <div className={styles.footer__column}>
-                            <h3 className={styles.footer__columnTitle}>Сотрудничество</h3>
-                            <ul className={styles.footer__columnList}>
-                                <li className={styles.footer__columnItem}>
-                                    <a href="#" className={styles.footer__columnLink}>Открыть пункт выдачи</a>
-                                </li>
-                                <li className={styles.footer__columnItem}>
-                                    <a href="#" className={styles.footer__columnLink}>Стать партнером</a>
-                                </li>
-                                <li className={styles.footer__columnItem}>
-                                    <a href="#" className={styles.footer__columnLink}>Подарочные сертификаты</a>
-                                </li>
-                            </ul>
+                            <div>
+                                <h3 className={styles.footer__columnTitle}>О нас</h3>
+                                <ul className={styles.footer__columnList}>
+                                    <li className={styles.footer__columnItem}>
+                                        <a href="#" className={styles.footer__columnLink}>История компании</a>
+                                    </li>
+                                    <li className={styles.footer__columnItem}>
+                                        <a href="#" className={styles.footer__columnLink}>Вакансии</a>
+                                    </li>
+                                    <li className={styles.footer__columnItem}>
+                                        <a href="#" className={styles.footer__columnLink}>Контакты</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            {/* Колонка "Помощь" */}
+                            <div className={styles.footer__column}>
+                                <h3 className={styles.footer__columnTitle}>Помощь</h3>
+                                <ul className={styles.footer__columnList}>
+                                    <li className={styles.footer__columnItem}>
+                                        <a href="#" className={styles.footer__columnLink}>Возврат товаров</a>
+                                    </li>
+                                    <li className={styles.footer__columnItem}>
+                                        <a href="#" className={styles.footer__columnLink}>Как сделать заказ</a>
+                                    </li>
+                                    <li className={styles.footer__columnItem}>
+                                        <a href="#" className={styles.footer__columnLink}>Условия доставки</a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            {/* Колонка "Сотрудничество" */}
+                            <div className={styles.footer__column}>
+                                <h3 className={styles.footer__columnTitle}>Сотрудничество</h3>
+                                <ul className={styles.footer__columnList}>
+                                    <li className={styles.footer__columnItem}>
+                                        <a href="#" className={styles.footer__columnLink}>Открыть пункт выдачи</a>
+                                    </li>
+                                    <li className={styles.footer__columnItem}>
+                                        <a href="#" className={styles.footer__columnLink}>Стать партнером</a>
+                                    </li>
+                                    <li className={styles.footer__columnItem}>
+                                        <a href="#" className={styles.footer__columnLink}>Подарочные сертификаты</a>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>

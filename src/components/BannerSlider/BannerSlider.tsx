@@ -17,6 +17,7 @@ const BannerSlider = () => {
     ];
 
     return (
+        <div className='container'>
         <div className={styles.sliderContainer}>
             <Swiper
                 modules={[Pagination]}
@@ -46,6 +47,7 @@ const BannerSlider = () => {
                 ))}
             </Swiper>
         
+        </div>
         </div>
     );
 };
