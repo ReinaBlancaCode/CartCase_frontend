@@ -5,6 +5,10 @@ import { Footer } from "./components/layout/Footer/Footer";
 import { Header } from "./components/layout/Header/Header";
 import { lazy } from 'react';
 import { BasketPage } from './pages/BasketPage/BasketPage';
+import { ProductPage } from './components/ProductPage/ProductPage';
+
+import  products from './data/products.json';
+// import type { Product } from "./data/types.ts";
 
 const LazyCatalogPage = lazy(() => import('./pages/CatalogPage/CatalogPage'));
 
@@ -25,7 +29,7 @@ function App() {
       <main>
         
         <BasketPage />
-        
+        <ProductPage productId="1" products={products} />
         <Routes>
 
 

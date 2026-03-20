@@ -1,0 +1,242 @@
+@use "../../styles/globals/variables" as *;
+@use "../../styles/globals/mixins" as *;
+
+.productPage {
+  margin: 0 0 80px 0;
+  
+  &__inner {
+  display: grid;
+  align-items: start;        // элементы не будут растягиваться по вертикали
+  align-content: start;      // содержимое сетки прижато к верху
+  // grid-auto-rows: row; // элементы в одной области идут друг за другом
+
+  grid-template-columns: minmax(300px, 468px) minmax(250px, 368px) minmax(200px, 268px);
+//  grid-template-areas: 
+//   "carousel title containerPrice"
+//   "carousel descriptionShort containerPrice"
+//   "carousel rating containerPrice"
+//   "carousel infoBlock containerPrice"
+//   "carousel descriptionFull containerPrice";
+  gap: 0 32px;
+  grid-template-areas: 
+   "carousel right containerPrice";
+
+  @include vp-1023 {
+  grid-template-columns: minmax(250px, 439px) minmax(200px, 307px);
+  grid-template-areas:
+    "carousel wrapperTop"
+    "carousel containerPrice"
+    "wrapperDescription .";
+
+    grid-template-rows: auto 1fr;
+  }
+
+  @include vp-767 {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "carousel"
+      "containerPrice"     
+      "descriptionShort"
+      "rating"      
+      "wrapperDescription";
+  }
+}
+
+&__wrapperRight {
+  grid-area: right;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: stretch;
+   
+  @include vp-1023 {
+    display: contents !important; // для того, чтобы дочерние элементы могли занять свои области сетки
+  }
+}
+
+&__wrapperTop{
+ // grid-area: rightTablet;
+  grid-area: wrapperTop;
+  align-self: start;
+
+   @include vp-767 {
+    display: contents !important; // для того, чтобы дочерние элементы могли занять свои области сетки
+  }
+}
+
+&__wrapperDescription{
+  grid-area: wrapperDescription;
+  align-self: start;
+}
+
+&__carousel {
+  grid-area: carousel;
+  height: auto;
+  max-width: 468px;
+}
+
+//сейчас это и название ьренда и название товара
+&__title {
+  grid-area: title;
+  font-size: 28px;
+  margin: 0 0 16px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: $text;
+
+  @include vp-1023 {
+    font-size: 24px;
+    margin: 0 0 12px 0;
+  }
+}
+
+&__descriptionShort {
+  grid-area: descriptionShort;
+  font-size: 20px;
+  margin: 0 0 32px 0;
+  padding: 0;
+  color: $text;
+
+  @include vp-1023 {
+    font-size: 16px;
+    margin: 0 0 24px 0;
+    font-weight: 400;
+  }
+
+  @include vp-767 {
+    margin: 0 0 20px 0;
+  }
+}
+
+&__rating {
+  grid-area: rating;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+&__starContainer {
+  display: flex;
+  align-items: center;
+  gap: 4px;  
+}
+
+&__starIcon {
+  width: 24px;
+  height: 24px;
+  color: $bage;
+}
+
+&__ratingValue {
+  font-weight: 600;
+  color: $text;
+  font-size: 20px;
+
+  @include vp-1023 {
+    font-size: 16px;
+  }
+}
+
+&__reviewsCount {
+  color: $text-secondary;
+  font-size: 20px;
+  font-weight: 600;
+
+  @include vp-1023 {
+    font-size: 16px;
+  }
+
+  @include vp-767 {
+    display: none;
+  }
+}
+
+&__infoBlock {
+  grid-area: infoBlock;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-bottom: 32px;
+  font-size: 16px;
+  // @include vp-1023 {
+  //   gap: 20px;
+  //   margin-bottom: 24px;
+  // }
+
+  // @include vp-767 {
+  //   flex-direction: column;
+  //   gap: 12px;
+  //   margin-bottom: 20px;
+  // }
+}
+
+&__infoItem {
+  display: flex;
+  gap: 32px;
+}
+
+&__infoKey {
+  color: $bage;
+  width: 168px;
+}
+
+&__infoValue {
+  color: $text;
+}
+
+&__descriptionFull {
+  grid-area: descriptionFull;
+  font-size: 16px;
+  color: $text;
+}
+
+&__price {
+  font-size: 24px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+&__priceNew{
+  color: $text;
+}
+
+&__priceOld {
+  color: $text-secondary;
+  text-decoration: line-through;
+}
+
+&__containerPrice {
+  grid-area: containerPrice;
+  display: flex;
+  flex-direction: column; 
+  padding: 20px;
+  gap: 20px; 
+  max-height: 100%;
+  align-self: start;
+  background-color: $background-basket;
+border-radius: 20px;
+
+@include vp-1023 {
+  //grid-area: rightTablet;
+}
+
+@include vp-767 {
+    display: contents !important; // для того, чтобы дочерние элементы могли занять свои области сетки
+  }
+
+
+}
+
+&__deliveryDays {
+  font-size: 16px;
+  color: $bage;
+}
+}
+
+
+
