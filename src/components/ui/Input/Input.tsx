@@ -1,4 +1,4 @@
-import "./Input.scss";
+import styles from "./Input.module.scss";
 
 type CustomInputProps = {
   value?: string;
@@ -24,13 +24,14 @@ export const CustomInput = ({
   actionIcon,
   onActionClick,
 }: CustomInputProps) => {
-  const inputClasses = `custom-input ${className || ""}`.trim();
+  
+  const inputClasses = `${styles.customInput} ${className || ""}`.trim();
   return (
     <div className={inputClasses}>
       {/* если есть icon, то добавляем ее */}
-      {icon && <span className="custom-input__icon">{icon}</span>}
+      {icon && <span className={styles.customInput__icon}>{icon}</span>}
       <input
-        className="custom-input__field"
+        className={styles.customInput__field}
         type={type}
         // name="search"
         value={value}
@@ -42,7 +43,7 @@ export const CustomInput = ({
       {actionIcon && onActionClick && (
         <button
           type="button"
-          className="custom-input__action"
+          className={styles.customInput__action}
           onClick={onActionClick}
         >
           {actionIcon}

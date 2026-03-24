@@ -7,13 +7,6 @@ import IconBasket from "../../../assets/icons/icon-basket.svg?react";
 import IconUser from "../../../assets/icons/icon-user.svg?react";
 import IconSearch from "../../../assets/icons/icon-search.svg?react";
 import styles from '@/components/layout/Header/Header.module.scss';
-//странный импорт - можно обойтись без дополнительного импорта
-// сейчас сложно отследить - какие именно стили надо подклчать в компонент
-
-// убрать нижнее подчеркивание перед стилем надо(все стили в папке globals)
-// я бы пересмотрела архитектуру папки СТИЛИ:
-// -что за global.css?
-// -что за index.scss?
 
 
 export const Header = () => {
