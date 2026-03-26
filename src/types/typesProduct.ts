@@ -22,7 +22,7 @@ export type Product = {
 }
 
 // Типизация
-export interface ProductPageProps {
+export interface ProductDetailsProps {
   productId: string;
   products: Product[];
 }

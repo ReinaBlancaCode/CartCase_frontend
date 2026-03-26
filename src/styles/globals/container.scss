@@ -8,12 +8,12 @@
   padding: 0 56px;
 
   @include vp-1023 {
-    max-width: 834px;
+  //  max-width: 834px;
     padding: 0 32px;
   }
 
   @include vp-767 {
-    max-width: 375px;
+   // max-width: 375px;
     padding: 0 16px;
   }
 }

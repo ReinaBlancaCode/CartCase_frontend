@@ -5,7 +5,7 @@ import { Footer } from "./components/layout/Footer/Footer";
 import { Header } from "./components/layout/Header/Header";
 import { lazy } from 'react';
 import { BasketPage } from './pages/BasketPage/BasketPage';
-import { ProductPage } from './components/ProductPage/ProductPage';
+import { ProductDetails } from './components/ProductDetails/ProductDetails';
 
 import  products from './data/products.json';
 // import type { Product } from "./data/types.ts";
@@ -29,11 +29,11 @@ function App() {
       <main>
         
         <BasketPage />
-        <ProductPage productId="1" products={products} />
+        <ProductDetails productId="1" products={products} />
         <Routes>
 
 
-          <Route index element={<LazyCatalogPage />} />
+           {/* <Route index element={<LazyCatalogPage />} /> */}
 
         </Routes>
       </main>
