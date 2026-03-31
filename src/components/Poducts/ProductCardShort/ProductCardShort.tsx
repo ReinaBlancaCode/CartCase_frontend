@@ -25,7 +25,8 @@ export const ProductCardShort = ({
   product,
   value = 1,
   isLiked,
-  onDelete
+  onDelete,
+  onClick
 }: ProductCardShortProps) => {
   
   const [isFavorite, setIsFavorite] = useState(isLiked);
@@ -160,7 +161,7 @@ export const ProductCardShort = ({
                       styles.productCardButton,
                       isOutOfStock && styles.outOfStock
                     )}
-                    onClick={() => onclick}
+                    onClick={isOutOfStock ? onClick : undefined}
                   >
                     {!isOutOfStock &&
                       <Counter 
@@ -222,7 +223,7 @@ export const ProductCardShort = ({
                 styles.productCardButton,
                 isOutOfStock && styles.outOfStock
               )}
-              onClick={() => onclick}
+              onClick={isOutOfStock ? onClick : undefined}
             >
               <Counter 
                 value={currentValue} 
