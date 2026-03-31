@@ -1,0 +1,124 @@
+@use '../../styles/globals/variables' as *;
+@use '../../styles/globals/mixins' as *;
+
+
+:global(.prevBtn),
+:global(.nextBtn) {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: transparent;
+  outline: none;
+  border: none;
+  padding: 0;
+  color: $text-secondary;
+  z-index: 10;
+
+  @include vp-767 {
+    display: none;
+  }
+}
+
+:global(.prevBtn) {
+  left: 16px;
+}
+
+:global(.nextBtn) {
+  right: 16px;
+}
+
+:global(.swiper-pagination) {
+  display: none;
+
+  @include vp-767 {
+    display: block;
+  }
+}
+
+.ProductDetailsCarousel {
+ position: relative;
+  
+  :global(.swiper-pagination-bullet) {
+    background-color: $disable; /* неактивные */
+    margin: 0 21px !important;
+    opacity: 1;
+    z-index: 10;
+  }
+
+  :global(.swiper-pagination-bullet-active) {
+    background-color: $text-secondary; /* активные */
+  }
+  // :global(.swiper-button-next),
+  // :global(.swiper-button-prev) {
+  //   color: $text-secondary;
+  //   width: 24px;
+  //   height: 24px;
+
+  //   @include vp-767 {
+  //     display: none;
+  //   }
+  // }
+
+  &__swiperMain {
+    margin: 0 0 12px 0;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 560px;
+
+    @include vp-1023 {
+      height: 408px;
+    }
+
+    @include vp-767 {
+      height: 360px;
+    }
+  }
+
+  &__swiperSlide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__swiperThumbs {
+  }
+
+  &__thumbsWrapper {
+    overflow: hidden;
+    display: block;
+
+    @include vp-767 {
+      display: none;
+    }
+  }
+
+  &__imageMain {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    // min-height: 560px;
+    border-radius: 20px;
+    max-width: 468px;
+
+    @include vp-1023 {
+      max-width: 439px;
+    }
+
+    @include vp-767 {
+      max-width: 767px;
+      // min-height: auto;
+      // height: 360px;
+    }
+  }
+
+  &__imageThumbs {
+    width: 100%;
+    min-height: 139px;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+}
