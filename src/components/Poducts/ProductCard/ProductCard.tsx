@@ -14,6 +14,7 @@ interface ProductCardProps {
 export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
     const isOutOfStock = product.stock === 0;
 
+
     return (
         <div className={clsx(
             styles.productCard,
@@ -58,29 +59,36 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
                         </span>
                     </span>
                     {product.price.old ? (
-                                                    <span className={styles.productCard__priceOld}>
-                                <span className={clsx(
-                                    styles.productCard__number,
-                                    styles['productCard__number--grey']  
-                                )}>
-                                    {product.price.old.toLocaleString('ru-RU')}
-                                </span>
-                                <span className={clsx(
-                                    styles.productCard__currency,
-                                    styles['productCard__currency--grey']  
-                                )}>
-                                    {product.price.currency}
-                                </span>
+                        <span className={styles.productCard__priceOld}>
+                            <span className={clsx(
+                                styles.productCard__number,
+                                styles['productCard__number--grey']
+                            )}>
+                                {product.price.old.toLocaleString('ru-RU')}
                             </span>
+                            <span className={clsx(
+                                styles.productCard__currency,
+                                styles['productCard__currency--grey']
+                            )}>
+                                {product.price.currency}
+                            </span>
+                        </span>
                     ) : null}
 
                 </div>
 
                 <div className={styles.productCard__subtitle}>
-                    <h2 className={styles.productCard__title}>
-                        {product.name}
-                    </h2>
-                    <p className={styles.productCard__text}>
+                    <div className={styles.productCard__titleContainer}>
+
+                        <h2 className={styles.productCard__title}
+                         title={product.name}
+                         >
+                            {product.name}
+                        </h2>
+                    
+                    </div>
+                    <p className={styles.productCard__text}
+                    title={product.type}>
                         {product.type}
                     </p>
                 </div>

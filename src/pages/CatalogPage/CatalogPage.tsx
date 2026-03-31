@@ -6,8 +6,8 @@ import styles from './CatalogPage.module.scss';
 import BannerSlider from "@/components/BannerSlider/BannerSlider";
 import { ProductGrid } from "@/components/Poducts/ProductGrid/ProductGrid";
 // import EmblaCarousel from "@/components/BannerSlider/BannerSlider";
-import productsData from "@/data/products.json"  
-import { Product } from "@/types/product"; 
+import productsData from "@/data/products.json"
+import { Product } from "@/types/product";
 
 const CatalogPage = () => {
     const [isFiltersOpen, setIsFiltersOpen] = useState(false);
@@ -19,15 +19,17 @@ const CatalogPage = () => {
     return (
 
         <>
-        <BannerSlider/>
-                    <section className={styles.catalog}>
+            <BannerSlider />
+            <section className={styles.catalog}>
                 <div className="container">
 
                     <FiltersButton
                         isOpen={isFiltersOpen}
                         onClick={toggleFilters} />
 
-                    <div className={styles.catalogLayout}>
+                    <div className={clsx(styles.catalogLayout, {
+                        [styles['catalogLayout--open']]: isFiltersOpen
+                    })} >
                         <aside className={clsx(styles.filtersSidebar, {
                             [styles['filtersSidebar--open']]: isFiltersOpen
                         })}>
@@ -36,18 +38,18 @@ const CatalogPage = () => {
 
 
 
-                        <div className={clsx(styles.productsWrapper, {
+                        {/* <div className={clsx(styles.productsWrapper, {
                             [styles['productsWrapper--filtersOpen']]: isFiltersOpen
-                        })}>
-                            <ProductGrid
-                                productsData={productsData as Product[]}
-                                isFiltersOpen={isFiltersOpen}
-                            />
-                        </div>
+                        })}> */}
+                        <ProductGrid
+                            productsData={productsData as Product[]}
+                            isFiltersOpen={isFiltersOpen}
+                        />
+                        {/* </div> */}
                     </div>
                 </div>
             </section>
-            </>
+        </>
     )
 
 
