@@ -1,4 +1,7 @@
-.custom-input {
+@use "../../../styles/globals/variables" as *;
+@use "../../../styles/globals/mixins" as *;
+
+.customInput {
   display: flex;
   position: relative;
   width: 100%;
