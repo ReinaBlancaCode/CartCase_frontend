@@ -1,0 +1,39 @@
+@use "@styles/index.scss" as *;
+
+.counter{
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Manrope', sans-serif;
+  
+
+  &Value {
+    display: block;
+    line-height: 1;
+    text-align: center;
+  }
+
+  &Button {
+    border: none;
+    background-color: transparent;
+    padding: 0;
+    line-height: 0;
+    cursor: pointer;
+
+    &.disabled {
+      color: $text-secondary;
+      pointer-events: none;
+      cursor: not-allowed;
+
+      &:focus, &:focus-visible {
+        outline: none;
+      }
+    }
+  }
+}
+
+
+
+
+

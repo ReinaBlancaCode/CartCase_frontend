@@ -1,0 +1,36 @@
+import React, { memo } from 'react';
+import styles from './likeButton.module.scss';
+import IconLike from '@assets/icons/icon-like.svg?react';
+import IconLikeFilled from '@assets/icons/icon-like-filled.svg?react';
+import clsx from 'clsx';
+
+type TLikeButtonProps = {
+  isLiked: boolean;
+  className?: string;
+  styles?: React.CSSProperties;
+  disabled?: boolean;
+  onClick: () => void;
+  onKeyDown?: () => void
+};
+
+export const LikeButton: React.FC<TLikeButtonProps> = memo(
+  ({ 
+    isLiked,
+    onClick, 
+    className,
+    disabled
+  }) => (
+    <div 
+      onClick={onClick} 
+      className={clsx(
+        styles.likeButton,
+        isLiked && styles.isLiked,
+        className)} 
+      role='button'
+      tabIndex={0}
+      aria-label={isLiked ? 'Удалить из Избранного' : 'Добавить в Избранное'}>
+        <IconLike className={styles.strokeIcon} title='Добавить в Избранное' />
+        <IconLikeFilled className={styles.filledIcon} title='Удалить из Избранного' />
+    </div>
+  )
+);

@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import styles from './CustomButton.module.scss'; 
 
 interface CustomButtonProps {
+  children?: React.ReactNode;
   text?: string;
   variant?: 'add' | 'not-available'; 
     disabled?: boolean;
@@ -16,6 +17,7 @@ interface CustomButtonProps {
 }
 
 export const CustomButton: React.FC<CustomButtonProps> = ({
+  children,
   text,
   variant = 'add',
   disabled = false,
@@ -32,8 +34,9 @@ export const CustomButton: React.FC<CustomButtonProps> = ({
       )}
       disabled={disabled}
       onClick={onClick}
+      tabIndex={!children ? 0 : -1}
     >
-      {text}
+      {children ? children : text}
     </button>
   );
 };
