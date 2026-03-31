@@ -1,9 +1,15 @@
 @use '../../../src/styles/globals/variables' as *;
+@use "../../../src/styles/globals/mixins.scss" as *;
+
 
 .sliderContainer {
   width: 100%;
   position: relative;
   margin-bottom: 32px;
+
+  @include vp-767 {
+    padding: 0 16px;
+  }
 }
 
 .bannerSwiper {
@@ -23,7 +29,7 @@
 // Правильный способ использования :global в SCSS модулях
 :global {
   .swiper-pagination {
-    bottom: -3px !important; 
+    bottom: -3px !important;
   }
 
   .swiper-pagination-bullet {
