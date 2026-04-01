@@ -1,0 +1,1 @@
+export type TScreenType = 'mobile' | 'tablet' | 'desktop' | '';

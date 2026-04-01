@@ -1,0 +1,1 @@
+export { TScreenType } from './screenTypes'

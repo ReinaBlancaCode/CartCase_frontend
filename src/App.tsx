@@ -8,6 +8,7 @@ import { BasketPage } from './pages/BasketPage/BasketPage';
 import { ProductDetails } from './components/ProductDetails/ProductDetails';
 
 import  products from './data/products.json';
+import { ProductCardShort } from './components/Poducts/ProductCardShort';
 // import type { Product } from "./data/types.ts";
 
 const LazyCatalogPage = lazy(() => import('./pages/CatalogPage/CatalogPage'));
@@ -26,6 +27,26 @@ function App() {
     <BrowserRouter>
       {/* <Suspense fallback={<LoadingFallback />}> */}
       <Header />
+
+<div style={{width: '100%', maxWidth: '1168px', margin: '0 auto', marginBlock: '50px'}}>
+
+  <ProductCardShort 
+    product={products[0]} 
+    value={1} 
+    onDelete={() => alert('удалено')}
+    onClick={() => alert('смотреть похожие')}
+    />
+
+<span style={{display: 'block', height: '50px'}} />
+
+  <ProductCardShort 
+    product={products[1]} 
+    value={0} 
+    onDelete={() => alert('удалено')}
+    onClick={() => alert('смотреть похожие')} />
+
+</div>
+
       <main>
         
         <BasketPage />

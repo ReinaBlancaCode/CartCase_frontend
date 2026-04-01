@@ -1,0 +1,328 @@
+@use "@styles/index.scss" as *;
+@use "@styles/globals/mixins" as *;
+
+
+.productCard {
+  height: auto;
+  max-height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  color: $text;
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  
+  & * {
+    margin: 0;
+  }
+
+  &Wrapper {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    gap: 24px;
+  }
+  
+  &Image {
+    position: relative;
+    border-radius: 16px;
+    width: 190px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    overflow: hidden;
+    z-index: 0;
+
+    & > img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      inset: 0;
+      z-index: 1;
+    }
+    
+    @include vp-1023 {
+      width: 175px;
+    }
+  }
+
+  &Content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    width: 100%;
+    padding-block: 17px;
+    gap: 12px;
+
+    @include vp-1023 {
+      padding-block: 0;
+    }
+  }
+
+  &Info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+
+    @include vp-1023 {
+      gap: 8px;
+      justify-content: flex-start;
+    }
+  }
+
+  &InfoMain {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 23px;
+    
+
+    @include vp-1023 {
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+  }
+
+  &WarningMessage {
+    color: $error;
+    line-height: 1.4375;
+  }
+
+  &IconButtons {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 24px;
+  }
+
+  & .productCartStatus {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 0 0 fitContent;
+    min-width: 160px;
+
+    & .currentPrice {
+      color: $text-secondary;
+      text-align: center;
+      line-height: 1.25;
+      
+      @include vp-1023 {
+        flex: 1;
+        text-align: left;
+        line-height: 1.375;
+      }
+    }
+
+    & .productCardButton{
+      white-space: nowrap;
+      line-height: 1.375;
+      height: 36px;
+      background-color: $secondary;
+      color: inherit;
+
+      @include vp-1023 {
+        width: 175px;
+        min-height: 36px;
+      }
+
+      @include vp-767 {
+        padding: 6.5px 14px;
+        width: content;
+      }
+
+      &.outOfStock {
+        height: 35px;
+
+        @include vp-1023 {
+          min-height: 35px;
+          padding-inline: 42px;
+          width: fit-content;
+        }
+
+        @include vp-767 {
+          width: min-content;
+          padding: 6.5px 14px;
+        }
+      } 
+
+    }
+
+    @include vp-1023 {
+      flex-direction: row;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+      order: 3;
+      gap: 24px;
+      justify-content: space-between;
+    }
+  }
+
+  &Discount {
+    position: absolute;
+    border-radius: 0 20px 20px 0;
+    padding: 4px 12px 4px 4px;
+    background-color: $bage;
+    left: 1px;
+    bottom: 20px;
+    line-height: 0;
+    width: 47px;
+    z-index: 1;
+  }
+
+  &DiscountText {
+    color: $base;
+    font-size: 12px;
+    line-height: calc(4 / 3);
+  }
+
+  &Description {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+    flex: 0 0 200px;
+
+    @include vp-1023 {
+      order: 2;
+      flex: content;
+    }
+  }
+
+  &Title {
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.35;
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+
+    &.isOutOfStock {
+      color: $bage;
+    }
+
+    @include vp-1023 {
+      width: 200px;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.35;
+
+      &.isOutOfStock {
+        font-weight: 600;
+      }
+    }
+
+     @include vp-767 {
+      width: 100%;
+      max-width: 200px;
+
+    }
+  }
+
+  &Type {
+    color: $text-secondary;
+    line-height: 1.375;
+
+    @include vp-1023 {
+      font-size: 12px;
+    }
+  }
+
+  &Price {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+
+    & > .priceNew {
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 1.35;
+
+      @include vp-767 {
+        font-size: clamp(1rem, -2.233rem + 13.793vi, 1.25rem);
+      }
+    }
+
+    & > .priceOld{
+      color: $text-secondary;
+      text-decoration: line-through;
+      line-height: 1.375;
+      font-family: 16px;
+
+      @include vp-1023 {
+        font-size: 20px;
+        line-height: 1.35;
+      }
+
+      @include vp-767 {
+        font-size: clamp(1rem, -2.233rem + 13.793vi, 1.25rem);
+      }
+    }
+
+    @include vp-1023 {
+      order: 1;
+      flex-direction: row;
+      gap: 12px;
+    }
+  }
+
+  
+  &IconButton {
+    width: 24px;
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    line-height: 0;
+    border: none;
+    background-color: transparent;
+
+    &.aboveImg {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+    }
+
+    & > * {
+      width: 100%;
+      height: 100%;
+    }
+
+    &.deleteButton {
+      @include vp-1023 {
+        text-justify: end;
+        width: 24px;
+        aspect-ratio: 1;
+      }
+    }
+
+  }
+
+   //Оверлей
+  .outOfStockOverlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 50;
+  }
+}
