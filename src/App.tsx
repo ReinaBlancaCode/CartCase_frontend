@@ -9,6 +9,7 @@ import { ProductDetails } from './components/ProductDetails/ProductDetails';
 
 import  products from './data/products.json';
 import { ProductCardShort } from './components/Poducts/ProductCardShort';
+import { EmptyState } from './components/EmptyState';
 // import type { Product } from "./data/types.ts";
 
 const LazyCatalogPage = lazy(() => import('./pages/CatalogPage/CatalogPage'));
@@ -48,7 +49,18 @@ function App() {
 </div>
 
       <main>
-        
+        <EmptyState 
+          title='Ваша корзина пуста'
+          text='Пока пусто… Но идеальные средства уже ждут вас в каталоге!'
+          btnText='Начать покупки'
+        />
+        <span style={{display: 'block', height: '50px'}} />
+        <EmptyState 
+          title='В избранном пока пусто'
+          text='Добавляйте товары, чтобы не потерять понравившиеся'
+          btnText='Начать покупки'
+        />
+        <span style={{display: 'block', height: '50px'}} />
         <BasketPage />
         <ProductDetails productId="1" products={products} />
         <Routes>
