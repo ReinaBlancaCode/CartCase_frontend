@@ -3,12 +3,13 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 import { Footer } from "./components/layout/Footer/Footer";
 import { Header } from "./components/layout/Header/Header";
-import { lazy } from 'react';
+import { lazy, useState } from 'react';
 import { BasketPage } from './pages/BasketPage/BasketPage';
 import { ProductDetails } from './components/ProductDetails/ProductDetails';
 
 import  products from './data/products.json';
 import { ProductCardShort } from './components/Poducts/ProductCardShort';
+import { ModalWindow } from './components/ModalWindow/ModalWindow';
 // import type { Product } from "./data/types.ts";
 
 const LazyCatalogPage = lazy(() => import('./pages/CatalogPage/CatalogPage'));
@@ -22,7 +23,10 @@ const LazyCatalogPage = lazy(() => import('./pages/CatalogPage/CatalogPage'));
 // 	</div>
 // );
 
+
+
 function App() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
   return (
     <BrowserRouter>
       {/* <Suspense fallback={<LoadingFallback />}> */}
@@ -43,12 +47,14 @@ function App() {
     product={products[1]} 
     value={0} 
     onDelete={() => alert('удалено')}
-    onClick={() => alert('смотреть похожие')} />
+    onClick={() => setIsModalOpen(true)} />
 
 </div>
 
       <main>
-        
+        <ModalWindow 
+          onClose={() => setIsModalOpen(false)}
+          isOpen= {isModalOpen} />
         <BasketPage />
         <ProductDetails productId="1" products={products} />
         <Routes>
