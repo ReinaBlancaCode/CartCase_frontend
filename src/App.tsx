@@ -33,7 +33,7 @@ function App() {
         <Routes>
 
 
-           {/* <Route index element={<LazyCatalogPage />} /> */}
+           <Route index element={<LazyCatalogPage />} />
 
         </Routes>
       </main>
