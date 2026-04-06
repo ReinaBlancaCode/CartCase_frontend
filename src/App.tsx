@@ -67,12 +67,14 @@ function App() {
             isChosen={isChosen}
             onClick={() => seIsChosen(!isChosen)} 
             disabled={true} 
+            style={{width: '32px', height: '32px'}}
           />
           <IconComponent 
             defaultImage={IconDelete} 
             pressedImage={IconDeleteFilled}
             onClick={() => alert('delete')} 
             disabled={false} 
+            style={{width: '32px', height: '32px'}}
           />
           <IconComponent 
             defaultImage={ShareDefault} 

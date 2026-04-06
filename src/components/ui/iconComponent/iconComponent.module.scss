@@ -8,6 +8,11 @@
   transition: 0.2s all linear;
   cursor: pointer;
 
+  & > * {
+    width: 100%;
+    height: 100%;
+  }
+
   & .filled {
     display: none;
   }
