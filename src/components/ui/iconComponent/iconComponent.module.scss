@@ -1,0 +1,30 @@
+.iconComponent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: end;
+  width:24px;
+  height: 24px;
+  transition: 0.2s all linear;
+  cursor: pointer;
+
+  & .filled {
+    display: none;
+  }
+
+
+  &:hover,
+  &:active,
+  &.isChosen {
+    & .filled {
+      display: block;
+    }
+    & .default {
+      display: none;
+    }
+  }
+
+  &.disabled {
+    pointer-events: none;
+  }
+}
