@@ -1,126 +1,73 @@
 @use "../../styles/globals/variables" as *;
 @use "../../styles/globals/mixins" as *;
 
-.modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: $color-bage-40;
+.modal__inner {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  z-index: 100;
+  text-align: center;
+  gap: 32px;
+  max-width: 568px;
+  max-height: 90%;
+  overflow-y: auto;
+  font-family: 'Manrope', monospace;
+  font-weight: 600;
 
-  &__content {
-    position: relative;
-    background-color: white;
-    padding: 91px 52px 49px 52px;
-    border-radius: 20px;
-    border: 1px solid $text-secondary;
-    max-width: 568px;
-    max-height: 90%;
-    // min-height: 471px;
-    overflow-y: auto;
+  @include vp-1023 {
+    gap: 28px;
+  }
+
+  @include vp-767 {
+    gap: 17px;
+  }
+  
+  &Title {
+    font-size: 28px;
+    line-height: 1.357;
+    margin-block-start: 20px;
 
     @include vp-1023 {
-      // min-height: 429px;
-      padding: 83px 52px 48px 52px;
+      margin-block-start: 26px;
     }
 
     @include vp-767 {
-      // min-height: 339px;
-      padding: 59px 22px 36px 22px;
-    }
-    
-  }
-
-  &__btnClose {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    padding: 0;
-     display: flex;
-    align-items: center;
-    justify-content: center;    
-    border: none;
-    background-color: inherit;
-    cursor: pointer;
-
-    @include vp-767 {
-      top: 12px;
-      right: 12px;
-    }    
-  }
-
-&__innerTitle {
-font-weight: 600;
-font-size: 32px;
-line-height: 40px;
-margin: 0 0 32px 0;
-
-@include vp-1023 {
-  font-size: 28px;
-  line-height: auto;
-  margin: 0 0 28px 0;
-}
-
-@include vp-767 {
-  font-size: 24px;
-  line-height: 40px;
-  margin: 0 0 16px 0;
-}
-}
-
-&__innerDescription{
-  font-weight: 600;
-font-size: 24px;
-line-height: 32px;
-margin: 0 0 32px 0;
-
-@include vp-1023 {
-  font-size: 20px;
-  line-height: auto;
-  margin: 0 0 28px 0;
-}
-
-@include vp-767 {
-  font-size: 16px;
-  margin: 0 0 16px 0;
-}
-}
-
-&__innerText {
-  font-weight: 600;
-font-size: 20px;
-line-height: auto;
-margin: 0 0 65px 0;
-color: $color-black-50;
-
-@include vp-1023 {
-  font-size:16px;
-  margin: 0 0 62px 0;
-}
-
-@include vp-767 {
-  margin: 0 0 40px 0;
-}
-}
-
-  &__iconClose {
-    fill: black;
-
-    @include vp-767 {
-      width: 20px;
-      height: 20px;
+      font-size: 24px;
+      line-height: calc(5 /3);
+      font-weight: 500;
+      margin-block-start: 0;
     }
   }
 
-  &__inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+  &Description{
+    font-size: 20px;
+    line-height: 1.35;
+
+    @include vp-767 {
+      font-size: 16px;
+      line-height: 1.375;
+      font-weight: 400;
+    }
+  }
+
+  &Text {
+    font-size: 20px;
+    line-height: 1.35;
+    color: $color-black-50;
+    margin-block-end: 33px;
+    max-width: 321px;
+
+    @include vp-1023 {
+      font-size:16px;
+      line-height: 1.375;
+      font-weight: 400;
+      margin-block-end: 34px;
+      max-width: 249px;
+    }
+
+    @include vp-767 {
+      font-weight: 600;
+      margin-block-end: 24px;
+      max-width: 100%;
+    }
   }
 }
