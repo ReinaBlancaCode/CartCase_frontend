@@ -7,7 +7,7 @@
     "price": { "new": 11540 , "old": 15300 , "currency": "₽" },
     "rating": 4.8,
     "reviewsCount": 326,
-    "stock": 6667,
+    "stock": 3,
     "manufacturerCountry": "Италия",
     "deliveryDays": "3-5 дней",
     "thumbnail": "/images/products/italica/1.png",
@@ -22,8 +22,8 @@
     "descriptionShort": "Гурманский аромат с нотами миндаля и ванили.",
     "descriptionFull": "Casamorati Italica — насыщенный гурманский аромат с мягкими миндальными и сливочными аккордами. Композиция постепенно раскрывается карамельными оттенками, ванилью и теплыми древесными нотами. Аромат создает атмосферу уюта и роскоши, оставляя стойкий, глубокий и элегантный шлейф.",
     "isAvailable": true,
-    "isDiscounted": false,
-  "discountNumber":-60
+    "isDiscounted": true,
+    "discountNumber":-60
   },
   {
     "id": "2",
@@ -33,12 +33,12 @@
     "price": { "new": 349, "old": 540, "currency": "₽" },
     "rating": 4.8,
     "reviewsCount": 326,
-    "stock": 500,
+    "stock": 0,
     "manufacturerCountry": "Республика Корея",
     "deliveryDays": "3-5 дней",
     "thumbnail": "/images/products/darling-mask/1.png",
     "images": [
-      "/images/products/darling-mask/1.png",
+      "./src/assets/images/productCard-1.jpg",
       "/images/products/darling-mask/2.png",
       "/images/products/darling-mask/3.png",
       "/images/products/darling-mask/4.png",
@@ -47,7 +47,7 @@
     "descriptionShort": "Успокаивающая гидрогелевая маска для лица.",
     "descriptionFull": "Гидрогелевая маска интенсивно увлажняет кожу и помогает восстановить ее после воздействия стрессовых факторов. Активные компоненты удерживают влагу, смягчают кожу и улучшают ее текстуру. После применения лицо выглядит более гладким, свежим и заметно более сияющим.",
     "isAvailable": true,
-    "isDiscounted": false
+    "isDiscounted": true
   },
   {
     "id": "3",

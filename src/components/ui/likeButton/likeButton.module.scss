@@ -1,0 +1,25 @@
+.likeButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  text-align: end;
+  height: 24px;
+  transition: 0.2s all linear;
+  cursor: pointer;
+
+  & .filledIcon {
+    display: none;
+  }
+
+  &:hover,
+  &:active,
+  &.isLiked {
+    & .filledIcon {
+      display: block;
+    }
+    & .strokeIcon {
+      display: none;
+    }
+  }
+}

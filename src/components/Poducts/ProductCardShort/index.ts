@@ -1,0 +1,1 @@
+export { ProductCardShort } from './ProductCardShort'
