@@ -2,44 +2,125 @@
 @use "../../../styles/globals/mixins" as *;
 
 .footer {
-
-&__logoLink{
-    display: block;
-    cursor: pointer;
-}
-    &__wrapper {
-        padding: 32px 32px;
-        display: flex;
-
-        @include vp-767 {
-            padding: 32px 0 81px 32px;
-            flex-direction: column;
-        }
+    @include vp-767 {
+        background-color: $background-basket;
     }
 
-    // &__content {
-    //     max-width: 226px;
-    //     margin-right: auto;
-    //     @include vp-767{
-    //         margin-right: 0;
-    //     }
-    // }
+    &__logoLink {
+        display: block;
+        cursor: pointer;
+    }
+
+    &__wrapper {
+        grid-template-columns: 226px auto;
+        display: grid;
+        gap: 74px;
+        justify-content: center;
+
+
+        @include vp-1023 {
+            grid-template-columns: 164px auto;
+            gap: 51px;
+            padding: 24px 0 24px 0;
+        }
+
+
+
+        @include vp-1124 {
+            padding: 24px;
+            grid-template-columns: 164px auto;
+        }
+
+    
+
+        @include vp-767 {
+            display: flex;
+            flex-direction: column;
+            padding: 32px 0 171px 0;
+            gap: 32px;
+        }
+
+    
+
+    }
 
     &__logo {
         margin-bottom: 24px;
         width: 155px;
         height: 32px;
+
+        @include vp-1023 {
+            width: 134px;
+        }
+
+        @include vp-767 {
+            width: 155px;
+            margin-bottom: 0;
+        }
     }
 
-    &__content{
-        display: flex;
-        flex-direction: column-reverse;;
+    &__social {
+        @include vp-767 {
+            display: none;
+        }
     }
+
+    &__socialMobile {
+        display: none;
+
+        @include vp-767 {
+            display: flex;
+            flex-direction: column;
+        }
+    }
+
+    &__socialTextMobile {
+        width: 59%;
+    }
+
+    &__socialListMobile {
+        display: none;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 27px;
+
+        @include vp-767 {
+            display: flex;
+        }
+    }
+
+
     &__socialText {
         margin: 0 0 20px 0;
         font-weight: 400;
         font-size: 16px;
         color: $text;
+
+        @include vp-1023 {
+            display: none;
+        }
+
+        @include vp-767 {
+            display: block;
+        }
+    }
+
+    &__socialTextTablet {
+        display: none;
+        margin: 0 0 20px 0;
+        font-weight: 400;
+        font-size: 16px;
+        color: $text;
+
+        @include vp-1023 {
+            display: block;
+        }
+
+        @include vp-767 {
+            display: none;
+        }
     }
 
     &__socialList {
@@ -48,31 +129,64 @@
         margin: 0;
         display: flex;
         gap: 24px;
-        @include vp-767{
-            gap: 27px;
+
+        @include vp-767 {
+            display: none;
         }
     }
 
+
+
     &__links {
-        display: flex;
+        display: grid;
         gap: 32px;
-        @include vp-767{
-                      gap: 24px;
-                    flex-direction: column;
-                    margin-bottom: 43px;
+        grid-template-columns: repeat(3, minmax(268px, 268px));
+
+        @media (max-width: 1124px) {
+            grid-template-columns: repeat(3, minmax(238px, 238px));
+            gap: 40px;
         }
+
+        @include vp-1023 {
+            grid-template-columns: repeat(3, minmax(186px, 186px));
+            gap: 40px;
+        }
+    @media (max-width: 1054px) {
+            grid-template-columns: repeat(3, minmax(244px, 244px));
+        }
+        @media (max-width: 960px) {
+            grid-template-columns: repeat(3, minmax(186px, 186px));
+            gap: 40px;
+        }
+
+        @include vp-767 {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        @media (max-width: 864px) {
+            grid-template-columns: repeat(3, minmax(168px, 168px));
+            gap: 24px;
+        }
+
     }
 
     &__columnTitle {
         margin: 0 0 16px 0;
         font-weight: 600;
-        font-size: 20px;
+        font-size: 16px;
 
         @include vp-1023 {
             font-size: 16px;
             margin: 0 0 12px 0;
         }
+
+        @include vp-767 {
+            margin: 0 0 16px 0;
+        }
     }
+
 
     &__columnList {
         list-style: none;
@@ -85,12 +199,17 @@
         @include vp-1023 {
             gap: 4px;
         }
+
+        @include vp-767 {
+            gap: 8px;
+        }
     }
 
     &__columnLink {
         font-weight: 400;
         font-size: 16px;
         color: $text;
+        display: block;
         cursor: pointer;
         text-decoration: none;
     }
@@ -104,4 +223,5 @@
             height: 48px;
         }
     }
+
 }
