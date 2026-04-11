@@ -17,10 +17,21 @@
         gap: 74px;
         justify-content: center;
 
+
         @include vp-1023 {
-            grid-template-columns: 204px auto;
-            gap: 55px;
+            grid-template-columns: 164px auto;
+            gap: 51px;
+            padding: 24px 0 24px 0;
         }
+
+
+
+        @include vp-1124 {
+            padding: 24px;
+            grid-template-columns: 164px auto;
+        }
+
+    
 
         @include vp-767 {
             display: flex;
@@ -28,6 +39,9 @@
             padding: 32px 0 171px 0;
             gap: 32px;
         }
+
+    
+
     }
 
     &__logo {
@@ -128,8 +142,20 @@
         gap: 32px;
         grid-template-columns: repeat(3, minmax(268px, 268px));
 
+        @media (max-width: 1124px) {
+            grid-template-columns: repeat(3, minmax(238px, 238px));
+            gap: 40px;
+        }
+
         @include vp-1023 {
-            grid-template-columns: repeat(3, minmax(173px, 173px));
+            grid-template-columns: repeat(3, minmax(186px, 186px));
+            gap: 40px;
+        }
+    @media (max-width: 1054px) {
+            grid-template-columns: repeat(3, minmax(244px, 244px));
+        }
+        @media (max-width: 960px) {
+            grid-template-columns: repeat(3, minmax(186px, 186px));
             gap: 40px;
         }
 
@@ -138,6 +164,12 @@
             flex-direction: column;
             gap: 24px;
         }
+
+        @media (max-width: 864px) {
+            grid-template-columns: repeat(3, minmax(168px, 168px));
+            gap: 24px;
+        }
+
     }
 
     &__columnTitle {
@@ -191,4 +223,5 @@
             height: 48px;
         }
     }
+
 }
