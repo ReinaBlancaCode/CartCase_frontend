@@ -31,6 +31,8 @@ const LazyCatalogPage = lazy(() => import('./pages/CatalogPage/CatalogPage'));
 // 	</div>
 // );
 
+
+
 function App() {
   const [isChosen, seIsChosen] = useState(false);
   const [isShared, seIsShared] = useState(false);
@@ -54,7 +56,7 @@ function App() {
     product={products[1]} 
     value={0} 
     onDelete={() => alert('удалено')}
-    onClick={() => alert('смотреть похожие')} />
+    onClick={() => setIsModalOpen(true)} />
 
 </div>
 
