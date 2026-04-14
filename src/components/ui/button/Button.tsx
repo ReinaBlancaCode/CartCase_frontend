@@ -1,42 +1,61 @@
 import React from 'react';
 import clsx from 'clsx';
 import styles from './CustomButton.module.scss'; 
+import { Slot } from '@radix-ui/react-slot'
+import { cva, VariantProps } from 'class-variance-authority'
 
-interface CustomButtonProps {
-  children?: React.ReactNode;
-  text?: string;
-  variant?: 'add' | 'not-available'; 
-    disabled?: boolean;
-  onClick?: () => void;
-  className?: string;
 
-  count?: number; // Количество товара
-  mode?: 'button' | 'counter'; // Режим: простая кнопка или счётчик
-  onIncrement?: () => void; // +1
-  onDecrement?: () => void; // -1
+const buttonVariants = cva(
+  styles.component,
+  {
+    variants: {
+      element: {
+        button: styles.button,
+        link: styles.link,
+        counter: styles.counter,
+        promoCode: styles.promo,
+      },
+      codeSuccess: {
+        true: styles.promoCodeSuccess,
+      },
+      width: {
+        full: styles.fullWidth,
+        promo: styles.width150,
+        default: styles.width183,
+        large: styles.width240
+        
+      },
+      height: {
+        small: styles.height30,
+        default: styles.height35,
+        large: styles.height44
+      }
+    }
+  }
+)
+
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants>{
+  asChild?: boolean
 }
 
-export const CustomButton: React.FC<CustomButtonProps> = ({
-  children,
-  text,
-  variant = 'add',
-  disabled = false,
-  onClick,
-  className,
-}) => {
-  return (
-    <button
-      className={clsx(
-        styles.button,
-        styles[`button--${variant}`],
-        disabled && styles['button--disabled'],
-        className
-      )}
-      disabled={disabled}
-      onClick={onClick}
-      tabIndex={!children ? 0 : -1}
-    >
-      {children ? children : text}
-    </button>
-  );
-};
+
+export const CustomButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ 
+    className, 
+    element, 
+    codeSuccess,
+    width, 
+    height, 
+    asChild = false, ...props }, ref) => {
+    const Comp = asChild ? Slot : "button"
+    return (
+      <Comp
+        className={clsx(buttonVariants({ element, codeSuccess, width, height, className }))}
+        ref={ref}
+        {...props}
+      />
+    )
+  }
+)
+
+

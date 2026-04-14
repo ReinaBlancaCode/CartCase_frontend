@@ -1,5 +1,5 @@
 
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 
 import { Footer } from "./components/layout/Footer/Footer";
 import { Header } from "./components/layout/Header/Header";
@@ -8,7 +8,6 @@ import { BasketPage } from './pages/BasketPage/BasketPage';
 import { ProductDetails } from './components/ProductDetails/ProductDetails';
 
 import  products from './data/products.json';
-import { ProductCardShort } from './components/Poducts/ProductCardShort';
 import { IconComponent } from './components/ui/iconComponent';
 import IconLike from '@assets/icons/icon-like.svg?react';
 import IconLikeFilled from '@assets/icons/icon-like-filled.svg?react';
@@ -18,6 +17,9 @@ import IconLikeDisabled from '@assets/icons/icon-like-disabled.svg?react';
 import ShareDefault from '@assets/icons/icon-share-default.svg?react';
 import ShareHover from '@assets/icons/icon-share-hover.svg?react';
 import SharePressed from '@assets/icons/icon-share-pressed.svg?react';
+import { CustomButton } from './components/ui/button/Button';
+import { ProductCardShort } from './components/Poducts/ProductCardShort';
+import { Counter } from './components/ui/counter';
 // import type { Product } from "./data/types.ts";
 
 const LazyCatalogPage = lazy(() => import('./pages/CatalogPage/CatalogPage'));
@@ -36,6 +38,7 @@ const LazyCatalogPage = lazy(() => import('./pages/CatalogPage/CatalogPage'));
 function App() {
   const [isChosen, seIsChosen] = useState(false);
   const [isShared, seIsShared] = useState(false);
+  const [currentValue, setCurrentValue] = useState(1);
   return (
     <BrowserRouter>
       {/* <Suspense fallback={<LoadingFallback />}> */}
@@ -43,20 +46,73 @@ function App() {
 
 <div style={{width: '100%', maxWidth: '1168px', margin: '0 auto', marginBlock: '50px'}}>
 
-  <ProductCardShort 
-    product={products[0]} 
-    value={1} 
-    onDelete={() => alert('удалено')}
-    onClick={() => alert('смотреть похожие')}
-    />
+  <CustomButton 
+    element={'button'} 
+    height={'default'} 
+    width={'default'}
+  >
+    Я -кнопка
+  </CustomButton>
 
-<span style={{display: 'block', height: '50px'}} />
+  <CustomButton 
+    asChild
+    element={'link'}
+    height={'default'} 
+    width={'full'}
+  >
+    <Link to={'/link'}>
+      Я - ссылка по ширине родителя
+    </Link>
+  </CustomButton>
 
-  <ProductCardShort 
-    product={products[1]} 
-    value={0} 
-    onDelete={() => alert('удалено')}
-    onClick={() => setIsModalOpen(true)} />
+  <CustomButton
+  element={'promoCode'}
+  >
+    Я - промокод
+  </CustomButton>
+
+  <CustomButton
+  element={'promoCode'}
+  codeSuccess
+  >
+    Я - активный промокод
+  </CustomButton>
+
+  <CustomButton 
+    asChild
+    element={'counter'}
+    width={'large'}
+    height={'large'}
+  >
+    <Counter 
+      value={currentValue} 
+      maxValue={products[0].stock} 
+      onIncrement={() => {
+        if(currentValue === products[0].stock) {
+          return;
+        }
+        setCurrentValue(prev => Math.min(prev+1, products[0].stock));
+      }}
+      
+      onDecrement={() => {
+        if(currentValue === 1) {
+          return;
+        }
+        setCurrentValue(prev => Math.max(1, prev-1));
+      }}/>
+
+  </CustomButton>
+
+
+
+
+
+<ProductCardShort 
+  product={products[0]} 
+  value={0} 
+  onDelete={() => {}} 
+  onClick={() => {}} />
+ 
 
 </div>
 
@@ -96,8 +152,7 @@ function App() {
 
         </Routes>
       </main>
-      <Footer />
-
+      
       {/* </Suspense> */}
     </BrowserRouter>
   );
