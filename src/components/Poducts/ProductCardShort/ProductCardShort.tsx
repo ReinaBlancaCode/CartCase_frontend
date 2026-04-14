@@ -3,7 +3,7 @@ import styles from './productCardShort.module.scss';
 import clsx from 'clsx';
 import { CustomButton } from '@/components/ui/button/Button';
 import { Counter } from '@/components/ui/counter';
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
 import { useCallback, useEffect, useState } from 'react';
 import { handleResize } from '@/utils';
 import { TScreenType } from '@/types';
@@ -123,7 +123,7 @@ export const ProductCardShort = ({
         <div className={styles.productCardContent}>
           <div className={styles.productCardInfo}>
             <div className={clsx(styles.productCardInfoMain, isOutOfStock && styles.outOfStock)}>
-              <Link to={`/${product.id}`} className={styles.productCardDescription}>
+              <Link  to={`/product/${product.id}`} className={styles.productCardDescription}>
                 <h2 className={clsx(
                   styles.productCardTitle, 
                   {[styles.isOutOfStock]: isOutOfStock})}

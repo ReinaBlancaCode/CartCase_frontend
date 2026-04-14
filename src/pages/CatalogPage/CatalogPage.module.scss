@@ -44,12 +44,17 @@
         margin: 0 -56px;
         gap: 32px;
         grid-auto-flow: column;
+    
 
         @include vp-1023 {
             gap: 23px;
             margin: 0 -32px;
         }
+            @media (max-width: 1103px) {
+            margin: 0 auto;
+        }
     }
+        
 }
 
 .productsWrapper {
