@@ -180,6 +180,13 @@
     &__button {
         width: 100%;
         margin-top: auto;
+        transition: background-color 0.3s ease;
+
+        &:hover,
+        &:focus,
+        &:active {
+            background-color: $primary-active;
+        }
 
         @include vp-1023 {
             width: 240px;

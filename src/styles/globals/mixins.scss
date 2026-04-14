@@ -11,3 +11,15 @@
     @content;
   }
 }
+
+@mixin vp-1124 {
+  @media (max-width: $vp-1124) {
+    @content;
+  }
+}
+
+@mixin vp-960 {
+  @media (max-width: $vp-960) {
+    @content;
+  }
+}

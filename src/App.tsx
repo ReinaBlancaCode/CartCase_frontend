@@ -22,6 +22,8 @@ import IconBasketStatus from '@assets/icons/basket-good-status-desctop.svg?react
 // import type { Product } from "./data/types.ts";
 
 const LazyCatalogPage = lazy(() => import('./pages/CatalogPage/CatalogPage'));
+const LazyProductDetailPage = lazy(() => import('./pages/ProductDetailPage/ProductDetailPage'));
+const LazyBasketPage = lazy(() => import('./pages/BasketPage/BasketPage'));
 
 //Заготовка под лоадер
 // const LoadingFallback = () => (
@@ -32,8 +34,7 @@ const LazyCatalogPage = lazy(() => import('./pages/CatalogPage/CatalogPage'));
 // );
 
 function App() {
-  const [isChosen, seIsChosen] = useState(false);
-  const [isShared, seIsShared] = useState(false);
+  
   return (
     <BrowserRouter>
       {/* <Suspense fallback={<LoadingFallback />}> */}
