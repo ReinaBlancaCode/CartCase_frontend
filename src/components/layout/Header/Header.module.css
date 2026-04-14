@@ -1,0 +1,128 @@
+.header {
+  padding: 36px 0;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .header {
+    padding: 17px 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    background-color: #FFFFFF;
+    border-radius: 20px 20px 0 0;
+  }
+}
+.header__wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+@media (max-width: 767px) {
+  .header__wrapper {
+    justify-content: center;
+    width: 100%;
+  }
+}
+.header__btnBurger {
+  padding: 0;
+  border: none;
+  background-color: inherit;
+  cursor: pointer;
+}
+.header__centerBlock {
+  display: flex;
+  justify-content: space-between;
+  gap: 52px;
+}
+@media (max-width: 1023px) {
+  .header__centerBlock {
+    gap: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .header__centerBlock {
+    display: none;
+  }
+}
+.header__buttonsBlock {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+}
+@media (max-width: 1023px) {
+  .header__buttonsBlock {
+    gap: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .header__buttonsBlock {
+    gap: 16px;
+  }
+}
+.header__input {
+  width: 480px;
+}
+@media (max-width: 1023px) {
+  .header__input {
+    width: 329px;
+  }
+}
+@media (max-width: 767px) {
+  .header__input {
+    width: 343px;
+  }
+}
+.header__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.header__link:has(.header__iconSearch) {
+  display: none;
+}
+@media (max-width: 767px) {
+  .header__link:has(.header__iconSearch) {
+    display: flex;
+  }
+}
+.header__logo {
+  width: 155px;
+  height: 32px;
+  color: #202020;
+}
+@media (max-width: 1023px) {
+  .header__logo {
+    width: 134px;
+  }
+}
+@media (max-width: 767px) {
+  .header__logo {
+    display: none;
+  }
+}
+.header__logo:hover {
+  color: #E8D105;
+}
+.header__iconSearchInput {
+  color: #999999;
+}
+.header__iconSearch {
+  color: #202020;
+}
+.header__iconSearch:hover {
+  color: #E8D105;
+}
+.header__iconLike, .header__iconUser, .header__iconBasket {
+  color: #202020;
+}
+.header__iconLike:hover, .header__iconUser:hover, .header__iconBasket:hover {
+  color: #E8D105;
+}
+@media (max-width: 767px) {
+  .header__iconLike, .header__iconUser, .header__iconBasket {
+    width: 32px;
+    height: 32px;
+  }
+}/*# sourceMappingURL=Header.module.css.map */

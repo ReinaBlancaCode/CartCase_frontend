@@ -1,5 +1,7 @@
 import { CustomInput } from '@/components/ui/Input/Input';
 import { useState } from 'react';
+import { Link } from "react-router-dom";
+
 import IconLogo from '../../../assets/icons/icon-logo-descktop.svg?react';
 import IconBurgerMenu from '../../../assets/icons/icon-burger-menu.svg?react';
 import IconLike from '../../../assets/icons/icon-like.svg?react';
@@ -7,6 +9,7 @@ import IconBasket from '../../../assets/icons/icon-basket.svg?react';
 import IconUser from '../../../assets/icons/icon-user.svg?react';
 import IconSearch from '../../../assets/icons/icon-search.svg?react';
 import styles from '@/components/layout/Header/Header.module.scss';
+
 
 export const Header = () => {
   const [search, setSearch] = useState('');
@@ -16,8 +19,9 @@ export const Header = () => {
       <div className="container">
         <div className={styles.header__wrapper}>
           {/* лого */}
-          <IconLogo width={155} height={32} className={styles.header__logo} />
-
+          <Link to="/">
+            <IconLogo width={155} height={32} className={styles.header__logo} />
+          </Link>
           {/* инпут + меню */}
           <div className={styles.header__centerBlock}>
             <button type="button" className={styles.header__btnBurger}>
@@ -44,9 +48,9 @@ export const Header = () => {
             <a className={styles.header__link} href="#" aria-label="Перейти на страницу Избранное">
               <IconLike width={24} height={24} className={styles.header__iconLike} />
             </a>
-            <a className={styles.header__link} href="#" aria-label="Перейти на страницу В корзине">
-              <IconBasket width={24} height={24} className={styles.header__iconBasket} />
-            </a>
+            <Link to="/basket" className={styles.header__link} aria-label="Перейти на страницу Корзины">
+                <IconBasket width={24} height={24} className={styles.header__iconBasket} />
+                        </Link>
             <a
               className={styles.header__link}
               href="#"
