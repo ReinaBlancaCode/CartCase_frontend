@@ -73,18 +73,9 @@ function App() {
   
   return (
     <BrowserRouter>
-      <RootClassManager/>
+      <RootClassManager />
       {/* <Suspense fallback={<LoadingFallback />}> */}
       <Header />
-
-      <main>
-        <Routes>
-          <Route index element={<LazyCatalogPage />} />
-          <Route path="/basket" element={<BasketPage />} />
-        </Routes>
-      </main>
-      
-      <Footer />
 
       {/* <div style={{ width: '100%', maxWidth: '1168px', margin: '0 auto', marginBlock: '50px' }}>
         <ProductCardShort
@@ -146,15 +137,15 @@ function App() {
           message="Пока пусто… Но идеальные средства уже ждут вас в каталоге!"
           linkText="Начать покупки"
           linkUrl="#"
-        /> */} 
+        /> */}
         <Routes>
-             <Route index element={<LazyCatalogPage />} />
+          <Route index element={<LazyCatalogPage />} />
           <Route path="/product/:id" element={<LazyProductDetailPage />} />
-                    <Route path="/basket" element={<LazyBasketPage />} />
-
+          <Route path="/basket" element={<LazyBasketPage />} />
         </Routes>
       </main>
-      
+      <Footer />
+
       {/* </Suspense> */}
     </BrowserRouter>
   );
