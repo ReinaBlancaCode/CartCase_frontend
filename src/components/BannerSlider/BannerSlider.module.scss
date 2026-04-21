@@ -3,12 +3,23 @@
 
 
 .sliderContainer {
-  width: 100%;
+  width: calc( 100% + 112px );
   position: relative;
+  margin-block-start: 20px;
+  margin-left: -56px;
   margin-bottom: 32px;
+  overflow: hidden;
+
+  @include vp-1023 {
+    width: calc( 100% + 64px );
+    margin-left: -32px;
+    margin-block-start: 12px;
+  }
 
   @include vp-767 {
-    padding: 0 16px;
+    width: 100%;
+    margin: 0;
+    margin-block-start: 20px;
   }
 }
 

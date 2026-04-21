@@ -1,8 +1,11 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { lazy } from 'react';
 
 import { Footer } from './components/layout/Footer/Footer';
 import { Header } from './components/layout/Header/Header';
+import { lazy, useEffect } from 'react';
+import BasketPage from './pages/BasketPage/BasketPage';
+import { RootClassManager } from './utils/RootClassManager';
+import { useProductState } from './store/useProductsState';
 //import { lazy, useState } from 'react';
 // import { BasketPage } from './pages/BasketPage/BasketPage';
 // import { ProductDetails } from './components/ProductDetails/ProductDetails';
@@ -39,12 +42,49 @@ const LazyBasketPage = lazy(() => import('./pages/BasketPage/BasketPage'));
 // 	</div>
 // );
 
+
+type TProductResponse = {
+  id: number,
+  name: string,
+  price: number,
+  old_price: number | null,
+  currency: 'RUB',
+  image: string,
+  stock: number,
+  is_available: boolean,
+  is_critical_stock: boolean,
+  category_id: number
+}
+
+export type TProductsResponse = TProductResponse[];
+
+
+
 function App() {
+  const fetchProducts = useProductState((state) => state.fetchProducts)
+  //const isLoading = useProductStore((state) => state.isLoading)
+
+
+  useEffect(() => {
+    fetchProducts();
+  }, [fetchProducts]);
+
+  
   
   return (
     <BrowserRouter>
+      <RootClassManager/>
       {/* <Suspense fallback={<LoadingFallback />}> */}
       <Header />
+
+      <main>
+        <Routes>
+          <Route index element={<LazyCatalogPage />} />
+          <Route path="/basket" element={<BasketPage />} />
+        </Routes>
+      </main>
+      
+      <Footer />
 
       {/* <div style={{ width: '100%', maxWidth: '1168px', margin: '0 auto', marginBlock: '50px' }}>
         <ProductCardShort

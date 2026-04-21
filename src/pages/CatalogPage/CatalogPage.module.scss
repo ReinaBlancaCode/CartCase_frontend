@@ -31,6 +31,11 @@
 }
 
 .catalog {
+    display: flex; 
+    flex-direction: column;
+    width: 100%;
+    max-width: 1168px;
+
     margin-bottom: 41px;
 
     @include vp-1023 {
@@ -41,7 +46,6 @@
 .catalogLayout {
     &--open {
         display: grid;
-        margin: 0 -56px;
         gap: 32px;
         grid-auto-flow: column;
     

@@ -37,9 +37,12 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
 
                 {/* сейчас div, но потом будет img */}
                 <div className={clsx(
-                    styles.productCard__img,
-                    isFiltersOpen && styles['productCard__img--filtersOpen']
+                    styles.productCard__imgWrapper,
+                    isFiltersOpen && styles['productCard__imgWrapper--filtersOpen']
                 )} >
+                    <img className={clsx(
+                    styles.productCard__img,
+                    isFiltersOpen && styles['productCard__img--filtersOpen'])} src={product.images[0]} alt={product.name} />
                     <IconLike
                         width={21}
                         height={18}

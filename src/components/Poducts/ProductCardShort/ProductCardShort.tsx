@@ -11,7 +11,7 @@ import { LikeButton } from '@/components/ui/likeButton';
 import { DeleteButton } from '@/components/ui/deleteButton';
 
 
-interface ProductCardShortProps {
+export interface ProductCardShortProps {
   product: Product;
   value: number;
   isLiked?: boolean;

@@ -6,10 +6,10 @@
     margin: 0;
     display: grid;
     gap: 32px;
-    margin: 0 -56px;
     grid-template-columns: repeat(4, minmax(268px, 1fr));
     width: 100%;
     transition: all 0.3s ease;
+    justify-items: stretch;
 
     // @include vp-1023 {
     //     margin: 0 -32px;

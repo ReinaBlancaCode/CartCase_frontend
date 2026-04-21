@@ -2,14 +2,29 @@
 @use "../../../styles/globals/mixins" as *;
 
 .header {
-  padding: 36px 0;
-  width: 100%;
+  padding: 32px 0;
+  width: calc(100% + 112px);
+  margin-left: -56px;
+  padding-inline: 56px;
+  background-color: $base;
+
+  @include vp-1023 {
+    width: calc(100% + 64px);
+    margin-left: -32px;
+    padding-inline: 32px;
+  }
+
 
   @include vp-767 {
+    width: 100%;
+    margin: 0;
     padding: 17px 0;
+    padding-inline: 16px;
     position: fixed;
+    height: 116px;
     bottom: 0;
-    left: 0;
+    left: 0px;
+    right: 0px;
     z-index: 10;
     background-color: $base;
     border-radius: 20px 20px 0 0;
@@ -17,13 +32,13 @@
 
   &__wrapper {
     display: flex;
-    flex-direction: row;
+    width: 100%;
     justify-content: space-between;
     align-items: center;
 
     @include vp-767 {
-      justify-content: center;
       width: 100%;
+    
     }
   }
 
@@ -51,14 +66,15 @@
   &__buttonsBlock {
     display: flex;
     gap: 32px;
-    justify-content: center;
 
     @include vp-1023 {
       gap: 24px;
     }
 
     @include vp-767 {
-      gap: 16px;
+      width: 100%;
+      justify-content: space-between;
+      gap: 0;
     }
   }
 
@@ -79,7 +95,7 @@
     align-items: center;
     justify-content: center;
 
-    &:has(.header__iconSearch) {
+    &:has(.header__iconMobile) {
       display: none;
 
       @include vp-767 {
