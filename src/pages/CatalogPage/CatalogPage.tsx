@@ -6,52 +6,44 @@ import styles from './CatalogPage.module.scss';
 import BannerSlider from "@/components/BannerSlider/BannerSlider";
 import { ProductGrid } from "@/components/Poducts/ProductGrid/ProductGrid";
 // import EmblaCarousel from "@/components/BannerSlider/BannerSlider";
-import productsData from "@/data/products.json"
-import { Product } from "@/types/product";
+import { useProductState } from "@/store/useProductsState";
 
 const CatalogPage = () => {
-    const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
-    const toggleFilters = () => {
-        setIsFiltersOpen(!isFiltersOpen);
-    };
+  const toggleFilters = () => {
+    setIsFiltersOpen(!isFiltersOpen);
+  };
 
-    return (
+  const productsData = useProductState((state) => state.products)
 
-        <>
-            <BannerSlider />
-            <section className={styles.catalog}>
-                <div className="container">
+  return (
+    <>
+      <BannerSlider />
+      <section className={styles.catalog}>
+        <FiltersButton isOpen={isFiltersOpen} onClick={toggleFilters} />
 
-                    <FiltersButton
-                        isOpen={isFiltersOpen}
-                        onClick={toggleFilters} />
+        <div
+          className={clsx(styles.catalogLayout, {
+            [styles['catalogLayout--open']]: isFiltersOpen,
+          })}
+        >
+          <aside
+            className={clsx(styles.filtersSidebar, {
+              [styles['filtersSidebar--open']]: isFiltersOpen,
+            })}
+          >
+            <Filters />
+          </aside>
 
-                    <div className={clsx(styles.catalogLayout, {
-                        [styles['catalogLayout--open']]: isFiltersOpen
-                    })} >
-                        <aside className={clsx(styles.filtersSidebar, {
-                            [styles['filtersSidebar--open']]: isFiltersOpen
-                        })}>
-                            <Filters />
-                        </aside>
-
-
-
-                        {/* <div className={clsx(styles.productsWrapper, {
+          {/* <div className={clsx(styles.productsWrapper, {
                             [styles['productsWrapper--filtersOpen']]: isFiltersOpen
                         })}> */}
-                        <ProductGrid
-                            productsData={productsData as Product[]}
-                            isFiltersOpen={isFiltersOpen}
-                        />
-                        {/* </div> */}
-                    </div>
-                </div>
-            </section>
-        </>
-    )
-
-
-}
+          <ProductGrid productsData={productsData} isFiltersOpen={isFiltersOpen} />
+          {/* </div> */}
+        </div>
+      </section>
+    </>
+  );
+};
 export default CatalogPage;

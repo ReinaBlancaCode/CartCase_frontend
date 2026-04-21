@@ -1,6 +1,32 @@
 @use '../styles/globals/variables' as vars;
-@use '../styles/globals/mixins' as mix;
+@use '../styles/globals/mixins' as *;
 @use '../styles/globals/reboot' as reboot;
 @use '../styles/globals/normalize' as norm;
 @use '../styles/globals/fonts' as font;
 @use '../styles/globals/container' as cont;
+
+
+#root {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-inline: 56px;
+  display: flex;
+  flex-direction: column;
+
+  &.basketLayout {
+    background-color: #F8F8F8;
+  }
+
+  @include vp-1023 {
+    padding-inline: 32px;
+  }
+
+  @include vp-767 {
+    position: relative;
+    padding-inline: 16px;
+  }
+
+  
+}

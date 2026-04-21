@@ -2,9 +2,27 @@
 @use "../../../styles/globals/mixins" as *;
 
 .footer {
-    @include vp-767 {
-        background-color: $background-basket;
+    padding: 32px 0;
+    width: calc(100% + 112px);
+    margin-left: -56px;
+    padding-inline: 56px;
+    font-family: 'Manrope', monospace;
+
+    @include vp-1023 {
+        width: calc(100% + 64px);
+        margin-left: -32px;
+        padding-inline: 32px;
     }
+   
+
+
+    @include vp-767 {
+        padding-block-start: 38px;
+        padding-block-end: 171px;
+        background-color: $background-basket;
+        margin-left: -16px;
+        
+        }
 
     &__logoLink {
         display: block;
@@ -19,29 +37,16 @@
 
 
         @include vp-1023 {
-            grid-template-columns: 164px auto;
-            gap: 51px;
-            padding: 24px 0 24px 0;
+            grid-template-columns: 152px auto;
+            gap: 55px;
         }
-
-
-
-        @include vp-1124 {
-            padding: 24px;
-            grid-template-columns: 164px auto;
-        }
-
     
 
         @include vp-767 {
             display: flex;
             flex-direction: column;
-            padding: 32px 0 171px 0;
             gap: 32px;
         }
-
-    
-
     }
 
     &__logo {
@@ -97,6 +102,7 @@
         font-weight: 400;
         font-size: 16px;
         color: $text;
+        line-height: 1.375;
 
         @include vp-1023 {
             display: none;
@@ -140,22 +146,10 @@
     &__links {
         display: grid;
         gap: 32px;
-        grid-template-columns: repeat(3, minmax(268px, 268px));
-
-        @media (max-width: 1124px) {
-            grid-template-columns: repeat(3, minmax(238px, 238px));
-            gap: 40px;
-        }
+        grid-template-columns: repeat(3, 1fr);
 
         @include vp-1023 {
-            grid-template-columns: repeat(3, minmax(186px, 186px));
-            gap: 40px;
-        }
-    @media (max-width: 1054px) {
-            grid-template-columns: repeat(3, minmax(244px, 244px));
-        }
-        @media (max-width: 960px) {
-            grid-template-columns: repeat(3, minmax(186px, 186px));
+            grid-template-columns: repeat(2, max-content) auto;
             gap: 40px;
         }
 
@@ -166,7 +160,6 @@
         }
 
         @media (max-width: 864px) {
-            grid-template-columns: repeat(3, minmax(168px, 168px));
             gap: 24px;
         }
 
@@ -212,6 +205,16 @@
         display: block;
         cursor: pointer;
         text-decoration: none;
+        line-height: 1.375;
+        line-height: calc(25 / 16);
+
+        @include vp-1023 {
+            line-height: 1.375;
+        }
+
+        @include vp-767 {
+            line-height: calc(25 / 16);
+        }
     }
 
     &__svg {

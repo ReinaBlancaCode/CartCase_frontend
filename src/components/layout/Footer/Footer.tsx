@@ -7,7 +7,6 @@ import IconTg from "../../../assets/icons/icon-link-Tg.svg?react";
 export const Footer = () => {
     return (
         <footer className={styles.footer}>
-            <div className="container">
                 <div className={styles.footer__wrapper}>
                     <div className={styles.footer__x}>
                         <a href="#" className={styles.footer__logoLink}>
@@ -110,7 +109,6 @@ export const Footer = () => {
                     </div>
                     {/* </div> */}
                 </div>
-            </div>
         </footer>
     )
 }
