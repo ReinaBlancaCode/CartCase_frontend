@@ -152,18 +152,19 @@ export const ProductCardShort = ({
               {showCartStatus  && 
                 <div className={styles.productCartStatus}>
                   <CustomButton
-                    text={isOutOfStock && isDesktop ? 'Смотреть похожие' : isOutOfStock ? 'Похожие' : undefined}
-                    variant={isOutOfStock ? "not-available" : "add"}
+                    element={!isOutOfStock ? 'counter' : 'link'}
                     disabled={false}
                     aria-disabled={isOutOfStock}
-                    aria-lable='Смотреть похожие товары'
+                    aria-label='Смотреть похожие товары'
                     className={clsx(
                       styles.productCardButton,
                       isOutOfStock && styles.outOfStock
                     )}
                     onClick={isOutOfStock ? onClick : undefined}
                   >
-                    {!isOutOfStock &&
+                    {isOutOfStock ? (
+                      <Link to={'/similar'}>{isDesktop ? 'Смотреть похожие' : 'Похожие'}</Link>
+                    ) : (
                       <Counter 
                         value={currentValue} 
                         maxValue={product.stock} 
@@ -172,6 +173,7 @@ export const ProductCardShort = ({
                         handleKeyDownIncrement={(e) => handleKeyDown(e, 'increment')}
                         handleKeyDownDecrement={(e) => handleKeyDown(e, 'decrement')}                  
                       />
+                    )
                     }
                   </CustomButton>
 
@@ -215,7 +217,6 @@ export const ProductCardShort = ({
         (<div className={styles.productCartStatusWrapper}>
           <div className={styles.productCartStatus}>
             <CustomButton
-              variant={isOutOfStock ? "not-available" : "add"}
               disabled={isOutOfStock}
               aria-disabled={isOutOfStock}
               aria-lable='Смотреть похожие товары'
