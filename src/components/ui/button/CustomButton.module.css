@@ -1,0 +1,85 @@
+.component {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: inherit;
+  box-sizing: border-box;
+  cursor: pointer;
+  border: none;
+  border-radius: 20px;
+  padding-inline: 29px;
+  font-size: 16px;
+  line-height: 1.375;
+  color: #202020;
+  white-space: nowrap;
+}
+.component.button {
+  background-color: #FFF59A;
+}
+.component.button:hover {
+  background-color: #E8D105;
+}
+.component.button:active {
+  background-color: #E8D105;
+}
+.component.button:disabled {
+  background-color: #CCCCCC;
+  color: #FFFFFF;
+}
+.component.link {
+  background-color: #F8F5DF;
+}
+.component.link:hover {
+  background-color: #F0E9AB;
+}
+.component.link:active {
+  background-color: #E6DB72;
+}
+.component.link:disabled {
+  background-color: #CCCCCC;
+  color: #FFFFFF;
+}
+.component.counter {
+  background-color: #F8F5DF;
+}
+.component.promo {
+  height: 30px;
+  background-color: #FFF59A;
+}
+.component.promo:hover {
+  background-color: #E8D105;
+}
+.component.promo:active {
+  background-color: #E8D105;
+}
+.component.promo.promoCodeSuccess {
+  background-color: #A8E3B3;
+}
+.component.promo.promoCodeSuccess:hover, .component.promo.promoCodeSuccess:active {
+  background-color: #4EB762;
+}
+.component.fullWidth {
+  width: 100%;
+}
+.component.width150 {
+  width: 150px;
+  /*@include vp-1023 {
+      width: 126px;
+  }*/
+}
+.component.width183 {
+  width: 183px;
+}
+.component.width240 {
+  width: 240px;
+}
+.component.height30 {
+  height: 30px;
+}
+.component.height35 {
+  height: 35px;
+}
+.component.height44 {
+  height: 44px;
+}/*# sourceMappingURL=CustomButton.module.css.map */

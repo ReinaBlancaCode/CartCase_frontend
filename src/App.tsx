@@ -114,8 +114,7 @@ function App() {
 
         </Routes>
       </main>
-      <Footer />
-
+      
       {/* </Suspense> */}
     </BrowserRouter>
   );

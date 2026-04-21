@@ -1,0 +1,65 @@
+.filtersSidebar {
+  width: 268px;
+  height: auto;
+  background: white;
+  display: none;
+}
+.filtersSidebar--open {
+  display: block;
+}
+@media (max-width: 1080px) {
+  .filtersSidebar--open {
+    width: 175px;
+  }
+}
+@media (max-width: 1023px) {
+  .filtersSidebar--open {
+    width: 175px;
+  }
+}
+@media (max-width: 767px) {
+  .filtersSidebar {
+    width: 100%;
+  }
+}
+
+.catalog {
+  margin-bottom: 41px;
+}
+@media (max-width: 1023px) {
+  .catalog {
+    margin-bottom: 60px;
+  }
+}
+
+.catalogLayout--open {
+  display: grid;
+  margin: 0 -56px;
+  gap: 32px;
+  grid-auto-flow: column;
+}
+@media (max-width: 1023px) {
+  .catalogLayout--open {
+    gap: 23px;
+    margin: 0 -32px;
+  }
+}
+@media (max-width: 1103px) {
+  .catalogLayout--open {
+    margin: 0 auto;
+  }
+}
+
+.productsWrapper {
+  flex: 1;
+  transition: width 0.3s ease;
+  width: 100%;
+}
+.productsWrapper--filtersOpen {
+  width: auto;
+}
+@media (max-width: 767px) {
+  .productsWrapper--filtersOpen {
+    display: none;
+  }
+}/*# sourceMappingURL=CatalogPage.module.css.map */

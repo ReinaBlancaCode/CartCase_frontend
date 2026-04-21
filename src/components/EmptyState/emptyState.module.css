@@ -1,0 +1,67 @@
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  font-family: "Manrope", monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.375;
+}
+.emptyState * {
+  margin: 0;
+}
+@media (max-width: 1023px) {
+  .emptyState {
+    gap: 48px;
+  }
+}
+@media (max-width: 767px) {
+  .emptyState {
+    padding-inline: 16px;
+    align-items: center;
+    gap: 24px;
+  }
+  .emptyState * {
+    text-align: center;
+  }
+}
+.emptyStateContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: left;
+  gap: 16px;
+}
+.emptyStateTitle {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.357;
+}
+@media (max-width: 1023px) {
+  .emptyStateTitle {
+    font-size: 24px;
+    line-height: 1.375;
+  }
+}
+@media (max-width: 767px) {
+  .emptyStateTitle {
+    font-size: 20px;
+    line-height: 1.35;
+  }
+}
+.emptyStateLink {
+  line-height: 0;
+}
+.emptyStateButton {
+  height: 35px;
+  padding-inline: 32px;
+}
+@media (max-width: 1023px) {
+  .emptyStateButton {
+    padding-inline: 25px;
+  }
+}
+@media (max-width: 767px) {
+  .emptyStateButton {
+    padding-inline: 32px;
+  }
+}/*# sourceMappingURL=emptyState.module.css.map */

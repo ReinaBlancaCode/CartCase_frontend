@@ -1,0 +1,19 @@
+.likeButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  text-align: end;
+  height: 24px;
+  transition: 0.2s all linear;
+  cursor: pointer;
+}
+.likeButton .filledIcon {
+  display: none;
+}
+.likeButton:hover .filledIcon, .likeButton:active .filledIcon, .likeButton.isLiked .filledIcon {
+  display: block;
+}
+.likeButton:hover .strokeIcon, .likeButton:active .strokeIcon, .likeButton.isLiked .strokeIcon {
+  display: none;
+}/*# sourceMappingURL=likeButton.module.css.map */
