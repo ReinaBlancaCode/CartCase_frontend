@@ -29,8 +29,8 @@ export const LikeButton: React.FC<TLikeButtonProps> = memo(
       role='button'
       tabIndex={0}
       aria-label={isLiked ? 'Удалить из Избранного' : 'Добавить в Избранное'}>
-        <IconLike className={styles.strokeIcon} title='Добавить в Избранное' />
-        <IconLikeFilled className={styles.filledIcon} title='Удалить из Избранного' />
+        <IconLike className={styles.strokeIcon} title='Добавить в Избранное' width={21} height={18}/>
+        <IconLikeFilled className={styles.filledIcon} title='Удалить из Избранного' width={21} height={18}/>
     </div>
   )
 );
