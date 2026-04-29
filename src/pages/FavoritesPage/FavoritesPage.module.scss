@@ -1,0 +1,21 @@
+@use '../../styles/globals/mixins' as *;
+
+.favoritesSection {
+  padding-top: fluid(20px, 28px, 56px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+
+  &.empty {
+    padding-top: fluid(32px, 48px, 56px);
+
+    @include vp-767 {
+      min-height: calc(100svh - 116px);
+    }
+  }
+}
+
+.title {
+  font-size: 24px;
+  margin: 0 0 fluid(25px, 32px, 48px);
+}

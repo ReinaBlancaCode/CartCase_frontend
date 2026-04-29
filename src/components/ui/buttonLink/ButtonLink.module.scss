@@ -1,0 +1,11 @@
+.buttonLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: $primary;
+  width: fit-content;
+  min-height: 35px;
+  padding: 6.5px 32px;
+  border-radius: 20px;
+}

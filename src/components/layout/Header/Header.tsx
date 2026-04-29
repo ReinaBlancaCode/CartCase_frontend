@@ -45,7 +45,11 @@ export const Header = () => {
           <a className={styles.header__link} href="#" aria-label="Перейти на страницу Поиск">
             <IconSearch width={32} height={32} className={styles.header__iconMobile} />
           </a>
-          <a className={styles.header__link} href="#" aria-label="Перейти на страницу Избранное">
+          <a
+            className={styles.header__link}
+            href="/product/favorites"
+            aria-label="Перейти на страницу Избранное"
+          >
             <IconLike width={24} height={24} className={styles.header__iconLike} />
           </a>
           <Link

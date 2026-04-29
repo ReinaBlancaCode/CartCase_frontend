@@ -6,6 +6,8 @@ import { lazy, useEffect } from 'react';
 import BasketPage from './pages/BasketPage/BasketPage';
 import { RootClassManager } from './utils/RootClassManager';
 import { useProductState } from './store/useProductsState';
+import CatalogPage from './pages/CatalogPage/CatalogPage';
+
 //import { lazy, useState } from 'react';
 // import { BasketPage } from './pages/BasketPage/BasketPage';
 // import { ProductDetails } from './components/ProductDetails/ProductDetails';
@@ -29,10 +31,9 @@ import { useProductState } from './store/useProductsState';
 // const LazyProductDetailPage = lazy(() => import('./pages/ProductDetailPage/ProductDetailPage'));
 // const LazyBasketPage = lazy(() => import('./pages/BasketPage/BasketPage'));
 
-const LazyCatalogPage = lazy(() => import('./pages/CatalogPage/CatalogPage'));
 const LazyProductDetailPage = lazy(() => import('./pages/ProductDetailPage/ProductDetailPage'));
 const LazyBasketPage = lazy(() => import('./pages/BasketPage/BasketPage'));
-
+const LazyFavoritesPage = lazy(() => import('./pages/FavoritesPage/FavoritesPage'));
 
 //Заготовка под лоадер
 // const LoadingFallback = () => (
@@ -42,35 +43,29 @@ const LazyBasketPage = lazy(() => import('./pages/BasketPage/BasketPage'));
 // 	</div>
 // );
 
-
 type TProductResponse = {
-  id: number,
-  name: string,
-  price: number,
-  old_price: number | null,
-  currency: 'RUB',
-  image: string,
-  stock: number,
-  is_available: boolean,
-  is_critical_stock: boolean,
-  category_id: number
-}
+  id: number;
+  name: string;
+  price: number;
+  old_price: number | null;
+  currency: 'RUB';
+  image: string;
+  stock: number;
+  is_available: boolean;
+  is_critical_stock: boolean;
+  category_id: number;
+};
 
 export type TProductsResponse = TProductResponse[];
 
-
-
 function App() {
-  const fetchProducts = useProductState((state) => state.fetchProducts)
+  const fetchProducts = useProductState((state) => state.fetchProducts);
   //const isLoading = useProductStore((state) => state.isLoading)
-
 
   useEffect(() => {
     fetchProducts();
   }, [fetchProducts]);
 
-  
-  
   return (
     <BrowserRouter>
       <RootClassManager />
@@ -139,9 +134,10 @@ function App() {
           linkUrl="#"
         /> */}
         <Routes>
-          <Route index element={<LazyCatalogPage />} />
+          <Route index element={<CatalogPage />} />
           <Route path="/product/:id" element={<LazyProductDetailPage />} />
           <Route path="/basket" element={<LazyBasketPage />} />
+          <Route path="/product/favorites" element={<LazyFavoritesPage />} />
         </Routes>
       </main>
       <Footer />

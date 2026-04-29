@@ -4,10 +4,11 @@
 *::after,
 *::before {
   box-sizing: border-box;
-//  border: 1px solid rgb(221, 155, 155)
+  //  border: 1px solid rgb(221, 155, 155)
 }
 
-html, body {
+html,
+body {
   width: 100%;
   min-height: 100vh;
   margin: 0;
@@ -16,7 +17,6 @@ html, body {
   font-family: $ff-primary;
   font-style: normal;
   font-weight: 400;
-  line-height: 18px;
   color: $text;
   background-color: $base;
   overflow-x: hidden;
@@ -33,7 +33,7 @@ img {
 }
 
 a {
-  color:$text;
+  color: $text;
   text-decoration: none;
 }
 

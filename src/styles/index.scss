@@ -4,7 +4,7 @@
 @use '../styles/globals/normalize' as norm;
 @use '../styles/globals/fonts' as font;
 @use '../styles/globals/container' as cont;
-
+@forward './globals/visually-hidden.scss';
 
 #root {
   width: 100%;
@@ -16,7 +16,7 @@
   flex-direction: column;
 
   &.basketLayout {
-    background-color: #F8F8F8;
+    background-color: #f8f8f8;
   }
 
   @include vp-1023 {
@@ -27,6 +27,4 @@
     position: relative;
     padding-inline: 16px;
   }
-
-  
 }
