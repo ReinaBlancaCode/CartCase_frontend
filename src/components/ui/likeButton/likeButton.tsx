@@ -21,16 +21,17 @@ export const LikeButton: React.FC<TLikeButtonProps> = memo(
     disabled
   }) => (
     <div 
-      onClick={onClick} 
+      onClick={disabled ? undefined : onClick}
       className={clsx(
         styles.likeButton,
         isLiked && styles.isLiked,
         className)} 
       role='button'
-      tabIndex={0}
+      tabIndex={disabled ? -1 : 0}
+      aria-disabled={disabled || undefined}
       aria-label={isLiked ? 'Удалить из Избранного' : 'Добавить в Избранное'}>
-        <IconLike className={styles.strokeIcon} title='Добавить в Избранное' />
-        <IconLikeFilled className={styles.filledIcon} title='Удалить из Избранного' />
+        <IconLike className={styles.strokeIcon} title='Добавить в Избранное' width={21} height={18}/>
+        <IconLikeFilled className={styles.filledIcon} title='Удалить из Избранного' width={21} height={18}/>
     </div>
   )
 );
