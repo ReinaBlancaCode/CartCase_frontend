@@ -10,13 +10,21 @@ import styles from './ProductCard.module.scss';
 export interface ProductCardProps {
   product: Product;
   isFiltersOpen?: boolean;
+  handleUndoRemove?: (productId: number) => void;
 }
 
-export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
+export const ProductCard = ({ product, isFiltersOpen, handleUndoRemove }: ProductCardProps) => {
   const isOutOfStock = product.stock === 0;
 
   // Функция тоггл из стора для добавления/удаления товара из избранного
   const toggleFavorite = useProductState((state) => state.toggleFavorite);
+
+  const handleFavoriteClick = () => {
+    toggleFavorite(product.id);
+    if (product.favorite && handleUndoRemove) {
+      handleUndoRemove(product.id);
+    }
+  };
 
   return (
     <div
@@ -28,7 +36,7 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
     >
       <LikeButton
         className={styles.productCard__favoriteButton}
-        onClick={() => toggleFavorite(product.id)}
+        onClick={handleFavoriteClick}
         isLiked={product.favorite}
       />
 

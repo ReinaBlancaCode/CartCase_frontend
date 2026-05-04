@@ -4,13 +4,29 @@
   padding-top: fluid(20px, 28px, 56px);
   display: flex;
   flex-direction: column;
-  position: relative;
+}
 
-  &.empty {
-    padding-top: fluid(32px, 48px, 56px);
+.empty {
+  padding-top: fluid(32px, 48px, 56px);
 
-    @include vp-767 {
-      min-height: calc(100svh - 116px);
+  //скрываем заголовок, когда нет избранного, но оставляем его для доступности
+  .title {
+    position: absolute;
+    opacity: 0;
+    margin: 0;
+    width: 0;
+    height: 0;
+  }
+
+  @include vp-767 {
+    min-height: calc(100svh - 116px);
+
+    // показываем заголовок, если нет избранного на мобильных устройствах
+    .title {
+      position: static;
+      opacity: 1;
+      width: auto;
+      height: auto;
     }
   }
 }
