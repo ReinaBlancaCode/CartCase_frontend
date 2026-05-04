@@ -24,4 +24,4 @@ export const ProductSchema = z.object({
   discountNumber: z.number().optional(),
 });
 
-export type Product = z.infer<typeof ProductSchema>;
+export type Product = z.infer<typeof ProductSchema> & { favorite: boolean };

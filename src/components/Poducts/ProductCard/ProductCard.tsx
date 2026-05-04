@@ -19,6 +19,13 @@ export const ProductCard = ({ product, isFiltersOpen, handleUndoRemove }: Produc
   // Функция тоггл из стора для добавления/удаления товара из избранного
   const toggleFavorite = useProductState((state) => state.toggleFavorite);
 
+  const handleFavoriteClick = () => {
+    toggleFavorite(product.id);
+    if (product.favorite && handleUndoRemove) {
+      handleUndoRemove(product.id);
+    }
+  };
+
   return (
     <div
       className={clsx(
@@ -29,10 +36,7 @@ export const ProductCard = ({ product, isFiltersOpen, handleUndoRemove }: Produc
     >
       <LikeButton
         className={styles.productCard__favoriteButton}
-        onClick={() => {
-          toggleFavorite(product.id);
-          if (product.favorite && handleUndoRemove) handleUndoRemove(product.id);
-        }}
+        onClick={handleFavoriteClick}
         isLiked={product.favorite}
       />
 
