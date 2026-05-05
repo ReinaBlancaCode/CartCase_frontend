@@ -1,5 +1,6 @@
 node_modules
 # Ignore compiled CSS files
+.env
 *.css
 *.css.map
 !*.module.css

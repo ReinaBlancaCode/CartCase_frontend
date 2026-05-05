@@ -22,6 +22,7 @@ export const ProductSchema = z.object({
   isAvailable: z.boolean(),
   isDiscounted: z.boolean(),
   discountNumber: z.number().optional(),
+  categoryId: z.number().optional()
 });
 
 export type Product = z.infer<typeof ProductSchema>
