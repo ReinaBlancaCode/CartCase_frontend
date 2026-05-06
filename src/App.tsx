@@ -6,6 +6,7 @@ import { lazy, useEffect } from 'react';
 import { RootClassManager } from './utils/RootClassManager';
 import { useProductsState } from './store/useProductsState';
 import { useCategoriesState } from './store/useCategoryState';
+import CatalogPage from './pages/CatalogPage/CatalogPage';
 //import { lazy, useState } from 'react';
 // import { BasketPage } from './pages/BasketPage/BasketPage';
 // import { ProductDetails } from './components/ProductDetails/ProductDetails';

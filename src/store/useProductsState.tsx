@@ -1,7 +1,6 @@
 import { Product } from '@/types/product';
 import { create } from 'zustand';
 
-
 type ProductResponse = {
   id: number;
   name: string;
@@ -74,56 +73,55 @@ export const useProductsState = create<ProductsState>((set) => ({
   fetchProducts: async () => {
     set({ isLoading: true, error: null });
 
-      try {
-        const baseUrl = '/api/catalog/products';
-        const response = await fetch(baseUrl);
-        set({ isLoading: true, error: null });
+    try {
+      const baseUrl = '/api/catalog/products';
+      const response = await fetch(baseUrl);
+      set({ isLoading: true, error: null });
 
-        if (!response.ok) {
-          throw new Error(`Ошибка: ${response.status}`);
-        }
-
-        const data: ProductResponse[] = await response.json();
-
-        const dataModifyed = data.map(mapToProduct);
-
-        set({ products: dataModifyed });
-      } catch (err: any) {
-        set({ error: err.message });
-      } finally {
-        set({ isLoading: false });
+      if (!response.ok) {
+        throw new Error(`Ошибка: ${response.status}`);
       }
-    },
-    toggleFavorite: (productId: number) => {
-      set((state) => {
-        // Находим товар по id
-        const product = state.products.find((item) => item.id === productId);
-        if (!product) {
-          return state;
-        }
 
-        // Смотрим, был ли товар уже в избранном
-        const isFavorite = state.favorites.some((item) => item.id === productId);
+      const data: ProductResponse[] = await response.json();
 
-        // Собираем новый список избранного
-        const nextFavorites = isFavorite
-          ? state.favorites.filter((item) => item.id !== productId)
-          : [{ ...product, favorite: true }, ...state.favorites];
+      const dataModifyed = data.map(mapToProduct);
 
-        // Обновляем флаг favorite только у нужного товара
-        const nextProducts = state.products.map((item) =>
-          item.id === productId ? { ...item, favorite: !isFavorite } : item
-        );
+      set({ products: dataModifyed });
+    } catch (err: any) {
+      set({ error: err.message });
+    } finally {
+      set({ isLoading: false });
+    }
+  },
+  toggleFavorite: (productId: number) => {
+    set((state) => {
+      // Находим товар по id
+      const product = state.products.find((item) => item.id === productId);
+      if (!product) {
+        return state;
+      }
 
-        // Сохраняем итог в sessionStorage
-        sessionStorage.setItem('favoriteProducts', JSON.stringify(nextFavorites));
+      // Смотрим, был ли товар уже в избранном
+      const isFavorite = state.favorites.some((item) => item.id === productId);
 
-        // Возвращаем новое состояние store
-        return {
-          favorites: nextFavorites,
-          products: nextProducts,
-        };
-      });
-    },
-  };
-});
+      // Собираем новый список избранного
+      const nextFavorites = isFavorite
+        ? state.favorites.filter((item) => item.id !== productId)
+        : [{ ...product, favorite: true }, ...state.favorites];
+
+      // Обновляем флаг favorite только у нужного товара
+      const nextProducts = state.products.map((item) =>
+        item.id === productId ? { ...item, favorite: !isFavorite } : item
+      );
+
+      // Сохраняем итог в sessionStorage
+      sessionStorage.setItem('favoriteProducts', JSON.stringify(nextFavorites));
+
+      // Возвращаем новое состояние store
+      return {
+        favorites: nextFavorites,
+        products: nextProducts,
+      };
+    });
+  },
+}));

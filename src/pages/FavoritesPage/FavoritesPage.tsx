@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import { ProductGrid } from '@/components/Poducts/ProductGrid';
-import { useProductState } from '@/store/useProductsState';
+import { ProductGrid } from '@/components/Products/ProductGrid';
+import { useProductsState } from '@/store/useProductsState';
 import { EmptyState } from '@/components/EmptyState';
 import styles from './FavoritesPage.module.scss';
 import { FavoriteRemovedToast } from './FavoriteRemovedToast/FavoriteRemovedToast';
@@ -9,7 +9,7 @@ import { FavoriteRemovedToast } from './FavoriteRemovedToast/FavoriteRemovedToas
 const FavoritesPage = () => {
   const [lastRemovedProduct, setLastRemovedProduct] = useState<number | null>(null);
 
-  const favoriteProducts = useProductState((state) => state.favorites);
+  const favoriteProducts = useProductsState((state) => state.favorites);
 
   const hasProducts = favoriteProducts.length > 0;
 

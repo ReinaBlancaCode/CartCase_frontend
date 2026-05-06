@@ -1,5 +1,5 @@
 import { CustomButton } from '@/components/ui/button';
-import { useProductState } from '@/store/useProductsState';
+import { useProductsState } from '@/store/useProductsState';
 import styles from './FavoriteRemovedToast.module.scss';
 
 interface FavoriteRemovedToastProps {
@@ -12,7 +12,7 @@ export const FavoriteRemovedToast = ({
   productId,
   setLastRemovedProduct,
 }: FavoriteRemovedToastProps) => {
-  const undoFavorite = useProductState((state) => state.toggleFavorite);
+  const undoFavorite = useProductsState((state) => state.toggleFavorite);
 
   return (
     <div className={styles.toast} role='status' aria-live='polite'>

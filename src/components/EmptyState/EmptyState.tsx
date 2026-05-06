@@ -8,6 +8,7 @@ interface EmptyStateProps {
   text: string;
   link?: string;
   className?: string;
+  btnText: string;
 }
 
 export const EmptyState: FC<EmptyStateProps> = ({
