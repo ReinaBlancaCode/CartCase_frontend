@@ -1,8 +1,8 @@
-@use "../../styles/globals/variables" as *;
-@use "../../styles/globals/mixins" as *;
+@use '../../styles/globals/variables' as *;
+@use '../../styles/globals/mixins' as *;
 
 .basketItemsList {
-  display: flex; 
+  display: flex;
   flex-direction: column;
   width: 100%;
   background-color: $base;
@@ -10,12 +10,12 @@
   padding: 20px 24px;
 
   @include vp-767 {
-    width: calc(100% + 32px); 
+    width: calc(100% + 32px);
     margin-inline-start: -16px;
   }
 
   &Heading {
-    display: flex; 
+    display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
@@ -38,7 +38,7 @@
 
   &DeleteBtn {
     display: flex;
-    justify-content: center; 
+    justify-content: center;
     align-items: center;
     line-height: 0;
     padding: 0;
@@ -49,7 +49,7 @@
   }
 
   &Content {
-    display: flex; 
+    display: flex;
     flex-direction: column;
     gap: 20px;
     padding-block-start: 20px;
@@ -59,5 +59,8 @@
   &Register {
     margin: 0;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
   }
 }

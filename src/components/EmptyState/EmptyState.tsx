@@ -6,7 +6,6 @@ import styles from './emptyState.module.scss';
 interface EmptyStateProps {
   title: string;
   text: string;
-  btnText: string;
   link?: string;
   className?: string;
 }

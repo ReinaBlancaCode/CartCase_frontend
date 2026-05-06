@@ -1,0 +1,75 @@
+@use '../../../styles/globals/mixins' as *;
+
+.productGrid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 32px;
+  grid-template-columns: repeat(4, minmax(268px, 1fr));
+  width: 100%;
+  transition: all 0.3s ease;
+  justify-items: stretch;
+
+  // @include vp-1023 {
+  //     margin: 0 -32px;
+  //     grid-template-columns: repeat(3, minmax(240px, 1fr));
+  //     gap: 25px;
+  // }
+
+  @media (max-width: 1250px) {
+    margin: 0 0;
+    grid-template-columns: repeat(3, minmax(240px, 1fr));
+    gap: 25px;
+  }
+
+  @media (max-width: 1023px) {
+    margin: 0 0;
+    grid-template-columns: repeat(3, minmax(240px, 1fr));
+    gap: 25px;
+  }
+
+  @media (max-width: 849px) {
+    grid-template-columns: repeat(2, 1fr);
+    margin: 0 auto;
+  }
+
+  @include vp-767 {
+    margin: 0 0;
+    grid-template-columns: repeat(2, minmax(164px, 1fr));
+    gap: 16px;
+  }
+
+  // Когда фильтры открыты - меняем количество колонок и размер карточек
+  &--filtersOpen {
+    grid-template-columns: repeat(4, minmax(190px, 190px));
+    gap: 36px;
+
+    @media (max-width: 1250px) {
+      grid-template-columns: repeat(3, minmax(190px, 190px));
+      gap: 30px;
+    }
+
+    @include vp-1023 {
+      grid-template-columns: repeat(3, minmax(174px, 174px));
+      gap: 23px;
+    }
+
+    @media (max-width: 849px) {
+      grid-template-columns: repeat(2, minmax(190px, 190px));
+      gap: 24px;
+    }
+    @include vp-767 {
+      display: none;
+      padding: 0 12px 0 12px;
+    }
+  }
+
+  &__item {
+    min-width: 0;
+    // width: 100%;
+    // /* карточка занимает всю ширину колонки */
+    // max-width: 240px;
+    // transition: width 0.3s ease;
+  }
+}
