@@ -6,14 +6,15 @@ import clsx from 'clsx';
 export interface productGridProps {
   productsData: Product[];
   isFiltersOpen?: boolean;
+  handleUndoRemove?: (productId: number) => void;
 }
 
-export const ProductGrid = ({ productsData, isFiltersOpen }: productGridProps) => {
+export const ProductGrid = ({ productsData, isFiltersOpen, handleUndoRemove }: productGridProps) => {
   return (
     <ul className={clsx(styles.productGrid, isFiltersOpen && styles['productGrid--filtersOpen'])}>
       {productsData.map((product) => (
         <li key={product.id} className={styles.productGrid__item}>
-          <ProductCard product={product} isFiltersOpen={isFiltersOpen} />
+          <ProductCard product={product} isFiltersOpen={isFiltersOpen} handleUndoRemove={handleUndoRemove} />
         </li>
       ))}
     </ul>

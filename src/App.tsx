@@ -6,6 +6,7 @@ import { lazy, useEffect } from 'react';
 import { RootClassManager } from './utils/RootClassManager';
 import { useProductsState } from './store/useProductsState';
 import { useCategoriesState } from './store/useCategoryState';
+import CatalogPage from './pages/CatalogPage/CatalogPage';
 //import { lazy, useState } from 'react';
 // import { BasketPage } from './pages/BasketPage/BasketPage';
 // import { ProductDetails } from './components/ProductDetails/ProductDetails';
@@ -29,9 +30,9 @@ import { useCategoriesState } from './store/useCategoryState';
 // const LazyProductDetailPage = lazy(() => import('./pages/ProductDetailPage/ProductDetailPage'));
 // const LazyBasketPage = lazy(() => import('./pages/BasketPage/BasketPage'));
 
-const LazyCatalogPage = lazy(() => import('./pages/CatalogPage/CatalogPage'));
 const LazyProductDetailPage = lazy(() => import('./pages/ProductDetailPage/ProductDetailPage'));
 const LazyBasketPage = lazy(() => import('./pages/BasketPage/BasketPage'));
+const LazyFavoritesPage = lazy(() => import('./pages/FavoritesPage/FavoritesPage'));
 
 //Заготовка под лоадер
 // const LoadingFallback = () => (
@@ -119,9 +120,10 @@ function App() {
           linkUrl="#"
         /> */}
         <Routes>
-          <Route index element={<LazyCatalogPage />} />
+          <Route index element={<CatalogPage />} />
           <Route path="/product/:id" element={<LazyProductDetailPage />} />
           <Route path="/basket" element={<LazyBasketPage />} />
+          <Route path="/product/favorites" element={<LazyFavoritesPage />} />
         </Routes>
       </main>
       <Footer />

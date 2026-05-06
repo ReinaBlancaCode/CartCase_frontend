@@ -1,4 +1,4 @@
-import z from "zod";
+import z from 'zod';
 
 export const ProductSchema = z.object({
   id: z.number(),
@@ -25,4 +25,4 @@ export const ProductSchema = z.object({
   categoryId: z.number().optional()
 });
 
-export type Product = z.infer<typeof ProductSchema>
+export type Product = z.infer<typeof ProductSchema> & { favorite: boolean };

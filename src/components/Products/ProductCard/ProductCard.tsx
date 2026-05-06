@@ -1,23 +1,37 @@
 import { Product } from '@/types/product';
-import styles from './ProductCard.module.scss';
 import IconStar from '../../../assets/icons/Icon-star-grey.svg?react';
 import clsx from 'clsx';
 import { CustomButton } from '@/components/ui/button/Button';
-import IconLike from '../../../assets/icons/icon-like.svg?react';
 import { Link } from 'react-router-dom';
 import { useCategoriesState } from '@/store/useCategoryState';
 import { useBasketState } from '@/store/useBasketState';
 import { Counter } from '@/components/ui/counter';
 import { useCountActions } from '@/utils/useCountActions';
 import { useCallback } from 'react';
+import { useProductsState } from '@/store/useProductsState';
+import { LikeButton } from '@/components/ui/likeButton';
+import styles from './ProductCard.module.scss';
 
 export interface ProductCardProps {
   product: Product;
   isFiltersOpen?: boolean;
+  handleUndoRemove?: (productId: number) => void;
 }
 
-export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
+export const ProductCard = ({ product, isFiltersOpen, handleUndoRemove }: ProductCardProps) => {
   const isOutOfStock = product.stock === 0;
+
+  // Функция тоггл из стора для добавления/удаления товара из избранного
+  const toggleFavorite = useProductsState((state) => state.toggleFavorite);
+
+  // Обработчик клика по кнопке "лайк"
+  const handleFavoriteClick = () => {
+    toggleFavorite(product.id);
+    if (product.favorite && handleUndoRemove) {
+      handleUndoRemove(product.id);
+    }
+  };
+
   const categoryName = useCategoriesState(
     (state) => state.categories.find((c) => c.id === product.categoryId)?.name
   );
@@ -28,7 +42,6 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
   const isInBasket = !!currentItem;
 
   const addToBasket = useBasketState((state) => state.addToBasket);
-  const updateItemsCount = useBasketState((state) => state.updateItemsCount);
 
   const handleAddClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -53,19 +66,20 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
     [onIncrement, onDecrement]
   );
 
-  const handleCountChange = (newCount: number) => {
-    updateItemsCount(product.id, newCount);
-  };
-
   return (
-    <Link to={`/product/${product.id}`} className={styles.productCard__link}>
-      <div
-        className={clsx(
-          styles.productCard,
-          isOutOfStock && styles['productCard--outOfStock'],
-          isFiltersOpen && styles['productCard--filtersOpen']
-        )}
-      >
+    <div
+      className={clsx(
+        styles.productCard,
+        isOutOfStock && styles['productCard--outOfStock'],
+        isFiltersOpen && styles['productCard--filtersOpen']
+      )}
+    >
+      <LikeButton
+        className={styles.productCard__favoriteButton}
+        onClick={handleFavoriteClick}
+        isLiked={product.favorite}
+      />
+      <Link to={`/product/${product.id}`} className={styles.productCard__link}>
         {/* Оверлей "Нет в наличии"*/}
         {isOutOfStock && <div className={styles.productCard__outOfStockOverlay}></div>}
 
@@ -84,7 +98,7 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
             src={product.images[0]}
             alt={product.name}
           />
-          <IconLike width={21} height={18} className={styles.productCard__likeSvg} />
+
           {product.isDiscounted && (
             <div className={styles.productCard__discount}>
               <span className={styles.productCard__discountText}>{product.discountNumber}%</span>
@@ -184,7 +198,7 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
             'Добавить'
           )}
         </CustomButton>
-      </div>
-    </Link>
+      </Link>
+    </div>
   );
 };

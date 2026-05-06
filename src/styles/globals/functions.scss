@@ -1,0 +1,27 @@
+@use 'sass:math';
+
+// Функция реализует плавное изменение CSS-значений между тремя контрольными точками (breakpoints):
+// 1. Mobile (<= 375px)
+// 2. Tablet (834px)
+// 3. Desktop (>= 1280px)
+@function fluid($mobile-value, $tablet-value, $desktop-value) {
+  $slope1: math.div($tablet-value - $mobile-value, 834px - 375px);
+$intercept1: $mobile-value - ($slope1 * 375px);
+  $line1: calc(#{$intercept1} + #{$slope1} * clamp(375px, 100vw, 1280px));
+
+  $slope2: math.div($desktop-value - $tablet-value, 1280px - 834px);
+  $intercept2: $tablet-value - ($slope2 * 834px);
+  $line2: calc(#{$intercept2} + #{$slope2} * clamp(375px, 100vw, 1280px));
+
+  $combined: null;
+  @if $slope1 < $slope2 {
+    $combined: max(#{$line1}, #{$line2});
+  } @else {
+    $combined: min(#{$line1}, #{$line2});
+  }
+
+  $min-bound: math.min($mobile-value, $tablet-value, $desktop-value);
+  $max-bound: math.max($mobile-value, $tablet-value, $desktop-value);
+
+  @return clamp(#{$min-bound}, #{$combined}, #{$max-bound});
+}
