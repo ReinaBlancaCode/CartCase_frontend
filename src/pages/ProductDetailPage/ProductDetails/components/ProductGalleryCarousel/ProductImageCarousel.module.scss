@@ -4,6 +4,11 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  max-width: fluid(375px, 439px, 468px, $desktop-breakpoint: 1124px);
+
+  @include vp-767 {
+    max-width: 100%;
+  }
 }
 
 .carouselMain {
@@ -22,6 +27,13 @@
   min-height: 30px;
   top: 5%;
   left: 0;
+
+  @include vp-767 {
+    padding: 8px 16px;
+    bottom: 9%;
+    min-height: 38px;
+    top: auto;
+  }
 }
 
 .swiperMain {

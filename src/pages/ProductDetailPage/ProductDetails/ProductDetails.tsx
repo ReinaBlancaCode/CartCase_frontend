@@ -1,9 +1,11 @@
+import { useMediaQuery } from '@/utils/hooks';
 import { ProductImageCarousel } from './components/ProductGalleryCarousel/ProductImageCarousel';
+// import { ProductInfo } from './components/ProductInfo/ProductInfo';
 import styles from './ProductDetails.module.scss';
 
 export const ProductDetails = () => {
-
   
+  const isMobile = useMediaQuery() === 'mobile';
 
   return (
     <div className={styles.productDetailsWrapper}>
@@ -18,9 +20,7 @@ export const ProductDetails = () => {
         productName="Товар"
         discountPercent={60}
       />
-      <div className={styles.productSummary}>
-
-      </div>
+      <div className={styles.productSummary}>{/* <ProductInfo/> */}</div>
     </div>
   );
 };

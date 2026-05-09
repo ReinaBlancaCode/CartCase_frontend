@@ -1,8 +1,7 @@
 @use '../../../styles/globals/mixins.scss' as *;
 
 .productDetailsWrapper {
-  display: grid;
-  grid-template-columns: fluid(375px, 439px, 468px, $desktop-breakpoint: 1124px) 368px 268px;
+  display: flex;
   gap: fluid(16px, 24px, 32px);
 
   @include vp-767 {

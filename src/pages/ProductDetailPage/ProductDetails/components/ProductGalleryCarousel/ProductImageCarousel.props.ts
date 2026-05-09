@@ -13,4 +13,6 @@ export interface ProductImageCarouselProps {
    * Процент скидки. Если передано значение больше 0, можно показывать плашку скидки
    */
   discountPercent?: number | null;
+
+
 }
