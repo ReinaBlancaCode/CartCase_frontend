@@ -4,14 +4,21 @@
 // 1. Mobile (<= 375px)
 // 2. Tablet (834px)
 // 3. Desktop (>= 1280px)
-@function fluid($mobile-value, $tablet-value, $desktop-value) {
-  $slope1: math.div($tablet-value - $mobile-value, 834px - 375px);
-$intercept1: $mobile-value - ($slope1 * 375px);
-  $line1: calc(#{$intercept1} + #{$slope1} * clamp(375px, 100vw, 1280px));
+@function fluid(
+  $mobile-value,
+  $tablet-value,
+  $desktop-value,
+  $mobile-breakpoint: 375px,
+  $tablet-breakpoint: 834px,
+  $desktop-breakpoint: 1280px
+) {
+  $slope1: math.div($tablet-value - $mobile-value, $tablet-breakpoint - $mobile-breakpoint);
+  $intercept1: $mobile-value - ($slope1 * $mobile-breakpoint);
+  $line1: calc(#{$intercept1} + #{$slope1} * clamp($mobile-breakpoint, 100vw, $desktop-breakpoint));
 
-  $slope2: math.div($desktop-value - $tablet-value, 1280px - 834px);
-  $intercept2: $tablet-value - ($slope2 * 834px);
-  $line2: calc(#{$intercept2} + #{$slope2} * clamp(375px, 100vw, 1280px));
+  $slope2: math.div($desktop-value - $tablet-value, $desktop-breakpoint - $tablet-breakpoint);
+  $intercept2: $tablet-value - ($slope2 * $tablet-breakpoint);
+  $line2: calc(#{$intercept2} + #{$slope2} * clamp($mobile-breakpoint, 100vw, $desktop-breakpoint));
 
   $combined: null;
   @if $slope1 < $slope2 {
