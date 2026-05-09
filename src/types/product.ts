@@ -1,6 +1,6 @@
 import z from 'zod';
 
-export const ProductSchema = z.object({
+export const productSchema = z.object({
   id: z.number(),
   name: z.string(),
   type: z.string().optional(),
@@ -22,7 +22,32 @@ export const ProductSchema = z.object({
   isAvailable: z.boolean(),
   isDiscounted: z.boolean(),
   discountNumber: z.number().optional(),
-  categoryId: z.number().optional()
+  categoryId: z.number().optional(),
 });
 
-export type Product = z.infer<typeof ProductSchema> & { favorite: boolean };
+export type Product = z.infer<typeof productSchema> & { favorite: boolean };
+
+export const validSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  article: z.string(),
+  short_description: z.string(),
+  description: z.string(),
+  manufacturer_country: z.string(),
+  rating: z.number().nullable(),
+  reviews_count: z.number(),
+  price: z.number(),
+  old_price: z.number().nullable(),
+  has_discount: z.boolean(),
+  images: z.array(z.string()),
+  stock: z.number(),
+  is_available: z.boolean(),
+  is_critical_stock: z.boolean(),
+  is_new: z.boolean(),
+  is_best_seller: z.boolean(),
+  is_special_offer: z.boolean(),
+  category_id: z.number(),
+  isFavorite: z.boolean().optional(),
+});
+
+export type ValidProduct = z.infer<typeof validSchema>;

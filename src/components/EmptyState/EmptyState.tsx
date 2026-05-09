@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { cn } from '@/utils';
-import { ButtonLink } from '../ui/buttonLink';
+import { ButtonLink } from '@/components/ui/button/buttonLink';
 import styles from './emptyState.module.scss';
 
 interface EmptyStateProps {

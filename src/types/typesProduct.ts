@@ -23,6 +23,6 @@ export type Product = {
 
 // Типизация
 export interface ProductDetailsProps {
-  productId: string;
-  products: Product[];
+ 
+  product: Product | undefined;
 }
