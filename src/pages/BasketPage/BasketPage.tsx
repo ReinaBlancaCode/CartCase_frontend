@@ -4,6 +4,8 @@ import { BusketSummary } from '@/components/BasketSummary';
 import { BasketItemsListUI } from '@/components/BasketItemsList';
 import { EmptyState } from '@/components/EmptyState';
 import { useBasketState } from '@/store/useBasketState';
+import { useProductsState } from '@/store/useProductsState';
+import FavoritesPage from '../FavoritesPage';
 
 const BasketPage = () => {
   const [isChosen, setIsChosen] = useState(false);
@@ -23,16 +25,25 @@ const BasketPage = () => {
     0
   );
 
+  const favoriteProducts = useProductsState((state) => state.favorites);
+
   if (!basketProducts || basketProducts.length === 0)
     return (
-      <div className={styles.basketEmptyList}>
-        <h2 className={styles.basketEmptyListTitle}>Корзина</h2>
-        <EmptyState
-          title={'Ваша корзина пуста'}
-          text={'Пока пусто… Но идеальные средства уже ждут вас в каталоге!'}
-          className={styles.basketEmptyListContent}
-        />
-      </div>
+      <>
+        <div className={styles.basketEmptyList}>
+          <h2 className={styles.basketEmptyListTitle}>Корзина</h2>
+          <EmptyState
+            title={'Ваша корзина пуста'}
+            text={'Пока пусто… Но идеальные средства уже ждут вас в каталоге!'}
+            className={styles.basketEmptyListContent}
+          />
+        </div>
+        {favoriteProducts && (
+          <div className={styles.basketEmptyFavorites}>
+            <FavoritesPage />
+          </div>
+        )}
+      </>
     );
 
   return (

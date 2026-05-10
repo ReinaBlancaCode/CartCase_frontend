@@ -8,13 +8,13 @@ interface EmptyStateProps {
   text: string;
   link?: string;
   className?: string;
-  btnText: string;
+  btnText?: string;
 }
 
 export const EmptyState: FC<EmptyStateProps> = ({
   title,
   text,
-  btnText,
+  btnText = 'Начать покупки',
   link = '/',
   className,
 }) => {
