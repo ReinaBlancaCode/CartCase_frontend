@@ -5,18 +5,17 @@ import DeleteButtonActive from '@assets/icons/icon-basket-delete-filled.svg?reac
 import { Product } from '@/types/product';
 import styles from './basketItemsList.module.scss';
 import { cn } from '@/utils';
-import { useBasketState } from '@/store/useBasketState';
 
 export const BasketItemsListUI = ({
   items,
   variant = 'availableItems',
+  onClick,
 }: {
   items: Product[];
   variant?: 'availableItems' | 'unavailableItems';
+  onClick?: () => void;
 }) => {
   if (!items || items.length === 0) return;
-
-  const handleClearBasket = useBasketState((state) => state.clearBasket);
 
   return (
     <section className={styles.basketItemsList}>
@@ -34,7 +33,9 @@ export const BasketItemsListUI = ({
             defaultImage={DeleteButton}
             pressedImage={DeleteButtonActive}
             disabled={false}
-            onClick={handleClearBasket}
+            onClick={() => {
+              onClick?.();
+            }}
           />
         </button>
       </div>

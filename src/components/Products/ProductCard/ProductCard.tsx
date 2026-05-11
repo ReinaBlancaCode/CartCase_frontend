@@ -7,11 +7,10 @@ import { useCategoriesState } from '@/store/useCategoryState';
 import { useBasketState } from '@/store/useBasketState';
 import { Counter } from '@/components/ui/counter';
 import { useCountActions } from '@/utils/useCountActions';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback } from 'react';
 import { useProductsState } from '@/store/useProductsState';
 import { LikeButton } from '@/components/ui/likeButton';
 import styles from './ProductCard.module.scss';
-import { ToastComponent } from '@/components/ui/toastComponent/toastComponent';
 
 export interface ProductCardProps {
   product: Product;
@@ -48,7 +47,6 @@ export const ProductCard = ({ product, isFiltersOpen, handleUndoRemove }: Produc
     e.preventDefault();
     if (!isOutOfStock) {
       addToBasket(product);
-      handleChangeBasketStatus(product);
     }
   };
 
@@ -71,35 +69,8 @@ export const ProductCard = ({ product, isFiltersOpen, handleUndoRemove }: Produc
     [onIncrement, onDecrement]
   );
 
-  const [lastChangedProduct, setLastChangedProduct] = useState<Product | null>(null);
-  useEffect(() => {
-    if (lastChangedProduct === null) return;
-
-    const closeToastTimer = setTimeout(() => {
-      setLastChangedProduct(null);
-    }, 3500);
-
-    return () => {
-      clearTimeout(closeToastTimer);
-    };
-  }, [lastChangedProduct]);
-
-  // Показываем undo-тост после добавления в корзину
-  const handleChangeBasketStatus = (product: Product) => {
-    setLastChangedProduct(product);
-  };
-  const toastVisible = lastChangedProduct !== null;
-
   return (
     <>
-      {toastVisible && (
-        <ToastComponent
-          product={lastChangedProduct}
-          setLastChangedProduct={setLastChangedProduct}
-          withButton
-          title={isInBasket ? "Товар добавлен в корзину" : "Товар удален из корзины"}
-        />
-      )}
       <div
         className={clsx(
           styles.productCard,
@@ -230,7 +201,6 @@ export const ProductCard = ({ product, isFiltersOpen, handleUndoRemove }: Produc
                   onDecrement();
                   if (isLastInBasket) {
                     removeFromBasket(product.id);
-                    handleChangeBasketStatus(product);
                   }
                 }}
                 handleKeyDownDecrement={(e) => handleKeyDown(e, 'decrement')}

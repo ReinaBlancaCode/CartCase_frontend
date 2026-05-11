@@ -7,7 +7,7 @@ export const ProductSchema = z.object({
   article: z.string().optional(),
   price: z.object({
     new: z.number(),
-    old: z.number().nullable(),
+    old: z.number(),
     currency: z.string(),
   }),
   rating: z.number(),
