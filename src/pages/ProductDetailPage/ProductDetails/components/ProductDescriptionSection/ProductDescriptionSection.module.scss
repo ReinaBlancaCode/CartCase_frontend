@@ -1,0 +1,37 @@
+@use '@styles/globals/mixins.scss' as *;
+
+.productDescription {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(20px, 24px, 32px);
+}
+
+.sectionTitle {
+  font-weight: 600;
+  font-size: 16px;
+
+  @include vp-767 {
+    margin-bottom: 12px;
+  }
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid $input;
+  font-size: 16px;
+}
+
+.metaLabel {
+  color: $bage;
+  width: min-content;
+}
+
+.productDescriptionText {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  hyphens: auto;
+}

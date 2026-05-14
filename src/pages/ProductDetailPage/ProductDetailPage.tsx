@@ -1,66 +1,25 @@
-import { useParams } from 'react-router-dom';
-import { useEffect, useState } from 'react';
-import { request } from '@/api';
-import { type Product, productSchema, validSchema } from '@/types';
-// import { ProductDetails } from '@/components/ProductDetails/ProductDetails';
-import products from '../../data/products.json';
-import { z } from 'zod';
-import { ValidProduct } from '@/types/product';
+import styles from './ProductDetailPage.module.scss';
 import { ProductDetails } from './ProductDetails/ProductDetails';
-
-type ProductState = {
-  product: ValidProduct | undefined;
-  error: string | null;
-  isLoading: boolean;
-};
+import { useProduct } from './useProduct';
 
 export const ProductDetailPage = () => {
-  const { id } = useParams();
-
-  // Состояние для хранения данных о товаре, ошибке и статусе загрузки
-  const [productState, setProductState] = useState<ProductState>({
-    product: undefined,
-    error: null,
-    isLoading: false,
-  });
-
-  useEffect(() => {
-    // Функция для получения данных о товаре по ID
-    const getProductByid = async () => {
-      setProductState((prev) => ({ ...prev, isLoading: true }));
-
-      try {
-        const data = await request(`/api/catalog/products/${id}`, validSchema);
-
-        setProductState((prev) => ({ ...prev, product: data }));
-      } catch (err) {
-        // Обработка ошибок: если это ошибка валидации Zod, выводим общее сообщение, иначе выводим конкретное сообщение ошибки
-        if (err instanceof z.ZodError) {
-          setProductState((prev) => ({ ...prev, error: 'Неизвестная ошибка' }));
-
-          console.error(err);
-
-          // Иначе, если это не ошибка валидации, выводим конкретное сообщение ошибки
-        } else {
-          const errorMessage = err instanceof Error ? err.message : 'Неизвестная ошибка'; // Получаем сообщение ошибки, если это объект Error, иначе используем общее сообщение
-
-          setProductState((prev) => ({ ...prev, error: errorMessage }));
-
-          console.error('Ошибка загрузки товара:', err);
-        }
-      } finally {
-        setProductState((prev) => ({ ...prev, isLoading: false }));
-      }
-    };
-
-    getProductByid();
-  }, [id]);
+  const { product, isPending, isError, error, refetch } = useProduct();
 
   return (
-    <>
-      {/* <ProductDetails productId={id} product={productState.product} /> */}
-      <ProductDetails />
-    </>
+    <article className={styles.productDetailPage} aria-busy={isPending} aria-live='polite'>
+      {/* Временный лоадер, пока нет ui-компонента лоадера */}
+      {isPending && <div>Загрузка...</div>}
+
+      {isError && (
+        // Временный блок для отображения ошибки, пока нет ui-компонента для ошибок
+        <div>
+          <span>{error?.message}</span>
+          <button onClick={() => refetch()}>Повторить попытку</button>
+        </div>
+      )}
+
+      {product && <ProductDetails product={product} />}
+    </article>
   );
 };
 export default ProductDetailPage;

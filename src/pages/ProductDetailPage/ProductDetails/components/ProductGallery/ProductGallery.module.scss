@@ -1,23 +1,25 @@
-@use '../../../../../styles/globals/mixins.scss' as *;
+@use '@styles/globals/mixins.scss' as *;
 
-.carousel {
+.productGallery {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-width: fluid(375px, 439px, 468px, $desktop-breakpoint: 1124px);
+  max-width: fluid(375px, 439px, 468px);
 
   @include vp-767 {
     max-width: 100%;
   }
 }
 
-.carouselMain {
-  max-width: fluid(375px, 439px, 468px, $desktop-breakpoint: 1124px);
-  max-height: fluid(360px, 408px, 560px, $desktop-breakpoint: 1124px);
+.productGalleryMain {
+  max-width: fluid(375px, 439px, 468px);
+  height: fluid(360px, 408px, 560px);
   position: relative;
 
   @include vp-767 {
     max-width: fluid(375px, 767px, 468px, $tablet-breakpoint: 767px);
+    height: fluid(360px, 408px, 560px, $desktop-breakpoint: 1124px);
+
     margin: 0 -16px;
   }
 }
@@ -39,9 +41,6 @@
 .swiperMain {
   width: 100%;
   height: 100%;
-
-  @include vp-767 {
-  }
 }
 
 .imageMain {
@@ -50,7 +49,7 @@
   border-radius: 20px;
 }
 
-.carouselNav {
+.productGalleryNav {
   position: absolute;
   top: 50%;
   left: 0;
@@ -62,8 +61,8 @@
   z-index: 1000;
 }
 
-.carouselNavPrev,
-.carouselNavNext {
+.productGalleryNavPrev,
+.productGalleryNavNext {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -90,7 +89,7 @@
   }
 }
 
-.carouselThumbs {
+.productGalleryThumbs {
   @include vp-767 {
     display: none;
   }
@@ -107,4 +106,15 @@
   max-width: fluid(100px, 100px, 84px, $desktop-breakpoint: 1024px);
   height: 139px;
   border-radius: 20px;
+  cursor: pointer;
+}
+
+.descriptionBlock {
+  @include vp-1023 {
+    display: flex;
+  }
+
+  @include vp-767 {
+    display: none;
+  }
 }
