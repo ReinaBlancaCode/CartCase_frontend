@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+﻿import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { type Product, productSchema } from '@/types';
 import { request } from '@/api';
