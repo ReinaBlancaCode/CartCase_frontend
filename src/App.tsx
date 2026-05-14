@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import z from 'zod';
 import { Footer } from './components/layout/Footer/Footer';
 import { Header } from './components/layout/Header/Header';
 import { lazy, useEffect } from 'react';
@@ -43,6 +44,7 @@ const LazyFavoritesPage = lazy(() => import('./pages/FavoritesPage/FavoritesPage
 // );
 
 function App() {
+  z.config(z.locales.ru());
   const fetchProducts = useProductsState((state) => state.fetchProducts);
   const fetchCategories = useCategoriesState((state) => state.fetchCategories);
   //const isLoading = useProductStore((state) => state.isLoading)
@@ -120,7 +122,7 @@ function App() {
           linkUrl="#"
         /> */}
         <Routes>
-          <Route path="/" element={<Navigate to={ROUTES.Catalog} replace />} />
+          <Route path='/' element={<Navigate to={ROUTES.Catalog} replace />} />
           <Route path={ROUTES.Catalog} element={<CatalogPage />} />
           <Route path={`${ROUTES.ProductDetail}/:id`} element={<LazyProductDetailPage />} />
           <Route path={ROUTES.Basket} element={<LazyBasketPage />} />
