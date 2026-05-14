@@ -5,8 +5,8 @@ import { EffectFade, Navigation, Pagination, Thumbs } from 'swiper/modules';
 import IconLeft from '@assets/icons/icon-left-carousel.svg?react';
 import IconRight from '@assets/icons/icon-right-carousel.svg?react';
 import { DiscountBadge } from '@/components/ui/discountBadge';
-import type { ProductImageCarouselProps } from './ProductImageCarousel.props';
-import styles from './ProductImageCarousel.module.scss';
+import type { ProductGalleryProps } from './ProductGallery.props';
+import styles from './ProductGallery.module.scss';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -14,28 +14,26 @@ import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 import 'swiper/css/thumbs';
 
-export const ProductImageCarousel = ({
-  images,
-  productName,
-  discountPercent,
-}: ProductImageCarouselProps) => {
+export const ProductGallery = ({ product }: ProductGalleryProps) => {
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null); // Состояние для хранения экземпляра миниатюрного слайдера
 
+  const { images, name, has_discount, price, old_price } = product;
+
   return (
-    <div className={styles.carousel}>
-      <div className={styles.carouselMain}>
+    <div className={styles.productGallery}>
+      <div className={styles.productGalleryMain}>
         {/* Если есть скидка, отображаем бейдж */}
-        {discountPercent && (
-          <DiscountBadge discount={discountPercent} className={styles.discountBadge} />
+        {has_discount && old_price && (
+          <DiscountBadge newPrice={price} oldPrice={old_price} className={styles.discountBadge} />
         )}
 
         <Swiper
           className={styles.swiperMain}
-          effect="fade"
+          effect='fade'
           loop
           navigation={{
-            prevEl: '.carouselNavPrev',
-            nextEl: '.carouselNavNext',
+            prevEl: '.carouselPrev',
+            nextEl: '.carouselNext',
           }}
           pagination={{
             clickable: true,
@@ -46,11 +44,11 @@ export const ProductImageCarousel = ({
           modules={[Navigation, EffectFade, Thumbs, Pagination]}
         >
           {images.map((image, index) => (
-            <SwiperSlide className={styles.imageMainSlider} key={`thumb-${index}`}>
+            <SwiperSlide className={styles.imageMainSlider} key={`main-${index}`}>
               <img
                 className={styles.imageMain}
                 src={image}
-                alt={`${productName}, изображение ${index + 1} из ${images.length}`}
+                alt={`${name}, изображение ${index + 1} из ${images.length}`}
                 width={468}
                 height={560}
               />
@@ -59,26 +57,25 @@ export const ProductImageCarousel = ({
         </Swiper>
 
         {/* Кнопки навигации */}
-        <div className={styles.carouselNav}>
-          <button className={`carouselNavPrev ${styles.carouselNavPrev}`}>
+        <div className={styles.productGalleryNav}>
+          <button className={`carouselPrev ${styles.productGalleryNavPrev}`}>
             <IconLeft width={24} height={24} />
           </button>
 
-          <button className={`carouselNavNext ${styles.carouselNavNext}`}>
+          <button className={`carouselNext ${styles.productGalleryNavNext}`}>
             <IconRight width={24} height={24} />
           </button>
         </div>
       </div>
 
       {/* Миниатюры */}
-      <div className={styles.carouselThumbs}>
+      <div className={styles.productGalleryThumbs}>
         <Swiper
           className={styles.swiperThumbs}
           onSwiper={setThumbsSwiper} // onSwiper отдаёт экземпляр миниатюр — сохраняем для thumbs синхронизации
           watchSlidesProgress // Нужен для корректного отслеживания активного слайда при loop/duplicate
           modules={[Thumbs]}
           freeMode
-          loop
           spaceBetween={12}
           breakpoints={{ 767: { slidesPerView: 4 }, 1024: { slidesPerView: 5 } }}
         >
