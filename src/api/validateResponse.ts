@@ -2,9 +2,26 @@ import { z } from 'zod';
 
 // функция для валидации HTTP-ответов с помощью схемы Zod и выбрасывания ошибок при неудачных ответах
 export const validateResponse = async <T>(response: Response, schema: z.Schema<T>): Promise<T> => {
+  // Если HTTP-статус не в диапазоне 200-299, логируем ошибку и выбрасываем общее сообщение об ошибке
   if (!response.ok) {
-    throw new Error(`${response.status}: ${await response.text()}`);
+    console.error(
+      `[API Error] ${response.url} — ${response.status} ${response.statusText}\n\nDetals:`,
+      await response.text()
+    );
+
+    throw new Error('Произошла ошибка при загрузке данных');
   }
 
-  return schema.parseAsync((await response.json()) as T);
+  const data = await response.json();
+  const parsed = schema.safeParse(data);
+
+  // Если есть ошибка валидации Zod, логируем ее и выбрасываем общее сообщение об ошибке
+  if (!parsed.success) {
+    const errors = parsed.error.issues.map((err) => ({ [err.path[0]]: err.message })); // Преобразуем ошибки в более читаемый формат
+    console.error(errors);
+
+    throw new Error('Произошла ошибка при загрузке данных');
+  }
+  // Если валидация прошла успешно, возвращаем данные, приведенные к типу T
+  return parsed.data as T;
 };
