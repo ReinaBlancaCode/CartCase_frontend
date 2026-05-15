@@ -108,33 +108,3 @@
   border-radius: 20px;
   cursor: pointer;
 }
-
-.descriptionBlock {
-  @include vp-1023 {
-    display: flex;
-  }
-
-  @include vp-767 {
-    display: none;
-  }
-}
-
-.descriptionBlock {
-  @include vp-1023 {
-    display: flex;
-  }
-
-  @include vp-767 {
-    display: none;
-  }
-}
-
-.descriptionBlock {
-  @include vp-1023 {
-    display: flex;
-  }
-
-  @include vp-767 {
-    display: none;
-  }
-}
