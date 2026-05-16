@@ -1,12 +1,25 @@
-import { ProductDetails } from "@/components/ProductDetails/ProductDetails"
-import { useParams } from "react-router-dom";
-import  products from '../../data/products.json';
+import styles from './ProductDetailPage.module.scss';
+import { ProductDetails } from './ProductDetails/ProductDetails';
+import { useProduct } from './useProduct';
 
+export const ProductDetailPage = () => {
+  const { product, isPending, isError, error, refetch } = useProduct();
 
-export  const ProductDetailPage = ()=>{
-    const { id } = useParams(); 
-return(
-  <ProductDetails productId={id || "1"} products={products} />
-)
-}
-export default ProductDetailPage
+  return (
+    <article className={styles.productDetailPage} aria-busy={isPending} aria-live='polite'>
+      {/* Временный лоадер, пока нет ui-компонента лоадера */}
+      {isPending && <div>Загрузка...</div>}
+
+      {isError && (
+        // Временный блок для отображения ошибки, пока нет ui-компонента для ошибок
+        <div>
+          <span>{error?.message}</span>
+          <button onClick={() => refetch()}>Повторить попытку</button>
+        </div>
+      )}
+
+      {product && <ProductDetails product={product} />}
+    </article>
+  );
+};
+export default ProductDetailPage;

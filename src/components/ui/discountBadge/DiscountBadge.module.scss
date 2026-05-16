@@ -1,0 +1,16 @@
+.discountBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  width: fit-content;
+  background-color: $bage;
+  color: $base;
+  border-radius: 0 20px 20px 0;
+  min-height: 38px;
+  position: absolute;
+  z-index: 100;
+}
+
+
+  
