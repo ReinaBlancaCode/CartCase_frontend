@@ -1,5 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Footer } from './components/layout/Footer/Footer';
 import { Header } from './components/layout/Header/Header';
 import { lazy, useEffect } from 'react';
@@ -7,6 +6,7 @@ import { RootClassManager } from './utils/RootClassManager';
 import { useProductsState } from './store/useProductsState';
 import { useCategoriesState } from './store/useCategoryState';
 import CatalogPage from './pages/CatalogPage/CatalogPage';
+import { ROUTES } from './config';
 //import { lazy, useState } from 'react';
 // import { BasketPage } from './pages/BasketPage/BasketPage';
 // import { ProductDetails } from './components/ProductDetails/ProductDetails';
@@ -120,10 +120,11 @@ function App() {
           linkUrl="#"
         /> */}
         <Routes>
-          <Route index element={<CatalogPage />} />
-          <Route path="/product/:id" element={<LazyProductDetailPage />} />
-          <Route path="/basket" element={<LazyBasketPage />} />
-          <Route path="/product/favorites" element={<LazyFavoritesPage />} />
+          <Route path="/" element={<Navigate to={ROUTES.Catalog} replace />} />
+          <Route path={ROUTES.Catalog} element={<CatalogPage />} />
+          <Route path={`${ROUTES.ProductDetail}/:id`} element={<LazyProductDetailPage />} />
+          <Route path={ROUTES.Basket} element={<LazyBasketPage />} />
+          <Route path={ROUTES.Favorites} element={<LazyFavoritesPage />} />
         </Routes>
       </main>
       <Footer />

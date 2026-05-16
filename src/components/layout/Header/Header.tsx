@@ -10,6 +10,7 @@ import IconUser from '../../../assets/icons/icon-user.svg?react';
 import IconSearch from '../../../assets/icons/icon-search.svg?react';
 import styles from '@/components/layout/Header/Header.module.scss';
 import { cn } from '@/utils';
+import { ROUTES } from '@/config';
 
 export const Header = () => {
   const [search, setSearch] = useState('');
@@ -47,13 +48,13 @@ export const Header = () => {
           </a>
           <a
             className={styles.header__link}
-            href="/product/favorites"
+            href={ROUTES.Favorites}
             aria-label="Перейти на страницу Избранное"
           >
             <IconLike width={24} height={24} className={styles.header__iconLike} />
           </a>
           <Link
-            to="/basket"
+            to={ROUTES.Basket}
             className={styles.header__link}
             aria-label="Перейти на страницу Корзины"
           >
