@@ -23,22 +23,24 @@ export const productSchema = z.object({
   category_id: z.number(),
 });
 
-export type Product = z.infer<typeof productSchema> & { favorite: boolean };
+export type Product = z.infer<typeof productSchema>;
+export type ProductResponse = Product;
+
+export const productCardSchema = productSchema
+  .omit({
+    article: true,
+    short_description: true,
+    description: true,
+    manufacturer_country: true,
+    images: true,
+  })
+  .extend({
+    currency: z.string(),
+    image: z.string(),
+  });
+
+export type ProductCard = z.infer<typeof productCardSchema>;
 
 // /catalog/products
-export const productListSchema = z.array(
-  productSchema
-    .omit({
-      article: true,
-      short_description: true,
-      description: true,
-      manufacturer_country: true,
-      images: true,
-    })
-    .extend({
-      currency: z.string(),
-      image: z.string(),
-    })
-);
-
-export type ProductList = z.infer<typeof productListSchema>;
+export const productCardListSchema = z.array(productCardSchema);
+export type ProductCardListResponse = z.infer<typeof productCardListSchema>;

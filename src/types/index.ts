@@ -1,7 +1,15 @@
 export type { TScreenType } from './screenTypes';
 
 // product.ts
-export { productSchema, type Product, productListSchema, type ProductList } from './product';
+export {
+  productSchema,
+  productCardListSchema,
+  productCardSchema,
+  type Product,
+  type ProductCard,
+  type ProductCardListResponse,
+  type ProductResponse,
+} from './product';
 
 // favorites
 export { favoritesResponseSchema, type FavoritesResponse } from './favorites';
