@@ -4,19 +4,15 @@ import z from 'zod';
 export const productSchema = z.object({
   id: z.number(),
   name: z.string(),
-  type: z.string().optional(),
-  article: z.string().optional(),
-  price: z.object({
-    new: z.number(),
-    old: z.number(),
-    currency: z.string(),
-  }),
+  article: z.string(),
+  short_description: z.string(),
+  description: z.string(),
+  manufacturer_country: z.string(),
   rating: z.number(),
-  reviewsCount: z.number().optional(),
-  stock: z.number(),
-  manufacturerCountry: z.string().optional(),
-  deliveryDays: z.string().optional(),
-  thumbnail: z.string().optional(),
+  reviews_count: z.number(),
+  price: z.number(),
+  old_price: z.number().nullable(),
+  has_discount: z.boolean(),
   images: z.array(z.string()),
   stock: z.number(),
   is_available: z.boolean(),
@@ -27,22 +23,26 @@ export const productSchema = z.object({
   category_id: z.number(),
 });
 
-export type Product = z.infer<typeof productSchema> & { favorite: boolean };
+export type Product = z.infer<typeof productSchema>;
+export type ProductResponse = Product;
+
+export const productCardSchema = productSchema
+  .omit({
+    article: true,
+    short_description: true,
+    description: true,
+    manufacturer_country: true,
+    images: true,
+  })
+  .extend({
+    currency: z.string(),
+    image: z.string(),
+    discount_percent: z.number().nullable(),
+  });
+
+export type ProductCard = z.infer<typeof productCardSchema>;
 
 // /catalog/products
-export const productListSchema = z.array(
-  productSchema
-    .omit({
-      article: true,
-      short_description: true,
-      description: true,
-      manufacturer_country: true,
-      images: true,
-    })
-    .extend({
-      currency: z.string(),
-      image: z.string(),
-    })
-);
-
-export type ProductList = z.infer<typeof productListSchema>;
+export const productCardListSchema = z.array(productCardSchema);
+export type ProductCardList = z.infer<typeof productCardListSchema>;
+export type ProductCardListResponse = ProductCardList;
