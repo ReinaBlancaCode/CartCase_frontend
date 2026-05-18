@@ -1,0 +1,31 @@
+@use '@styles/globals/mixins.scss' as *;
+
+.productDetailsWrapper {
+  display: flex;
+  gap: fluid(16px, 24px, 32px);
+
+  @include vp-767 {
+    padding-top: 8px;
+    flex-direction: column;
+  }
+}
+
+.outOfStock > *{
+  color: $bage;
+}
+
+.productMedia {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.productInfoColumn {
+  max-width: 368px;
+}
+
+.productSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}

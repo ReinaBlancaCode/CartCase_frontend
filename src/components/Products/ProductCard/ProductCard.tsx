@@ -11,6 +11,7 @@ import { useCallback } from 'react';
 import { useProductsState } from '@/store/useProductsState';
 import { LikeButton } from '@/components/ui/likeButton';
 import styles from './ProductCard.module.scss';
+import { ROUTES } from '@/config';
 
 export interface ProductCardProps {
   product: Product;
@@ -79,7 +80,7 @@ export const ProductCard = ({ product, isFiltersOpen, handleUndoRemove }: Produc
         onClick={handleFavoriteClick}
         isLiked={product.favorite}
       />
-      <Link to={`/product/${product.id}`} className={styles.productCard__link}>
+      <Link to={`${ROUTES.ProductDetail}/${product.id}`} className={styles.productCard__link}>
         {/* Оверлей "Нет в наличии"*/}
         {isOutOfStock && <div className={styles.productCard__outOfStockOverlay}></div>}
 
