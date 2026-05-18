@@ -1,15 +1,7 @@
 import { z } from 'zod';
 import { productCardSchema } from './product';
 
-export const favoriteItemSchema = productCardSchema.omit({
-  rating: true,
-  reviews_count: true,
-  is_new: true,
-  is_best_seller: true,
-  is_special_offer: true,
-  discount_percent: true,
-  currency: true,
-});
+export const favoriteItemSchema = productCardSchema;
 
 // /favorites
 export const favoritesResponseSchema = z.object({

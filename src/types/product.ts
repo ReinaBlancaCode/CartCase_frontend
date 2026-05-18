@@ -37,7 +37,7 @@ export const productCardSchema = productSchema
   .extend({
     currency: z.string(),
     image: z.string(),
-    discount_percent: z.number()
+    discount_percent: z.number().nullable(),
   });
 
 export type ProductCard = z.infer<typeof productCardSchema>;
