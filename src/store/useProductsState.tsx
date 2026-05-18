@@ -42,7 +42,7 @@ const mapToProduct = (dto: ProductResponse): Product => ({
   name: dto.name,
   price: {
     new: dto.price,
-    old: Math.round(dto.price + dto.price * 0.15), // корректный вариант: dto.old_price
+    old: Math.round(dto.price * 1.2), // корректный вариант: dto.old_price
     currency: getSymbol(dto.currency),
   },
   rating: dto.rating,
@@ -50,8 +50,8 @@ const mapToProduct = (dto: ProductResponse): Product => ({
   stock: dto.stock,
   images: [dto.image],
   isAvailable: dto.is_available,
-  isDiscounted: dto.has_discount,
-  discountNumber: 15, // корректный вариант, когда api будет отдавать discount: Math.trunc((dto.old_price / dto.price) * 100 - 1),
+  isDiscounted: true, // dto.has_discount
+  discountNumber: 20, // корректный вариант, когда api будет отдавать discount: Math.trunc((dto.old_price / dto.price) * 100 - 1),
   categoryId: dto.category_id,
   favorite: initialFavorites.some((fav) => fav.id === dto.id),
 });

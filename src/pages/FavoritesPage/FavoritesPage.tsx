@@ -5,6 +5,7 @@ import { useProductsState } from '@/store/useProductsState';
 import { EmptyState } from '@/components/EmptyState';
 import styles from './FavoritesPage.module.scss';
 import { FavoriteRemovedToast } from './FavoriteRemovedToast/FavoriteRemovedToast';
+import { useLocation } from 'react-router';
 
 const FavoritesPage = () => {
   const [lastRemovedProduct, setLastRemovedProduct] = useState<number | null>(null);
@@ -12,6 +13,9 @@ const FavoritesPage = () => {
   const favoriteProducts = useProductsState((state) => state.favorites);
 
   const hasProducts = favoriteProducts.length > 0;
+
+  const location = useLocation();
+  const isInBasket = location.pathname.includes('basket');
 
   useEffect(() => {
     if (lastRemovedProduct === null) return;
@@ -44,9 +48,9 @@ const FavoritesPage = () => {
       )}
 
       <div className={clsx(styles.favoritesSection, { [styles.empty]: emptyVisible })}>
-        <h1 className={styles.title}>Избранное</h1>
+        <h1 className={styles.title}>{isInBasket ? 'Товары в избранном' : 'Избранное'}</h1>
 
-        {emptyVisible && (
+        {!isInBasket && emptyVisible && (
           <EmptyState
             title="В избранном пока пусто"
             text="Добавляйте товары, чтобы не потерять понравившиеся"
