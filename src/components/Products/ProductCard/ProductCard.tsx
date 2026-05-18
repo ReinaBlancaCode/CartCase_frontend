@@ -11,6 +11,7 @@ import { useCallback } from 'react';
 import { useProductsState } from '@/store/useProductsState';
 import { LikeButton } from '@/components/ui/likeButton';
 import styles from './ProductCard.module.scss';
+import { ROUTES } from '@/config';
 
 export interface ProductCardProps {
   product: Product;

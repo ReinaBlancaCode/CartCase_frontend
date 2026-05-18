@@ -1,0 +1,20 @@
+﻿import { useParams } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { type Product, productSchema } from '@/types';
+import { request } from '@/api';
+
+
+export const useProduct = () => {
+  const { id } = useParams();
+  const { data, isPending, isError, error, refetch } = useQuery<Product>({
+    queryFn: async () => {
+      const data = await request(`/api/catalog/products/${id}`, productSchema);
+      return { ...data, favorite: false };
+    },
+    queryKey: ['product', id],
+    enabled: !!id,
+    staleTime: Infinity,
+  });
+
+  return { product: data, isPending, isError, error, refetch };
+};
