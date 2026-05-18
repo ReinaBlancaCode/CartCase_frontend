@@ -2,6 +2,7 @@ import styles from './counter.module.scss'
 import IconMinus from '@assets/icons/icon-minus.svg?react'
 import IconPlus from '@assets/icons/icon-plus.svg?react'
 import clsx from 'clsx'
+import { useLocation } from 'react-router'
 
 type CounterProps = {
   value: number,
@@ -23,47 +24,46 @@ export const Counter = ({
   handleKeyDownIncrement,
   handleKeyDownDecrement
 }: CounterProps) => {
+
+  const location = useLocation();
+  const isInBasket = location.pathname.includes('basket');
  
-  return (    
-    <div className={clsx(
-      styles.counter, 
-      className
-    )}>
-      <span 
-        className={clsx(
-          styles.counterButton,
-          value===1 && styles.disabled
-        )} 
+  return (
+    <div className={clsx(styles.counter, className)}>
+      <span
+        className={clsx(styles.counterButton, isInBasket && value === 1 && styles.disabled)}
         onClick={onDecrement}
-        role='button'
+        role="button"
         tabIndex={0}
         onKeyDown={handleKeyDownDecrement}
-        title='Уменьшить количество товара'
-        aria-label='Уменьшить количество товара'
-        aria-disabled={value===1}>
-          <IconMinus />
+        title="Уменьшить количество товара"
+        aria-label="Уменьшить количество товара"
+        aria-disabled={isInBasket ? value === 1 : value === 0}
+      >
+        <IconMinus />
       </span>
-      <span 
+      <span
         className={styles.counterValue}
         aria-label={`Количество товара ${value}`}
-        aria-live='polite'
-          >
-          {value}
+        aria-live="polite"
+      >
+        {value}
       </span>
-      <span 
+      <span
         className={clsx(
           styles.counterButton,
 
-          value===maxValue && styles.disabled
-        )} 
+          value === maxValue && styles.disabled
+        )}
         onClick={onIncrement}
-        role='batton'
+        role="batton"
         tabIndex={0}
         onKeyDown={handleKeyDownIncrement}
-        title='Увеличить количество товара'
-        aria-label='Увеличить количество товара'>
+        title="Увеличить количество товара"
+        aria-label="Увеличить количество товара"
+      >
         <IconPlus />
       </span>
     </div>
-  )
+  );
 }

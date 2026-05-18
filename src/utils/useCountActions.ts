@@ -6,7 +6,8 @@ export const useCountActions = (id: number) => {
   const updateCount = useBasketState((state) => state.updateItemsCount);
 
   const onDecrement = () => {
-    if (currentValue > 1) {
+    if (currentValue > 0) {
+      console.log('decrement');
       updateCount(id, currentValue - 1);
     }
     return;

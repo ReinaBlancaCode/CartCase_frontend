@@ -23,14 +23,16 @@ export const BusketSummary = ({
     name: string;
     discription: string;
     promoDiscount: number;
-  }[];
+  }[]
 }) => {
-  const [promoDiscountSum, setPromoDiscountSum] = useState(0);
+  //const [promoDiscountSum, setPromoDiscountSum] = useState(0);
   const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
   const [isPromoShown, setIsPromoShown] = useState(false);
   const [promoInputValue, setPromoInputValue] = useState('');
 
   const promoInputRef = useRef<HTMLInputElement>(null);
+
+  const currentPromoData = promos.find((p) => p.name === appliedPromo);
 
   const setInputPromo = (name: string) => {
     setPromoInputValue(name);
@@ -46,6 +48,14 @@ export const BusketSummary = ({
       setInputPromo(code);
     }
   };
+
+  const discountedSum = sum - discount;
+
+  const promoDiscountSum = currentPromoData
+    ? Math.round((currentPromoData.promoDiscount * discountedSum) / 100)
+    : 0;
+
+  const finalSum = discountedSum - promoDiscountSum;
 
   return (
     <div className={cn(styles.basketSummary)}>
@@ -129,7 +139,9 @@ export const BusketSummary = ({
                     codeSuccess={isCurrentAdded}
                     element={'promoCode'}
                     className={cn(styles.promoCodeListItemButton)}
-                    onClick={() => handleTogglePromo(promo.name)}
+                    onClick={() => {
+                      handleTogglePromo(promo.name);
+                    }}
                   >
                     {isCurrentAdded ? 'Применен' : 'Применить'}
                   </CustomButton>
@@ -148,7 +160,7 @@ export const BusketSummary = ({
 
       <div className={cn(styles.totalSum, styles.flexSpaceBetween)}>
         <span>Итог</span>
-        <span>{sum.toLocaleString()}₽</span>
+        <span>{finalSum.toLocaleString()}₽</span>
       </div>
 
       <CustomButton element={'button'} className={cn(styles.submitButton)} onSubmit={() => {}}>
