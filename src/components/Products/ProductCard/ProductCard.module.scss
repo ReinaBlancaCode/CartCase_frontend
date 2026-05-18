@@ -20,6 +20,10 @@
     z-index: 20;
   }
 
+  &__link {
+    width: 100%;
+  }
+
   //Оверлей
   &__outOfStockOverlay {
     position: absolute;

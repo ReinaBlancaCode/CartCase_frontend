@@ -17,7 +17,6 @@
     padding-block-start: 0;
     flex-direction: column;
   }
-
 }
 
 .basketListGroups {
@@ -28,45 +27,49 @@
   gap: 32px;
 }
 
+.basketEmpty {
+  &List {
+    padding-block-start: 52px;
 
-.basketEmptyList {
-  padding-block-start: 52px;
-
-  @include vp-1023 {
-    padding-block-start: 48px;
-  }
-
-  @include vp-767 {
-    display: flex;
-    flex-direction: column;
-    justify-content: stretch;
-    height: 100vh;
-    margin-block-start: 32px;
-    padding-block-start: 0;
-  }
-
-  &Title {
-    display: none;
-    font-family: 'Manrope', monospace;
+    @include vp-1023 {
+      padding-block-start: 48px;
+    }
 
     @include vp-767 {
-      display: block;
-      font-size: 24px;
-      font-weight: 600;
-      line-height: 1.375;
-      color: $text;
-      
+      display: flex;
+      flex-direction: column;
+      justify-content: stretch;
+      height: 100vh;
+      margin-block-start: 32px;
+      padding-block-start: 0;
+    }
+
+    &Title {
+      display: none;
+      font-family: 'Manrope', monospace;
+
+      @include vp-767 {
+        display: block;
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 1.375;
+        color: $text;
+      }
+    }
+
+    &Content {
+      @include vp-767 {
+        height: 100%;
+        min-height: 0;
+        justify-content: center;
+        margin-block-start: -97px;
+      }
     }
   }
 
-  &Content {
-
-    @include vp-767 {
-      
-      height: 100%;
-      min-height: 0;
-      justify-content: center;
-      margin-block-start: -97px;
-    }
+  &Favorites {
+    width: 100%;
+    margin-block-start: 24px;
+    margin-block-end: 140px;
   }
 }
