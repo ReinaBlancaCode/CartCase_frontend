@@ -4,11 +4,10 @@ export type { TScreenType } from './screenTypes';
 export {
   productSchema,
   productCardListSchema,
-  productCardSchema,
   type Product,
   type ProductCard,
-  type ProductCardListResponse,
   type ProductResponse,
+  type ProductCardListResponse,
 } from './product';
 
 // favorites

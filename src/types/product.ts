@@ -8,8 +8,8 @@ export const productSchema = z.object({
   short_description: z.string(),
   description: z.string(),
   manufacturer_country: z.string(),
-  rating: z.number().nullable(),
-  reviews_count: z.number().nullable(),
+  rating: z.number(),
+  reviews_count: z.number(),
   price: z.number(),
   old_price: z.number().nullable(),
   has_discount: z.boolean(),
@@ -37,10 +37,12 @@ export const productCardSchema = productSchema
   .extend({
     currency: z.string(),
     image: z.string(),
+    discount_percent: z.number()
   });
 
 export type ProductCard = z.infer<typeof productCardSchema>;
 
 // /catalog/products
 export const productCardListSchema = z.array(productCardSchema);
-export type ProductCardListResponse = z.infer<typeof productCardListSchema>;
+export type ProductCardList = z.infer<typeof productCardListSchema>;
+export type ProductCardListResponse = ProductCardList;

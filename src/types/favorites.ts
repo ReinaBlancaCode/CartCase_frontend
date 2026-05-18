@@ -1,22 +1,15 @@
 import { z } from 'zod';
-import { productSchema } from './product';
+import { productCardSchema } from './product';
 
-const favoriteItemSchema = productSchema
-  .omit({
-    article: true,
-    short_description: true,
-    description: true,
-    manufacturer_country: true,
-    images: true,
-    rating: true,
-    reviews_count: true,
-    is_new: true,
-    is_best_seller: true,
-    is_special_offer: true,
-  })
-  .extend({
-    image: z.string(),
-  });
+export const favoriteItemSchema = productCardSchema.omit({
+  rating: true,
+  reviews_count: true,
+  is_new: true,
+  is_best_seller: true,
+  is_special_offer: true,
+  discount_percent: true,
+  currency: true,
+});
 
 // /favorites
 export const favoritesResponseSchema = z.object({
