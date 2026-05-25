@@ -7,7 +7,7 @@ import { useCategoriesState } from '@/store/useCategoryState';
 import { useBasketState } from '@/store/useBasketState';
 import { Counter } from '@/components/ui/counter';
 import { useCountActions } from '@/utils/useCountActions';
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import styles from './ProductCard.module.scss';
 import { ROUTES } from '@/config';
 import { FavoriteToggle } from '@/components/FavoriteToggle';
@@ -19,7 +19,6 @@ export interface ProductCardProps {
 
 export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
   const isOutOfStock = product.stock === 0;
-  const [isLiked, setIsLiked] = useState(product.is_favorite);
 
   const categoryName = useCategoriesState(
     (state) => state.categories.find((c) => c.id === product.categoryId)?.name
@@ -70,8 +69,7 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
         <FavoriteToggle
           className={styles.productCard__favoriteButton}
           productId={product.id}
-          isLiked={isLiked}
-          setIsLiked={setIsLiked}
+          isFavorite={product.is_favorite}
         />
         <Link to={`${ROUTES.ProductDetail}/${product.id}`} className={styles.productCard__link}>
           {/* Оверлей "Нет в наличии"*/}

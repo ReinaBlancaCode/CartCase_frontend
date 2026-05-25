@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useActionToast } from '@/contexts/ActionToast';
 import { useAddFavorite, useDeleteFavorite } from '@/hooks';
 import { favoritesDeleteState } from '@/store';
@@ -7,9 +8,11 @@ import { ToggleFavoriteProps } from './FavoriteToggle.props';
 export const FavoriteToggle = ({
   productId,
   className,
-  isLiked,
-  setIsLiked,
+  isFavorite,
+  width = 21,
+  height = 18,
 }: ToggleFavoriteProps) => {
+  const [isLiked, setIsLiked] = useState(isFavorite);
   const { addFavoriteMutate } = useAddFavorite(productId); // хук для добавления товара в избранное
   const { deleteFavoriteMutate } = useDeleteFavorite(productId); // хук для удаления товара из избранного
   const favoritesMutate = favoritesDeleteState((state) => state.startPendingDelete); // функция для управления отложенным удалением с поддержкой отмены
@@ -26,5 +29,13 @@ export const FavoriteToggle = ({
     }
   };
 
-  return <LikeButton className={className} onClick={() => toggleFavorite()} isLiked={isLiked} />;
+  return (
+    <LikeButton
+      className={className}
+      onClick={() => toggleFavorite()}
+      isLiked={isLiked}
+      width={width}
+      height={height}
+    />
+  );
 };

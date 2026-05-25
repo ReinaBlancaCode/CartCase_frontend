@@ -1,6 +1,8 @@
 export interface ToggleFavoriteProps {
   className: string;
+  width?: number;
+  height?: number;
   productId: number;
-  isLiked: boolean;
-  setIsLiked: (state: boolean) => void;
+  isFavorite: boolean;
+
 }
