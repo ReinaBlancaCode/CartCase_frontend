@@ -1,63 +1,64 @@
-import { useEffect, useState } from 'react';
-import clsx from 'clsx';
-import { ProductGrid } from '@/components/Products/ProductGrid';
-import { useProductsState } from '@/store/useProductsState';
 import { EmptyState } from '@/components/EmptyState';
+import { FavoritesList } from '@/components/FavoritesList';
+import { useGetFavorites } from '@/hooks';
+import { favoritesDeleteState } from '@/store';
+import clsx from 'clsx';
+import { useEffect } from 'react';
 import styles from './FavoritesPage.module.scss';
-import { FavoriteRemovedToast } from './FavoriteRemovedToast/FavoriteRemovedToast';
+import { UndoToast } from './UndoToast/UndoToast';
 
 const FavoritesPage = () => {
-  const [lastRemovedProduct, setLastRemovedProduct] = useState<number | null>(null);
+  const favoritesState = favoritesDeleteState;
+  const { favorites, isLoading, isError, error, refetch } = useGetFavorites();
 
-  const favoriteProducts = useProductsState((state) => state.favorites);
-
-  const hasProducts = favoriteProducts.length > 0;
+  const pendingDeleteId = favoritesState((state) => state.pendingDeleteId);
+  const visibleFavorites = favorites?.filter((item) => item.id !== pendingDeleteId);
 
   useEffect(() => {
-    if (lastRemovedProduct === null) return;
-
-    const closeToastTimer = setTimeout(() => {
-      setLastRemovedProduct(null);
-    }, 3500);
+    favoritesState.setState({ removalMode: 'delayed' });
 
     return () => {
-      clearTimeout(closeToastTimer);
+      favoritesState.getState().commitPendingDeletes();
+      favoritesState.setState({ removalMode: 'immediate' });
     };
-  }, [lastRemovedProduct]);
+  }, [favoritesState]);
 
-  // Показываем undo-тост после удаления из избранного
-  const handleFavoriteRemoved = (productId: number) => {
-    setLastRemovedProduct(productId);
+  const isEmpty = visibleFavorites?.length === 0;
+
+  const renderContent = () => {
+    if (isLoading) {
+      return <div>Загрузка...</div>; /* Временный лоадер, пока нет ui-компонента лоадера */
+    }
+
+    if (isError) {
+      return (
+        // Временный блок для отображения ошибки, пока нет ui-компонента для ошибок
+        <div>
+          <span>{error?.message}</span>
+          <button onClick={() => refetch()}>Повторить попытку</button>
+        </div>
+      );
+    }
+
+    if (isEmpty) {
+      return (
+        <EmptyState
+          pageTitle='Избранное'
+          title='В избранном пока пусто'
+          text='Добавляйте товары, чтобы не потерять понравившиеся'
+        />
+      );
+    } else {
+      return <FavoritesList title='Избранное' favoriteProducts={visibleFavorites ?? []} />;
+    }
   };
 
-  const toastVisible = lastRemovedProduct !== null;
-
-  const emptyVisible = !hasProducts && !toastVisible;
-
   return (
-    <>
-      {toastVisible && (
-        <FavoriteRemovedToast
-          productId={lastRemovedProduct}
-          setLastRemovedProduct={setLastRemovedProduct}
-        />
-      )}
-
-      <div className={clsx(styles.favoritesSection, { [styles.empty]: emptyVisible })}>
-        <h1 className={styles.title}>Избранное</h1>
-
-        {emptyVisible && (
-          <EmptyState
-            title="В избранном пока пусто"
-            text="Добавляйте товары, чтобы не потерять понравившиеся"
-          />
-        )}
-
-        {hasProducts && (
-          <ProductGrid productsData={favoriteProducts} handleUndoRemove={handleFavoriteRemoved} />
-        )}
-      </div>
-    </>
+    <div className={clsx(styles.favoritesPage, { [styles.empty]: isEmpty })}>
+      <h1 className='visually-hidden'>Избранное</h1>
+      <UndoToast />
+      {renderContent()}
+    </div>
   );
 };
 
