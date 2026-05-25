@@ -1,7 +1,7 @@
-import { Product } from '@/types';
+import { ProductDetailed } from '@/types';
 
 export interface ProductSummaryProps {
-  product: Product;
+  product: ProductDetailed;
   showHeader?: boolean;
   showPrice?: boolean;
 }

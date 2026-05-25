@@ -17,7 +17,7 @@ export const validateResponse = async <T>(response: Response, schema: z.Schema<T
 
   // Если есть ошибка валидации Zod, логируем ее и выбрасываем общее сообщение об ошибке
   if (!parsed.success) {
-    const errors = parsed.error.issues.map((err) => ({ [err.path[0]]: err.message })); // Преобразуем ошибки в более читаемый формат
+    const errors = parsed.error.issues.map((err) => ({ path: err.path, message: err.message })); // Преобразуем ошибки в более читаемый формат
     console.error(errors);
 
     throw new Error('Произошла ошибка при загрузке данных');

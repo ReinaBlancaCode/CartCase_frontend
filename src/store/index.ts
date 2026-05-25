@@ -1,0 +1,1 @@
+export { favoritesDeleteState } from './favoritesDeleteState';

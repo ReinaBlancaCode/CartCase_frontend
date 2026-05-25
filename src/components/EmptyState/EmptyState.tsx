@@ -7,18 +7,24 @@ interface EmptyStateProps {
   title: string;
   text: string;
   className?: string;
+  pageTitle?: string;
 }
 
-export const EmptyState: FC<EmptyStateProps> = ({ title, text, className }) => {
+export const EmptyState: FC<EmptyStateProps> = ({ title, text, className, pageTitle }) => {
   return (
     <article className={cn(styles.emptyState, className)}>
-      <div className={styles.emptyStateContent}>
-        <h3 className={styles.emptyStateTitle}>{title}</h3>
-        <p className={styles.emptyStateText}>{text}</p>
+      {/* Заголовок, который отображается только на мобилке */}
+      <h2 className={styles.emptyStatePageTitle}>{pageTitle}</h2>
+
+      <div className={styles.emptyStateMain}>
+        <div className={styles.emptyStateContent}>
+          <h3 className={styles.emptyStateTitle}>{title}</h3>
+          <p className={styles.emptyStateText}>{text}</p>
+        </div>
+        <ButtonLink className={styles.emptyStateButton} to='/'>
+          Начать покупки
+        </ButtonLink>
       </div>
-      <ButtonLink className={styles.emptyStateButton} to="/">
-        Начать покупки
-      </ButtonLink>
     </article>
   );
 };

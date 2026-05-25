@@ -1,0 +1,19 @@
+@use '@/styles/globals/mixins' as *;
+
+.undoToast {
+  @include vp-767 {
+    flex-direction: column;
+  }
+}
+
+.buttonUndo {
+  padding: fluid(8px, 10px, 10px);
+  width: 100%;
+  max-width: fluid(98px, 98px, 110px);
+  min-height: fluid(39px, 42px, 42px);
+  font-weight: 500;
+
+  @include vp-767 {
+    max-width: 136px;
+  }
+}

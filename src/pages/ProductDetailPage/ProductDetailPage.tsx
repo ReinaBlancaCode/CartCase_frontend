@@ -1,5 +1,6 @@
 import styles from './ProductDetailPage.module.scss';
 import { ProductDetails } from './ProductDetails/ProductDetails';
+import { ProductTopBar } from './ProductTopBar/ProductTopBar';
 import { useProduct } from './useProduct';
 
 export const ProductDetailPage = () => {
@@ -18,7 +19,12 @@ export const ProductDetailPage = () => {
         </div>
       )}
 
-      {product && <ProductDetails product={product} />}
+      {product && (
+        <>
+          <ProductTopBar product={product} />
+          <ProductDetails product={product} />
+        </>
+      )}
     </article>
   );
 };

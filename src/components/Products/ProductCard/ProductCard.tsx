@@ -8,30 +8,17 @@ import { useBasketState } from '@/store/useBasketState';
 import { Counter } from '@/components/ui/counter';
 import { useCountActions } from '@/utils/useCountActions';
 import { useCallback } from 'react';
-import { useProductsState } from '@/store/useProductsState';
-import { LikeButton } from '@/components/ui/likeButton';
 import styles from './ProductCard.module.scss';
 import { ROUTES } from '@/config';
+import { FavoriteToggle } from '@/components/FavoriteToggle';
 
 export interface ProductCardProps {
   product: Product;
   isFiltersOpen?: boolean;
-  handleUndoRemove?: (productId: number) => void;
 }
 
-export const ProductCard = ({ product, isFiltersOpen, handleUndoRemove }: ProductCardProps) => {
+export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
   const isOutOfStock = product.stock === 0;
-
-  // Функция тоггл из стора для добавления/удаления товара из избранного
-  const toggleFavorite = useProductsState((state) => state.toggleFavorite);
-
-  // Обработчик клика по кнопке "лайк"
-  const handleFavoriteClick = () => {
-    toggleFavorite(product.id);
-    if (product.favorite && handleUndoRemove) {
-      handleUndoRemove(product.id);
-    }
-  };
 
   const categoryName = useCategoriesState(
     (state) => state.categories.find((c) => c.id === product.categoryId)?.name
@@ -79,12 +66,12 @@ export const ProductCard = ({ product, isFiltersOpen, handleUndoRemove }: Produc
           isFiltersOpen && styles['productCard--filtersOpen']
         )}
       >
-        <LikeButton
+        <FavoriteToggle
           className={styles.productCard__favoriteButton}
-          onClick={handleFavoriteClick}
-          isLiked={product.favorite}
+          productId={product.id}
+          isFavorite={product.is_favorite}
         />
-        <Link to={`/product/${product.id}`} className={styles.productCard__link}>
+        <Link to={`${ROUTES.ProductDetail}/${product.id}`} className={styles.productCard__link}>
           {/* Оверлей "Нет в наличии"*/}
           {isOutOfStock && <div className={styles.productCard__outOfStockOverlay}></div>}
 
@@ -215,4 +202,4 @@ export const ProductCard = ({ product, isFiltersOpen, handleUndoRemove }: Produc
       </div>
     </>
   );
-};;
+};
