@@ -1,11 +1,11 @@
+import { useEffect } from 'react';
+import clsx from 'clsx';
 import { EmptyState } from '@/components/EmptyState';
 import { FavoritesList } from '@/components/FavoritesList';
 import { useGetFavorites } from '@/hooks';
 import { favoritesDeleteState } from '@/store';
-import clsx from 'clsx';
-import { useEffect } from 'react';
-import styles from './FavoritesPage.module.scss';
 import { UndoToast } from './UndoToast/UndoToast';
+import styles from './FavoritesPage.module.scss';
 
 const FavoritesPage = () => {
   const favoritesState = favoritesDeleteState;
@@ -13,9 +13,6 @@ const FavoritesPage = () => {
 
   const pendingDeleteId = favoritesState((state) => state.pendingDeleteId);
   const visibleFavorites = favorites?.filter((item) => item.id !== pendingDeleteId);
-
-  const location = useLocation();
-  const isInBasket = location.pathname.includes('basket');
 
   useEffect(() => {
     favoritesState.setState({ removalMode: 'delayed' });
