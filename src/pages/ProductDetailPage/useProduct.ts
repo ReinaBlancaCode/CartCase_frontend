@@ -5,7 +5,7 @@ import { request } from '@/api';
 
 
 export const useProduct = () => {
-  const { id } = useParams();
+  const { id = 1 } = useParams();
   const { data, isPending, isError, error, refetch } = useQuery<Product>({
     queryFn: async () => {
       const data = await request(`/api/catalog/products/${id}`, productSchema);
