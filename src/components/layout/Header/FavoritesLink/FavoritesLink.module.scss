@@ -1,0 +1,52 @@
+@use '@styles/globals/mixins' as *;
+
+.favoritesLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+
+  @include vp-767 {
+    width: 32px;
+    height: 32px;
+  }
+
+  &:hover {
+    .iconLike {
+      color: $primary-active;
+    }
+  }
+
+  &.active {
+    .iconLike {
+      opacity: 0;
+    }
+
+    .iconLikeFilled {
+      opacity: 1;
+    }
+  }
+}
+
+.iconLike {
+  color: $text;
+}
+
+.iconLikeFilled {
+  opacity: 0;
+  color: $primary-active;
+}
+
+.iconLike,
+.iconLikeFilled {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: all 0.3s ease;
+  @include vp-767 {
+    width: 32px;
+    height: 32px;
+  }
+}
