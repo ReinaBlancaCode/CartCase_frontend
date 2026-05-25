@@ -9,16 +9,11 @@ import {
 } from '@/types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-const userId = '2';
-
 // Получение списка избранных товаров
 export const useGetFavorites = () => {
   const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: queryKeys.favorites.all,
-    queryFn: async () =>
-      await request('/api/favorites', favoritesResponseSchema, {
-        headers: { 'X-User-Id': userId },
-      }),
+    queryFn: async () => await request('/api/favorites', favoritesResponseSchema),
   });
 
   return {
@@ -36,7 +31,7 @@ export const useAddFavorite = (productId: number) => {
     mutationFn: () =>
       request('/api/favorites/items', addFavoriteSchema, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-User-Id': userId },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ product_id: productId }),
       }),
 
@@ -54,7 +49,7 @@ export const useDeleteFavorite = (productId: number) => {
     mutationFn: () =>
       request(`/api/favorites/items/${productId}`, deleteFavoriteSchema, {
         method: 'DELETE',
-        headers: { 'Content-Type': 'application/json', 'X-User-Id': userId },
+        headers: { 'Content-Type': 'application/json' },
       }),
 
     onMutate: async () => {
