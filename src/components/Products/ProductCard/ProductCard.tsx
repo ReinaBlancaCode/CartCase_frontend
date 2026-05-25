@@ -59,22 +59,23 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
   );
 
   return (
-    <div
-      className={clsx(
-        styles.productCard,
-        isOutOfStock && styles['productCard--outOfStock'],
-        isFiltersOpen && styles['productCard--filtersOpen']
-      )}
-    >
-      <FavoriteToggle
-        className={styles.productCard__favoriteButton}
-        productId={product.id}
-        isLiked={isLiked}
-        setIsLiked={setIsLiked}
-      />
-      <Link to={`${ROUTES.ProductDetail}/${product.id}`} className={styles.productCard__link}>
-        {/* Оверлей "Нет в наличии"*/}
-        {isOutOfStock && <div className={styles.productCard__outOfStockOverlay}></div>}
+    <>
+      <div
+        className={clsx(
+          styles.productCard,
+          isOutOfStock && styles['productCard--outOfStock'],
+          isFiltersOpen && styles['productCard--filtersOpen']
+        )}
+      >
+        <FavoriteToggle
+          className={styles.productCard__favoriteButton}
+          productId={product.id}
+          isLiked={isLiked}
+          setIsLiked={setIsLiked}
+        />
+        <Link to={`${ROUTES.ProductDetail}/${product.id}`} className={styles.productCard__link}>
+          {/* Оверлей "Нет в наличии"*/}
+          {isOutOfStock && <div className={styles.productCard__outOfStockOverlay}></div>}
 
           {/* сейчас div, но потом будет img */}
           <div
@@ -203,4 +204,4 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
       </div>
     </>
   );
-};;
+};
