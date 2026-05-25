@@ -1,7 +1,7 @@
-import { Product } from '@/types';
+import { ProductDetailed } from '@/types';
 
 export interface ProductHeaderProps {
-  product: Pick<Product, 'name' | 'short_description'>;
+  product: Pick<ProductDetailed, 'name' | 'short_description'>;
   showTitle?: boolean;
   showDescription?: boolean;
 }

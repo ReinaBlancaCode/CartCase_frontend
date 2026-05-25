@@ -1,5 +1,3 @@
-
-
 export interface ProductPriceProps {
   price: number;
   oldPrice?: number;

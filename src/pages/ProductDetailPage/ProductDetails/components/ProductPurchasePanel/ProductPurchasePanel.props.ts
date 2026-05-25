@@ -1,7 +1,7 @@
-import { Product } from '@/types';
+import { ProductDetailed } from '@/types';
 
 export interface ProductPurchasePanelProps {
-  product: Product;
+  product: ProductDetailed;
   /**
    * 'card' - для отображения всего в панели, 'sticky' - для отображения только кнопки в панели
    */

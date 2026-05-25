@@ -1,7 +1,7 @@
 import z from 'zod';
 
 // /catalog/products/{product_id}
-export const productSchema = z.object({
+export const productDetailedSchema = z.object({
   id: z.number(),
   name: z.string(),
   article: z.string(),
@@ -22,18 +22,26 @@ export const productSchema = z.object({
   is_special_offer: z.boolean(),
   category_id: z.number(),
   is_favorite: z.boolean(),
+  breadcrumbs: z.array(
+    z.object({
+      id: z.number(),
+      name: z.string(),
+      slug: z.string().nullable(),
+    })
+  ),
 });
 
-export type Product = z.infer<typeof productSchema>;
-export type ProductResponse = Product;
+export type ProductDetailed = z.infer<typeof productDetailedSchema>;
+export type ProductResponse = ProductDetailed;
 
-export const productCardSchema = productSchema
+export const productCardSchema = productDetailedSchema
   .omit({
     article: true,
     short_description: true,
     description: true,
     manufacturer_country: true,
     images: true,
+    breadcrumbs: true,
   })
   .extend({
     currency: z.string(),

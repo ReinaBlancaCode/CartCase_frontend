@@ -4,6 +4,7 @@ import type { Swiper as SwiperType } from 'swiper';
 import { EffectFade, Navigation, Pagination, Thumbs } from 'swiper/modules';
 import IconLeft from '@assets/icons/icon-left-carousel.svg?react';
 import IconRight from '@assets/icons/icon-right-carousel.svg?react';
+import { FavoriteToggle } from '@/components/FavoriteToggle';
 import { DiscountBadge } from '@/components/ui/discountBadge';
 import type { ProductGalleryProps } from './ProductGallery.props';
 import styles from './ProductGallery.module.scss';
@@ -24,7 +25,7 @@ const BREAKPOINTS = { 767: { slidesPerView: 4 }, 1024: { slidesPerView: 5 } };
 export const ProductGallery = ({ product }: ProductGalleryProps) => {
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null); // Состояние для хранения экземпляра миниатюрного слайдера
 
-  const { images, name, has_discount, price, old_price } = product;
+  const { images, name, has_discount, price, old_price, is_favorite, id } = product;
 
   return (
     <div className={styles.productGallery}>
@@ -33,6 +34,13 @@ export const ProductGallery = ({ product }: ProductGalleryProps) => {
         {has_discount && old_price && (
           <DiscountBadge newPrice={price} oldPrice={old_price} className={styles.discountBadge} />
         )}
+        <FavoriteToggle
+          className={styles.toggleFaforiteButton}
+          productId={id}
+          isFavorite={is_favorite}
+          width={32}
+          height={32}
+        />
 
         <Swiper
           className={styles.swiperMain}
