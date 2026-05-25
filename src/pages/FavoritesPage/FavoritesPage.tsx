@@ -14,6 +14,9 @@ const FavoritesPage = () => {
   const pendingDeleteId = favoritesState((state) => state.pendingDeleteId);
   const visibleFavorites = favorites?.filter((item) => item.id !== pendingDeleteId);
 
+  const location = useLocation();
+  const isInBasket = location.pathname.includes('basket');
+
   useEffect(() => {
     favoritesState.setState({ removalMode: 'delayed' });
 

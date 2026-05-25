@@ -71,7 +71,8 @@ export const ProductCardShort = ({
       window.removeEventListener('resize', updateScreen);
     };
   }, []);
-
+  console.log(product.isDiscounted);
+  
   return (
     <div className={clsx(styles.productCard, isOutOfStock && styles.outOfStock)}>
       <div className={styles.productCardWrapper}>
