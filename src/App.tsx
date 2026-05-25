@@ -8,6 +8,7 @@ import { useProductsState } from './store/useProductsState';
 import { useCategoriesState } from './store/useCategoryState';
 import CatalogPage from './pages/CatalogPage/CatalogPage';
 import { ROUTES } from './config';
+import { ActionToastProvider } from './contexts/ActionToast';
 //import { lazy, useState } from 'react';
 // import { BasketPage } from './pages/BasketPage/BasketPage';
 // import { ProductDetails } from './components/ProductDetails/ProductDetails';
@@ -125,8 +126,22 @@ function App() {
           <Route path='/' element={<Navigate to={ROUTES.Catalog} replace />} />
           <Route path={ROUTES.Catalog} element={<CatalogPage />} />
           <Route path={`${ROUTES.ProductDetail}/:id`} element={<LazyProductDetailPage />} />
-          <Route path={ROUTES.Basket} element={<LazyBasketPage />} />
-          <Route path={ROUTES.Favorites} element={<LazyFavoritesPage />} />
+          <Route
+            path={ROUTES.Basket}
+            element={
+              <ActionToastProvider>
+                <LazyBasketPage />
+              </ActionToastProvider>
+            }
+          />
+          <Route
+            path={ROUTES.Favorites}
+            element={
+              <ActionToastProvider>
+                <LazyFavoritesPage />
+              </ActionToastProvider>
+            }
+          />
         </Routes>
       </main>
       <Footer />
