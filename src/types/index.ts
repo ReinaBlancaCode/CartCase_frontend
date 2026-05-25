@@ -11,7 +11,15 @@ export {
 } from './product';
 
 // favorites
-export { favoritesResponseSchema, type FavoritesResponse } from './favorites';
+export {
+  favoritesResponseSchema,
+  addFavoriteSchema,
+  deleteFavoriteSchema,
+  type FavoritesResponse,
+  type FavoriteItem,
+  type AddFavorite,
+  type DeleteFavorite,
+} from './favorites';
 
 //category
 export { categoryResponseSchema, type CategoryResponse } from './category';

@@ -21,6 +21,7 @@ export const productSchema = z.object({
   is_best_seller: z.boolean(),
   is_special_offer: z.boolean(),
   category_id: z.number(),
+  is_favorite: z.boolean(),
 });
 
 export type Product = z.infer<typeof productSchema>;
@@ -37,7 +38,7 @@ export const productCardSchema = productSchema
   .extend({
     currency: z.string(),
     image: z.string(),
-    discount_percent: z.number()
+    discount_percent: z.number().nullable(),
   });
 
 export type ProductCard = z.infer<typeof productCardSchema>;

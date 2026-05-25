@@ -1,15 +1,8 @@
 import { z } from 'zod';
 import { productCardSchema } from './product';
 
-export const favoriteItemSchema = productCardSchema.omit({
-  rating: true,
-  reviews_count: true,
-  is_new: true,
-  is_best_seller: true,
-  is_special_offer: true,
-  discount_percent: true,
-  currency: true,
-});
+export const favoriteItemSchema = productCardSchema;
+export type FavoriteItem = z.infer<typeof favoriteItemSchema>;
 
 // /favorites
 export const favoritesResponseSchema = z.object({
@@ -22,3 +15,17 @@ export const favoritesResponseSchema = z.object({
 });
 
 export type FavoritesResponse = z.infer<typeof favoritesResponseSchema>;
+
+export const addFavoriteSchema = z.object({
+  success: z.boolean(),
+  product_id: z.number(),
+  is_favorite: z.boolean(),
+  total_items: z.number(),
+  message: z.string(),
+});
+
+export type AddFavorite = z.infer<typeof addFavoriteSchema>;
+
+export const deleteFavoriteSchema = addFavoriteSchema;
+
+export type DeleteFavorite = AddFavorite;
