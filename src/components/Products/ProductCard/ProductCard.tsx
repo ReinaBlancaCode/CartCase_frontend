@@ -8,8 +8,6 @@ import { useBasketState } from '@/store/useBasketState';
 import { Counter } from '@/components/ui/counter';
 import { useCountActions } from '@/utils/useCountActions';
 import { useCallback, useState } from 'react';
-import { useProductsState } from '@/store/useProductsState';
-import { LikeButton } from '@/components/ui/likeButton';
 import styles from './ProductCard.module.scss';
 import { ROUTES } from '@/config';
 import { FavoriteToggle } from '@/components/FavoriteToggle';
