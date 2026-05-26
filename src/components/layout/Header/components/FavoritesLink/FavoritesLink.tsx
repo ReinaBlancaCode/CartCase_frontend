@@ -1,9 +1,9 @@
 import { NavLink } from 'react-router-dom';
+import clsx from 'clsx';
 import IconLike from '@assets/icons/icon-like.svg?react';
 import IconLikeFilled from '@assets/icons/icon-like-filled.svg?react';
 import { ROUTES } from '@/config';
 import styles from './FavoritesLink.module.scss';
-import clsx from 'clsx';
 
 export const FavoritesLink = () => {
   return (
