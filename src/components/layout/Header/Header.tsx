@@ -1,16 +1,14 @@
-import { CustomInput } from '@/components/ui/Input/Input';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-
-import IconLogo from '../../../assets/icons/icon-logo-descktop.svg?react';
-import IconBurgerMenu from '../../../assets/icons/icon-burger-menu.svg?react';
-import IconBasket from '../../../assets/icons/icon-basket.svg?react';
-import IconUser from '../../../assets/icons/icon-user.svg?react';
-import IconSearch from '../../../assets/icons/icon-search.svg?react';
-import styles from '@/components/layout/Header/Header.module.scss';
+import IconLogo from '@assets/icons/icon-logo-descktop.svg?react';
+import IconBurgerMenu from '@assets/icons/icon-burger-menu.svg?react';
+import IconUser from '@assets/icons/icon-user.svg?react';
+import IconSearch from '@assets/icons/icon-search.svg?react';
 import { cn } from '@/utils';
-import { ROUTES } from '@/config';
-import { FavoritesLink } from './FavoritesLink/FavoritesLink';
+import { CustomInput } from '@/components/ui/Input/Input';
+import { FavoritesLink } from './components/FavoritesLink/FavoritesLink';
+import { BasketLink } from './components/BasketLink/BasketLink';
+import styles from './Header.module.scss';
 
 export const Header = () => {
   const [search, setSearch] = useState('');
@@ -47,13 +45,7 @@ export const Header = () => {
             <IconSearch width={32} height={32} className={styles.header__iconMobile} />
           </a>
           <FavoritesLink />
-          <Link
-            to={ROUTES.Basket}
-            className={styles.header__link}
-            aria-label='Перейти на страницу Корзины'
-          >
-            <IconBasket width={24} height={24} className={styles.header__iconBasket} />
-          </Link>
+          <BasketLink />
           <a
             className={styles.header__link}
             href='#'
