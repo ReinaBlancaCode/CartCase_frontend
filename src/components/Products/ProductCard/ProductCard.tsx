@@ -61,11 +61,7 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
   return (
     <>
       <div
-        className={clsx(
-          styles.productCard,
-          isOutOfStock && styles['productCard--outOfStock'],
-          isFiltersOpen && styles['productCard--filtersOpen']
-        )}
+        className={clsx(styles.productCard, isFiltersOpen && styles['productCard--filtersOpen'])}
       >
         <FavoriteToggle
           className={styles.productCard__favoriteButton}
