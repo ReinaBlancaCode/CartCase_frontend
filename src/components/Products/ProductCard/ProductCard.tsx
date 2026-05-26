@@ -8,6 +8,7 @@ import { useBasketState } from '@/store/useBasketState';
 import { Counter } from '@/components/ui/counter';
 import { useCountActions } from '@/utils/useCountActions';
 import { useCallback } from 'react';
+import { DiscountBadge } from '@/components/ui/discountBadge';
 import styles from './ProductCard.module.scss';
 import { ROUTES } from '@/config';
 import { FavoriteToggle } from '@/components/FavoriteToggle';
@@ -92,9 +93,10 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
             />
 
             {product.isDiscounted && (
-              <div className={styles.productCard__discount}>
-                <span className={styles.productCard__discountText}>{product.discountNumber}%</span>
-              </div>
+              <DiscountBadge
+                className={styles.productCard__discount}
+                discountPercent={product.discountNumber}
+              />
             )}
           </div>
           <div className={styles.productCard__info}>

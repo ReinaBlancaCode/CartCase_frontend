@@ -13,6 +13,7 @@ export const productDetailedSchema = z.object({
   price: z.number(),
   old_price: z.number().nullable(),
   has_discount: z.boolean(),
+  discount_percent: z.number().nullable(),
   images: z.array(z.string()),
   stock: z.number(),
   is_available: z.boolean(),
