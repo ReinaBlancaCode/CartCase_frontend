@@ -25,15 +25,16 @@ const BREAKPOINTS = { 767: { slidesPerView: 4 }, 1024: { slidesPerView: 5 } };
 export const ProductGallery = ({ product }: ProductGalleryProps) => {
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null); // Состояние для хранения экземпляра миниатюрного слайдера
 
-  const { images, name, has_discount, price, old_price, is_favorite, id } = product;
+  const { images, name, has_discount, is_favorite, id, discount_percent } = product;
 
   return (
     <div className={styles.productGallery}>
       <div className={styles.productGalleryMain}>
         {/* Если есть скидка, отображаем бейдж */}
-        {has_discount && old_price && (
-          <DiscountBadge newPrice={price} oldPrice={old_price} className={styles.discountBadge} />
+        {has_discount && (
+          <DiscountBadge className={styles.discountBadge}  discountPercent={discount_percent} />
         )}
+
         <FavoriteToggle
           className={styles.toggleFaforiteButton}
           productId={id}
