@@ -8,6 +8,7 @@ import { useBasketState } from '@/store/useBasketState';
 import { Counter } from '@shared/ui/counter';
 import { useCountActions } from '@/shared/hooks/useCountActions';
 import { useCallback } from 'react';
+import { DiscountBadge } from '@shared/ui/discountBadge';
 import styles from './ProductCard.module.scss';
 import { ROUTES } from '@/shared/config';
 import { FavoriteToggle } from '@/components/FavoriteToggle';
@@ -60,11 +61,7 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
   return (
     <>
       <div
-        className={clsx(
-          styles.productCard,
-          isOutOfStock && styles['productCard--outOfStock'],
-          isFiltersOpen && styles['productCard--filtersOpen']
-        )}
+        className={clsx(styles.productCard, isFiltersOpen && styles['productCard--filtersOpen'])}
       >
         <FavoriteToggle
           className={styles.productCard__favoriteButton}
