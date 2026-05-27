@@ -1,7 +1,7 @@
-import { Product } from '@/types/product'
+import { ProductCard } from '@/types/product'
 import { create } from 'zustand'
 
-interface BasketItem extends Product {
+interface BasketItem extends ProductCard {
   itemsCount: number;
 }
 
@@ -10,7 +10,7 @@ interface BasketState {
   discount: number | null;
   promoDiscount: number | null;
   promoCode: string | null;
-  addToBasket: (product: Product) => void;
+  addToBasket: (product: ProductCard) => void;
   removeFromBasket: (productId: number) => void;
   updateItemsCount: (productId: number, count: number) => void;
   clearBasket: () => void

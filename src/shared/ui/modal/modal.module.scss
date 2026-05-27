@@ -1,0 +1,83 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background-color: color-mix(in srgb, $bage 40%, transparent);
+  z-index: 100;
+  overflow: hidden;
+}
+
+.modal {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  margin: 15px;
+  background-color: #ffffff;
+  border: 1px solid $text-secondary;
+  border-radius: 20px;
+  z-index: 2;
+  max-width: 568px;
+
+  &CloseButton {
+    position: absolute;
+    height: auto;
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
+    line-height: 0;
+    padding: 0;
+  }
+
+  &.cardList {
+    padding: 20px 24px 32px;
+
+    & .modalCloseButton {
+      top: 26px;
+      right: 28.5px;
+      width: 15px;
+
+      @include vp-1023 {
+        top: 24.5px;
+      }
+    }
+  }
+
+  &.message {
+    padding: 71px 32px 32px;
+
+    & .modalCloseButton {
+      top: 39px;
+      right: 39px;
+      width: 20px;
+
+      @include vp-1023 {
+        top: 37.6px;
+        right: 39px;
+      }
+
+      @include vp-767 {
+        top: 21.55px;
+        right: 23px;
+        width: 15px;
+      }
+    }
+
+    @include vp-1023 {
+      padding: 56px 20px 36px;
+    }
+  }
+
+  &Content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+  }
+}

@@ -1,1 +1,0 @@
-export { BasketItemsListUI } from './BasketItemsList';

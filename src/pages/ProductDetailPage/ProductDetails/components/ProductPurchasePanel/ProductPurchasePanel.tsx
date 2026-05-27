@@ -1,8 +1,8 @@
 ﻿import { useCallback } from 'react';
-import { useCountActions } from '@/utils/useCountActions';
+import { useCountActions } from '@/shared/hooks/useCountActions';
 import { useBasketState } from '@/store/useBasketState';
-import { CustomButton } from '@/components/ui/button';
-import { Counter } from '@/components/ui/counter';
+import { CustomButton } from '@shared/ui/button';
+import { Counter } from '@shared/ui/counter';
 import { ProductPrice } from '../ProductPrice/ProductPrice';
 import { ProductPurchasePanelProps } from './ProductPurchasePanel.props';
 import styles from './ProductPurchasePanel.module.scss';

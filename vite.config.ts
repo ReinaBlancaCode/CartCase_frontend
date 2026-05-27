@@ -20,14 +20,19 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
-      '@assets': path.resolve(__dirname, 'src/assets'),
-      '@styles': path.resolve(__dirname, 'src/styles'),
+      '@assets': path.resolve(__dirname, 'src/shared/assets'),
+      '@styles': path.resolve(__dirname, 'src/app/styles'),
+      '@shared': path.resolve(__dirname, 'src/shared'),
     },
   },
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@use "@styles/globals/variables.scss" as *; @use "@styles/globals/functions.scss" as *;`,
+        additionalData: `
+          @use "@styles/globals/variables.scss" as *; 
+          @use "@styles/globals/functions.scss" as *;
+          @use "@styles/globals/mixins.scss" as *; 
+        `,
       },
     },
   },

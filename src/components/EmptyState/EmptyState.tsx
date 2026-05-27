@@ -1,6 +1,5 @@
-import { FC } from 'react';
-import { cn } from '@/utils';
-import { ButtonLink } from '@/components/ui/button/buttonLink';
+import { cn } from '@/shared/lib/utils';
+import { ButtonLink } from '@shared/ui/button/buttonLink';
 import styles from './emptyState.module.scss';
 
 interface EmptyStateProps {
@@ -10,7 +9,7 @@ interface EmptyStateProps {
   pageTitle?: string;
 }
 
-export const EmptyState: FC<EmptyStateProps> = ({ title, text, className, pageTitle }) => {
+export const EmptyState = ({ title, text, className, pageTitle }: EmptyStateProps) => {
   return (
     <article className={cn(styles.emptyState, className)}>
       {/* Заголовок, который отображается только на мобилке */}

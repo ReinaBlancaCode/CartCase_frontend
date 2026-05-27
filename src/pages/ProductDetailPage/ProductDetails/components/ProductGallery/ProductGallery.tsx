@@ -5,7 +5,7 @@ import { EffectFade, Navigation, Pagination, Thumbs } from 'swiper/modules';
 import IconLeft from '@assets/icons/icon-left-carousel.svg?react';
 import IconRight from '@assets/icons/icon-right-carousel.svg?react';
 import { FavoriteToggle } from '@/components/FavoriteToggle';
-import { DiscountBadge } from '@/components/ui/discountBadge';
+import { DiscountBadge } from '@shared/ui/discountBadge';
 import type { ProductGalleryProps } from './ProductGallery.props';
 import styles from './ProductGallery.module.scss';
 

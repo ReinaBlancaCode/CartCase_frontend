@@ -8,7 +8,7 @@ import 'swiper/css/pagination';
 // Свои стили
 import styles from './BannerSlider.module.scss';
 
-const BannerSlider = () => {
+export const BannerSlider = () => {
     // Массив с картинками
     const slides = [
         { id: 1, image: '/src/assets/images/image1-banner.webp', alt: 'Баннер 1' },
@@ -51,5 +51,3 @@ const BannerSlider = () => {
         
     );
 };
-
-export default BannerSlider;

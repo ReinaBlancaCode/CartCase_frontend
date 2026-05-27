@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
 import IconLike from '@assets/icons/icon-like.svg?react';
 import IconLikeFilled from '@assets/icons/icon-like-filled.svg?react';
-import { ROUTES } from '@/config';
+import { ROUTES } from '@/shared/config';
 import styles from './FavoritesLink.module.scss';
 
 export const FavoritesLink = () => {
@@ -14,7 +14,7 @@ export const FavoritesLink = () => {
       rel='viewport'
     >
       <IconLike width={24} height={24} className={styles.iconLike} />
-      <IconLikeFilled width={24} height={24} className={styles.iconLikeFilled}/>
+      <IconLikeFilled width={24} height={24} className={styles.iconLikeFilled} />
     </NavLink>
   );
 };

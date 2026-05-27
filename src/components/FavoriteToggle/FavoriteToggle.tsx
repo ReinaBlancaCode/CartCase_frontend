@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { useActionToast } from '@/contexts/ActionToast';
+import { useActionToast } from '@/shared/contexts/ActionToast';
 import { useAddFavorite, useDeleteFavorite } from '@/hooks';
 import { favoritesDeleteState } from '@/store';
-import { LikeButton } from '../ui/likeButton';
+import { LikeButton } from '@shared/ui/likeButton';
 import { ToggleFavoriteProps } from './FavoriteToggle.props';
 
 export const FavoriteToggle = ({

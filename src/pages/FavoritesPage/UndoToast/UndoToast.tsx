@@ -1,6 +1,6 @@
-import { ActionToast } from '@/components/ActionToast';
-import { CustomButton } from '@/components/ui/button';
-import { useActionToast } from '@/contexts/ActionToast';
+import { ActionToast } from '@/shared/ui/actionToast';
+import { CustomButton } from '@shared/ui/button';
+import { useActionToast } from '@/shared/contexts/ActionToast';
 import { favoritesDeleteState } from '@/store';
 import styles from './UndoToast.module.scss';
 import { useEffect } from 'react';
@@ -13,7 +13,7 @@ export const UndoToast = () => {
 
   useEffect(() => {
     if (pendingDeleteId === null) return;
-    
+
     const closeToastTimer = setTimeout(() => toastClose(), 3000);
 
     return () => clearTimeout(closeToastTimer);

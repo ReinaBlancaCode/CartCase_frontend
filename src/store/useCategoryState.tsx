@@ -1,14 +1,7 @@
+import { CategoryResponse } from '@/types/category';
 import { create } from 'zustand';
 
-export type CategoryResponse = {
-  id: number;
-  name: string;
-  slug: string;
-  parent_id: 0;
-  external_code: string;
-  level: 0;
-  filter_synonyms: string;
-};
+
 
 
 interface CategoriesState {

@@ -1,29 +1,9 @@
-import { Product } from '@/types/product';
+import { ProductCard } from '@/types/product';
 import { create } from 'zustand';
-
-type ProductResponse = {
-  id: number;
-  name: string;
-  rating: number;
-  reviews_count: number;
-  price: number;
-  old_price: number;
-  has_discount: boolean;
-  currency: string;
-  image: string;
-  stock: number;
-  is_available: boolean;
-  is_critical_stock: boolean;
-  is_new: boolean;
-  is_best_seller: boolean;
-  is_special_offer: boolean;
-  category_id: number;
-  favorite?: boolean;
-};
 
 // Загружаем сохранённые favorites из sessionStorage
 const savedFavorites = sessionStorage.getItem('favoriteProducts');
-const initialFavorites: Product[] = savedFavorites ? JSON.parse(savedFavorites) : [];
+const initialFavorites: ProductCard[] = savedFavorites ? JSON.parse(savedFavorites) : [];
 
 const getSymbol = (currencyCode: string) => {
   return (0)
@@ -37,28 +17,9 @@ const getSymbol = (currencyCode: string) => {
     .trim();
 };
 
-const mapToProduct = (dto: ProductResponse): Product => ({
-  id: dto.id,
-  name: dto.name,
-  price: {
-    new: dto.price,
-    old: Math.round(dto.price * 1.2), // корректный вариант: dto.old_price
-    currency: getSymbol(dto.currency),
-  },
-  rating: dto.rating,
-  reviewsCount: dto.reviews_count,
-  stock: dto.stock,
-  images: [dto.image],
-  isAvailable: dto.is_available,
-  isDiscounted: true, // dto.has_discount
-  discountNumber: 20, // корректный вариант, когда api будет отдавать discount: Math.trunc((dto.old_price / dto.price) * 100 - 1),
-  categoryId: dto.category_id,
-  favorite: initialFavorites.some((fav) => fav.id === dto.id),
-});
-
 interface ProductsState {
-  products: Product[];
-  favorites: Product[];
+  products: ProductCard[];
+  favorites: ProductCard[];
   isLoading: boolean;
   error: string | null;
   fetchProducts: () => Promise<void>;
@@ -82,11 +43,10 @@ export const useProductsState = create<ProductsState>((set) => ({
         throw new Error(`Ошибка: ${response.status}`);
       }
 
-      const data: ProductResponse[] = await response.json();
+      const data: ProductCard[] = await response.json();
 
-      const dataModifyed = data.map(mapToProduct);
 
-      set({ products: dataModifyed });
+      set({ products: data });
     } catch (err: any) {
       set({ error: err.message });
     } finally {

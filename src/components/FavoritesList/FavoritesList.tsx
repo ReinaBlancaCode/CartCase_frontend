@@ -1,4 +1,4 @@
-import { ProductGrid } from '../Products/ProductGrid';
+import { ProductGrid } from '../Products';
 import { FavoritesListProps } from './FavoritesList.props';
 import styles from './FavoritesList.module.scss';
 
