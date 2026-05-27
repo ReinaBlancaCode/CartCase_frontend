@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
 import IconBasket from '@assets/icons/icon-basket.svg?react';
 import IconBasketFilled from '@assets/icons/icon-basket-filled.svg?react';
-import { ROUTES } from '@/config';
+import { ROUTES } from '@shared/config';
 import styles from './BasketLink.module.scss';
 
 export const BasketLink = () => {

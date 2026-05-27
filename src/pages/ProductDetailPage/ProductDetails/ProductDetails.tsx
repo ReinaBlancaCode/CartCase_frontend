@@ -1,5 +1,5 @@
 import { type JSX } from 'react';
-import { useMediaQuery } from '@/utils/hooks';
+import { useMediaQuery } from '@shared/hooks';
 import {
   ProductDescriptionSection,
   ProductGallery,

@@ -4,13 +4,12 @@ import { Link } from 'react-router-dom';
 
 import IconLogo from '@assets/icons/icon-logo-descktop.svg?react';
 import IconBurgerMenu from '@assets/icons/icon-burger-menu.svg?react';
-import IconBasket from '@assets/icons/icon-basket.svg?react';
 import IconUser from '@assets/icons/icon-user.svg?react';
 import IconSearch from '@assets/icons/icon-search.svg?react';
 import styles from './Header.module.scss';
 import { cn } from '@/shared/lib';
-import { ROUTES } from '@/shared/config';
-import { FavoritesLink } from './FavoritesLink';
+import { FavoritesLink } from './components/FavoritesLink';
+import { BasketLink } from './components/BasketLink/BasketLink';
 
 export const Header = () => {
   const [search, setSearch] = useState('');
