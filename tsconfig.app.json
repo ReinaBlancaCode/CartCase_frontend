@@ -29,18 +29,11 @@
     // "noUncheckedSideEffectImports": true,
     /* Aliases*/
     "paths": {
-      "@/*": [
-        "./src/*"
-      ],
-      "@common/*": [
-        "./src/components/common/*"
-      ],
-      "@assets/*": [
-        "./src/assets/*"
-      ],
-      "@styles/*": [
-        "./src/styles/*"
-      ]
+      "@/*": ["./src/*"],
+      "@common/*": ["./src/components/common/*"],
+      "@assets/*": ["./src/shared/assets/*"],
+      "@styles/*": ["./src/app/styles/*"],
+      "@shared/*": ["./src/shared/*"]
     }
   },
   "include": [

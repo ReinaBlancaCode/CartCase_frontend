@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import styles from './BasketPage.module.scss';
-import { BusketSummary } from '@/components/BasketSummary';
-import { BasketItemsListUI } from '@/components/BasketItemsList';
+import { CartSummary } from '@/components/CartSummary';
+import { CartItemsListUI } from '@/components/CartItemsList';
 import { EmptyState } from '@/components/EmptyState';
 import { useBasketState } from '@/store/useBasketState';
 import { useProductsState } from '@/store/useProductsState';
 import FavoritesPage from '../FavoritesPage';
-import { ToastComponent } from '@/components/ui/toastComponent/toastComponent';
+import { ToastComponent } from '@/components/ToastComponent';
 
 const BasketPage = () => {
   const basketProducts = useBasketState((state) => state.products);
@@ -15,7 +15,7 @@ const BasketPage = () => {
 
   const totalItems = basketProducts.reduce((total, product) => total + product.itemsCount, 0);
   const totalSum = basketProducts.reduce(
-    (total, product) => total + product.price.old * product.itemsCount,
+    (total, product) => total + product.old_price * product.itemsCount,
     0
   );
 
@@ -50,15 +50,15 @@ const BasketPage = () => {
     <>
       <section className={styles.basketPageSection}>
         <div className={styles.basketListGroups}>
-          <BasketItemsListUI
+          <CartItemsListUI
             items={avaliableProducts}
             variant={'availableItems'}
             onClick={() => setIsToastVisible(true)}
           />
-          <BasketItemsListUI items={unavaliableProducts} variant={'unavailableItems'} />
+          <CartItemsListUI items={unavaliableProducts} variant={'unavailableItems'} />
         </div>
 
-        <BusketSummary
+        <CartSummary
           items={totalItems}
           sum={totalSum}
           discount={discountSum}

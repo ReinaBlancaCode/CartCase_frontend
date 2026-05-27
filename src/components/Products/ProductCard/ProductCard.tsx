@@ -1,19 +1,19 @@
-import { Product } from '@/types/product';
-import IconStar from '../../../assets/icons/Icon-star-grey.svg?react';
+import { ProductCard as ProductCardType } from '@/types/product';
+import IconStar from '@assets/icons/Icon-star-grey.svg?react';
 import clsx from 'clsx';
-import { CustomButton } from '@/components/ui/button/Button';
+import { CustomButton } from '@shared/ui/button/Button';
 import { Link } from 'react-router-dom';
 import { useCategoriesState } from '@/store/useCategoryState';
 import { useBasketState } from '@/store/useBasketState';
-import { Counter } from '@/components/ui/counter';
-import { useCountActions } from '@/utils/useCountActions';
+import { Counter } from '@shared/ui/counter';
+import { useCountActions } from '@/shared/hooks/useCountActions';
 import { useCallback } from 'react';
 import styles from './ProductCard.module.scss';
-import { ROUTES } from '@/config';
+import { ROUTES } from '@/shared/config';
 import { FavoriteToggle } from '@/components/FavoriteToggle';
 
 export interface ProductCardProps {
-  product: Product;
+  product: ProductCardType;
   isFiltersOpen?: boolean;
 }
 
@@ -21,7 +21,7 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
   const isOutOfStock = product.stock === 0;
 
   const categoryName = useCategoriesState(
-    (state) => state.categories.find((c) => c.id === product.categoryId)?.name
+    (state) => state.categories.find((c) => c.id === product.id)?.name
   );
 
   const basketItems = useBasketState((state) => state.products);
@@ -87,13 +87,15 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
                 styles.productCard__img,
                 isFiltersOpen && styles['productCard__img--filtersOpen']
               )}
-              src={product.images[0]}
+              src={product.image}
               alt={product.name}
             />
 
-            {product.isDiscounted && (
+            {product.has_discount && (
               <div className={styles.productCard__discount}>
-                <span className={styles.productCard__discountText}>{product.discountNumber}%</span>
+                <span className={styles.productCard__discountText}>
+                  {product.discount_percent}%
+                </span>
               </div>
             )}
           </div>
@@ -101,11 +103,11 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
             <div className={styles.productCard__price}>
               <span className={styles.productCard__priceNew}>
                 <span className={styles.productCard__number}>
-                  {product.price.new.toLocaleString('ru-RU')}
+                  {product.price.toLocaleString('ru-RU')}
                 </span>
-                <span className={styles.productCard__currency}>{product.price.currency}</span>
+                <span className={styles.productCard__currency}>{product.currency}</span>
               </span>
-              {product.price.old ? (
+              {product.old_price ? (
                 <span className={styles.productCard__priceOld}>
                   <span
                     className={clsx(
@@ -113,7 +115,7 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
                       styles['productCard__number--grey']
                     )}
                   >
-                    {product.price.old.toLocaleString('ru-RU')}
+                    {product.old_price.toLocaleString('ru-RU')}
                   </span>
                   <span
                     className={clsx(
@@ -121,7 +123,7 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
                       styles['productCard__currency--grey']
                     )}
                   >
-                    {product.price.currency}
+                    {product.currency}
                   </span>
                 </span>
               ) : null}
@@ -147,7 +149,7 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
               </div>
 
               <div className={styles.productCard__assessment}>
-                <span className={styles.productCard__reviews}>{product.reviewsCount}</span>
+                <span className={styles.productCard__reviews}>{product.reviews_count}</span>
 
                 <span className={styles.productCard__ratings}>оценок</span>
               </div>
@@ -183,7 +185,7 @@ export const ProductCard = ({ product, isFiltersOpen }: ProductCardProps) => {
             ) : isInBasket ? (
               <Counter
                 value={currentValue}
-                maxValue={currentItem.stock}
+                maxValue={currentItem.itemsCount}
                 onIncrement={onIncrement}
                 onDecrement={() => {
                   onDecrement();

@@ -55,3 +55,5 @@ export type ProductCard = z.infer<typeof productCardSchema>;
 export const productCardListSchema = z.array(productCardSchema);
 export type ProductCardList = z.infer<typeof productCardListSchema>;
 export type ProductCardListResponse = ProductCardList;
+
+

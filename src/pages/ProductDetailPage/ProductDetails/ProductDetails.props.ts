@@ -1,5 +1,5 @@
-import { Product } from '@/types';
+import { ProductDetailed } from '@/types';
 
 export interface ProductDetailsProps {
-  product: Product;
+  product: ProductDetailed;
 }

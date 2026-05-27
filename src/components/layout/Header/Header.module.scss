@@ -1,7 +1,8 @@
-@use '../../../styles/globals/variables' as *;
-@use '../../../styles/globals/mixins' as *;
-
 .header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 200;
   padding: 32px 0;
   width: calc(100% + 112px);
   margin-left: -56px;
@@ -21,10 +22,10 @@
     padding-inline: 16px;
     position: fixed;
     height: 116px;
+    top: auto;
     bottom: 0;
     left: 0px;
     right: 0px;
-    z-index: 10;
     background-color: $base;
     border-radius: 20px 20px 0 0;
   }
@@ -133,8 +134,7 @@
     }
   }
 
-  &__iconUser,
-  &__iconBasket {
+  &__iconUser {
     color: $text;
 
     &:hover {

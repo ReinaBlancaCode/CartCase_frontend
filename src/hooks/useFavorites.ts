@@ -1,5 +1,5 @@
 import { request } from '@/api';
-import { queryKeys } from '@/config';
+import { queryKeys } from '@/shared/config';
 import { favoritesDeleteState } from '@/store';
 import {
   addFavoriteSchema,

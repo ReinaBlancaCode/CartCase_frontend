@@ -2,7 +2,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { type ProductDetailed, productDetailedSchema } from '@/types';
 import { request } from '@/api';
-import { queryKeys } from '@/config';
+import { queryKeys } from '@/shared/config';
 
 export const useProduct = () => {
   const { id } = useParams();

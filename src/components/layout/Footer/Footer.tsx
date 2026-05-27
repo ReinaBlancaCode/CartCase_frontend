@@ -1,7 +1,7 @@
-import styles from '@/components/layout/Footer/Footer.module.scss';
-import IconLogo from "../../../assets/icons/icon-logo-descktop.svg?react";
-import IconVk from "../../../assets/icons/icon-link-Vk.svg?react";
-import IconTg from "../../../assets/icons/icon-link-Tg.svg?react";
+import styles from './Footer.module.scss';
+import IconLogo from "@assets/icons/icon-logo-descktop.svg?react";
+import IconVk from "@assets/icons/icon-link-Vk.svg?react";
+import IconTg from "@assets/icons/icon-link-Tg.svg?react";
 
 
 export const Footer = () => {

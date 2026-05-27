@@ -1,16 +1,16 @@
-import { CustomInput } from '@/components/ui/Input/Input';
+import { CustomInput } from '@shared/ui/Input/Input';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import IconLogo from '../../../assets/icons/icon-logo-descktop.svg?react';
-import IconBurgerMenu from '../../../assets/icons/icon-burger-menu.svg?react';
-import IconBasket from '../../../assets/icons/icon-basket.svg?react';
-import IconUser from '../../../assets/icons/icon-user.svg?react';
-import IconSearch from '../../../assets/icons/icon-search.svg?react';
-import styles from '@/components/layout/Header/Header.module.scss';
-import { cn } from '@/utils';
-import { ROUTES } from '@/config';
-import { FavoritesLink } from './FavoritesLink/FavoritesLink';
+import IconLogo from '@assets/icons/icon-logo-descktop.svg?react';
+import IconBurgerMenu from '@assets/icons/icon-burger-menu.svg?react';
+import IconBasket from '@assets/icons/icon-basket.svg?react';
+import IconUser from '@assets/icons/icon-user.svg?react';
+import IconSearch from '@assets/icons/icon-search.svg?react';
+import styles from './Header.module.scss';
+import { cn } from '@/shared/lib';
+import { ROUTES } from '@/shared/config';
+import { FavoritesLink } from './FavoritesLink';
 
 export const Header = () => {
   const [search, setSearch] = useState('');

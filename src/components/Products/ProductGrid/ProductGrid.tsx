@@ -1,5 +1,5 @@
 import { type ProductCardList } from '@/types/product';
-import { ProductCard } from '../ProductCard/ProductCard';
+import { ProductCard } from '../ProductCard';
 import styles from './ProductGrid.module.scss';
 import clsx from 'clsx';
 

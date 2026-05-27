@@ -1,6 +1,6 @@
 import ShareIcon from '@assets/icons/icon-share-default.svg?react';
 import ShareHoverIcon from '@assets/icons/icon-share-hover.svg?react';
-import { CustomButton } from '@/components/ui/button';
+import { CustomButton } from '@shared/ui/button';
 import { FavoriteToggle } from '@/components/FavoriteToggle';
 import { ProductTopBarProps } from './ProductTopBar.props';
 import styles from './ProductTopBar.module.scss';
