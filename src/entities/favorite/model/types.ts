@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { productCardSchema } from '@/entities/product';
 
-export const favoriteItemSchema = productCardSchema;
+
+export const favoriteItemSchema = z.lazy(() => productCardSchema);
 export type FavoriteItem = z.infer<typeof favoriteItemSchema>;
 
 // /favorites
