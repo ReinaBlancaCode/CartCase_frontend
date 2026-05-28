@@ -6,10 +6,10 @@ import { EmptyState } from '@/shared/ui/empty-state';
 import { useBasketState } from '@/store/useBasketState';
 import { useProductsState } from '@/store/useProductsState';
 import { useState } from 'react';
-// import FavoritesPage from '../FavoritesPage';
+import FavoritesPage from '../FavoritesPage';
 
 import styles from './BasketPage.module.scss';
-import FavoritesPage from '@/pages/favorites';
+
 
 export const BasketPage = () => {
   const basketProducts = useBasketState((state) => state.products);
