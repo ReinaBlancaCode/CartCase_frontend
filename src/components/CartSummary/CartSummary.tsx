@@ -6,7 +6,8 @@ import { CustomButton } from '@/shared/ui/button/Button';
 import { CustomInput } from '@/shared/ui/Input/Input';
 
 import styles from './CartSummary.module.scss';
-import { useCart } from '@/hooks';
+import { useCart } from '@/entities/cart/api/useCart';
+
 
 export const CartSummary = () => {
  

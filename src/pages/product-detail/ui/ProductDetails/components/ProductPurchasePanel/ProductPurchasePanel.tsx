@@ -5,7 +5,8 @@ import { useCallback } from 'react';
 import { ProductPrice } from '../ProductPrice/ProductPrice';
 import styles from './ProductPurchasePanel.module.scss';
 import { ProductPurchasePanelProps } from './ProductPurchasePanel.props';
-import { useCart } from '@/hooks';
+import { useCart } from '@/entities/cart/api/useCart';
+
 
 export const ProductPurchasePanel = ({ product, variant = 'card' }: ProductPurchasePanelProps) => {
   // Логика кнопки добавления в корзину взята из components/products/ProductCard

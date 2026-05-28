@@ -4,9 +4,11 @@ import { Filters, FiltersButton } from '@/features/catalog-filters';
 import { ProductGrid } from '@/entities/product';
 import { BannerSlider } from '@/components/BannerSlider';
 import styles from './CatalogPage.module.scss';
+import { useProductsState } from '@/store/useProductsState';
 
 export const CatalogPage = () => {
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+  const productsData = useProductsState((state) => state.products);
 
   const toggleFilters = () => {
     setIsFiltersOpen(!isFiltersOpen);
