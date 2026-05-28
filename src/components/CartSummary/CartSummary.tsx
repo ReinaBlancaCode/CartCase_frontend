@@ -18,7 +18,7 @@ export const CartSummary = () => {
 
   const promoInputRef = useRef<HTMLInputElement>(null);
 
-  const currentPromoData = promos.find((p) => p.name === appliedPromo);
+  //const currentPromoData = promos.find((p) => p.name === appliedPromo);
 
   const setInputPromo = (name: string) => {
     setPromoInputValue(name);

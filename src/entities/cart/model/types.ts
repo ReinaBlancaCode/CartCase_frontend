@@ -1,23 +1,25 @@
 import { productCardSchema } from '@/entities/product';
 import { z } from 'zod';
 
-export const cartProductSchema = productCardSchema
-  .omit({
-    id: true,
-    rating: true,
-    reviews_count: true,
-    price: true,
-    is_new: true,
-    is_best_seller: true,
-    is_special_offer: true,
-    category_id: true,
-    is_favorite: true,
-    currency: true,
-  })
-  .extend({
-    product_id: z.number(),
-    unit_price: z.number(),
-  });
+export const cartProductSchema = z.lazy(() =>
+  productCardSchema
+    .omit({
+      id: true,
+      rating: true,
+      reviews_count: true,
+      price: true,
+      is_new: true,
+      is_best_seller: true,
+      is_special_offer: true,
+      category_id: true,
+      is_favorite: true,
+      currency: true,
+    })
+    .extend({
+      product_id: z.number(),
+      unit_price: z.number(),
+    })
+);
 
 export const cartItemSchema = z.object({
   product_id: z.number(),

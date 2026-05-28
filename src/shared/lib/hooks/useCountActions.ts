@@ -1,13 +1,14 @@
 import { useCart } from '@/entities/cart/api/useCart';
 
 export const useCountActions = (id: number) => {
-  const { cart, addItem, updateCount } = useCart();
+  const { cart, addItem, updateCount, removeItem } = useCart();
 
   const currentProduct = cart?.cart_items?.find((el) => el.product_id === id);
   const currentValue = currentProduct?.quantity ?? 0;
 
   const onDecrement = () => {
-    if (currentValue > 0) {
+    if (currentValue === 1) removeItem(id);
+    if (currentValue > 1) {
       updateCount({ product_id: id, quantity: currentValue - 1 });
     }
     return;
