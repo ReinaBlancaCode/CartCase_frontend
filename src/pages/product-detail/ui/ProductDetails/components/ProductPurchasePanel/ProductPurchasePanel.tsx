@@ -1,30 +1,23 @@
 ﻿import { useCountActions } from '@/shared/lib/hooks/useCountActions';
-import { useBasketState } from '@/store/useBasketState';
 import { CustomButton } from '@/shared/ui/button';
 import { Counter } from '@/shared/ui/counter';
 import { useCallback } from 'react';
 import { ProductPrice } from '../ProductPrice/ProductPrice';
 import styles from './ProductPurchasePanel.module.scss';
 import { ProductPurchasePanelProps } from './ProductPurchasePanel.props';
+import { useCart } from '@/hooks';
 
 export const ProductPurchasePanel = ({ product, variant = 'card' }: ProductPurchasePanelProps) => {
   // Логика кнопки добавления в корзину взята из components/products/ProductCard
 
   const { onDecrement, onIncrement, currentValue } = useCountActions(product.id);
-  const basketItems = useBasketState((state) => state.products);
-  const currentItem = basketItems.find((el) => el.id === product.id);
+  const { cart } = useCart();
+  const cartProducts = cart.cart_items;
+  const currentItem = cartProducts.find((el) => el.product_id === product.id);
+
   const isOutOfStock = product.stock === 0;
 
   const isInBasket = !!currentItem;
-
-  const addToBasket = useBasketState((state) => state.addToBasket);
-
-  const handleAddClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (!isOutOfStock) {
-      addToBasket(product);
-    }
-  };
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent, action: 'increment' | 'decrement') => {
@@ -66,7 +59,7 @@ export const ProductPurchasePanel = ({ product, variant = 'card' }: ProductPurch
         height={'default'}
         onClick={
           !isInBasket
-            ? handleAddClick
+            ? onIncrement
             : (e: React.MouseEvent) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -78,7 +71,7 @@ export const ProductPurchasePanel = ({ product, variant = 'card' }: ProductPurch
           'Нет в наличии'
         ) : isInBasket ? (
           <Counter
-            value={currentValue}
+            value={currentItem.quantity}
             maxValue={currentItem.stock}
             onIncrement={onIncrement}
             onDecrement={onDecrement}

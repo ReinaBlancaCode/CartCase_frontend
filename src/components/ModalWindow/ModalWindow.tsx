@@ -1,6 +1,7 @@
 import { FC } from 'react';
 import styles from './ModalWindow.module.scss';
-import { ModalUI } from '@shared/ui/modal';
+import { ModalUI } from '@/shared/ui/modal';
+
 
 interface ModalWindowProps {
   onClose: () => void;

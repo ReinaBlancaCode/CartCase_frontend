@@ -1,17 +1,17 @@
-import { useCallback } from 'react';
-import { Link } from 'react-router-dom';
 import clsx from 'clsx';
-import { ROUTES } from '@/shared/config';
-
-import { useCountActions } from '@/shared/lib/hooks/useCountActions';
-import { useBasketState } from '@/store/useBasketState';
+import { Link } from 'react-router-dom';
 import { useCategoriesState } from '@/store/useCategoryState';
+import { useCallback } from 'react';
+import { ROUTES } from '@/shared/config';
+import { useCountActions } from '@/shared/lib/hooks/useCountActions';
 import { type ProductCard as ProductCardType } from '../../model/types';
 import { IconStar } from '@/shared/assets/icons';
 import { CustomButton } from '@/shared/ui/button';
 import { Counter } from '@/shared/ui/counter';
 import { DiscountBadge } from '@/shared/ui/discount-badge';
 import styles from './ProductCard.module.scss';
+import { useCart } from '@/entities/cart/api/useCart';
+
 
 export interface ProductCardProps {
   product: ProductCardType;
@@ -25,25 +25,22 @@ export const ProductCard = ({ product, isFiltersOpen, renderActions }: ProductCa
   const categoryName = useCategoriesState(
     (state) => state.categories.find((c) => c.id === product.id)?.name
   );
+  const { cart } = useCart();
+  const { onDecrement, onIncrement, currentValue } = useCountActions(product.id);
 
-  const basketItems = useBasketState((state) => state.products);
-  const currentItem = basketItems.find((el) => el.id === product.id);
+  const cartProducts = cart?.cart_items;
+  const currentItem = cartProducts?.find((el) => el.product_id === product.id);
 
   const isInBasket = !!currentItem;
+  const isLastInBasket = product.stock === 1;
 
-  const addToBasket = useBasketState((state) => state.addToBasket);
-
-  const handleAddClick = (e: React.MouseEvent) => {
+  const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (!isOutOfStock) {
-      addToBasket(product);
+    e.stopPropagation();
+    if (!isInBasket) {
+      onIncrement();
     }
   };
-
-  const { onDecrement, onIncrement, currentValue } = useCountActions(product.id);
-  const isLastInBasket = currentValue === 1;
-
-  const removeFromBasket = useBasketState((state) => state.removeFromBasket);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent, action: 'increment' | 'decrement') => {
@@ -156,36 +153,24 @@ export const ProductCard = ({ product, isFiltersOpen, renderActions }: ProductCa
             element={isInBasket ? 'counter' : 'button'}
             width={'full'}
             height={'default'}
-            onClick={
-              !isInBasket
-                ? handleAddClick
-                : (e: React.MouseEvent) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                  }
-            }
+            onClick={handleAddToCart}
             disabled={isOutOfStock}
-
-            //text={isOutOfStock ? "Нет в наличии" : "Добавить"}
-            //variant={isOutOfStock ? "not-available" : "add"}
-            //disabled={isOutOfStock}
-            //className={clsx(
-            //styles.productCard__button,
-            // isFiltersOpen && styles['productCard__button--filtersOpen']
-            //)}
           >
             {isOutOfStock ? (
               'Нет в наличии'
             ) : isInBasket ? (
               <Counter
-                value={currentValue}
-                maxValue={currentItem.itemsCount}
-                onIncrement={onIncrement}
-                onDecrement={() => {
+                value={currentItem.quantity}
+                maxValue={currentItem.stock}
+                onIncrement={(e) => {
+                  e?.preventDefault();
+                  e?.stopPropagation();
+                  onIncrement();
+                }}
+                onDecrement={(e) => {
+                  e?.preventDefault();
+                  e?.stopPropagation();
                   onDecrement();
-                  if (isLastInBasket) {
-                    removeFromBasket(product.id);
-                  }
                 }}
                 handleKeyDownDecrement={(e) => handleKeyDown(e, 'decrement')}
                 handleKeyDownIncrement={(e) => handleKeyDown(e, 'increment')}
