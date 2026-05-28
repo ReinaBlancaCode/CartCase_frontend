@@ -3,8 +3,6 @@ import clsx from 'clsx';
 import { Filters, FiltersButton } from '@/features/catalog-filters';
 import { ProductGrid } from '@/entities/product';
 import { BannerSlider } from '@/components/BannerSlider';
-// import EmblaCarousel from "@/components/BannerSlider/BannerSlider";
-import { useProductsState } from '@/store/useProductsState';
 import styles from './CatalogPage.module.scss';
 
 export const CatalogPage = () => {
@@ -13,8 +11,6 @@ export const CatalogPage = () => {
   const toggleFilters = () => {
     setIsFiltersOpen(!isFiltersOpen);
   };
-
-  const productsData = useProductsState((state) => state.products);
 
   return (
     <>

@@ -1,13 +1,18 @@
-import { lazy, useEffect } from 'react';
+
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import z from 'zod';
-import { Footer } from '@/widgets/footer';
+
+import { lazy, Suspense, useEffect } from 'react';
+import { useProductsState } from '../store/useProductsState';
+import { useCategoriesState } from '../store/useCategoryState';
+
+import { ROUTES } from '../shared/config';
+import { RootClassManager } from '@/shared/lib';
 import { Header } from '@/widgets/header';
 import CatalogPage from '@/pages/catalog';
-import { ROUTES } from '../shared/config';
-import { RootClassManager } from '../shared/lib/utils/RootClassManager';
-import { useCategoriesState } from '../store/useCategoryState';
-import { useProductsState } from '../store/useProductsState';
+import { Footer } from '@/widgets/footer';
+import { ActionToastProvider } from '@/shared/ui/action-toast';
+
 //import { lazy, useState } from 'react';
 // import { BasketPage } from './pages/BasketPage/BasketPage';
 // import { ProductDetails } from './components/ProductDetails/ProductDetails';
@@ -40,7 +45,7 @@ function App() {
   const fetchProducts = useProductsState((state) => state.fetchProducts);
   const fetchCategories = useCategoriesState((state) => state.fetchCategories);
 
-  useEffect(() => {
+   useEffect(() => {
     fetchProducts();
     fetchCategories();
   }, []);
@@ -48,21 +53,34 @@ function App() {
   return (
     <BrowserRouter>
       <RootClassManager />
-      {/* <Suspense fallback={<LoadingFallback />}> */}
-      <Header />
-
-      <main>
-        <Routes>
-          <Route path='/' element={<Navigate to={ROUTES.Catalog} replace />} />
-          <Route path={ROUTES.Catalog} element={<CatalogPage />} />
-          <Route path={`${ROUTES.ProductDetail}/:id`} element={<LazyProductDetailPage />} />
-          <Route path={ROUTES.Basket} element={<LazyBasketPage />} />
-          <Route path={ROUTES.Favorites} element={<LazyFavoritesPage />} />
-        </Routes>
-      </main>
-      <Footer />
-
-      {/* </Suspense> */}
+      {/** заменить на лоадер или скелетон потом */}
+      <Suspense fallback={<div> Loading... </div>}>
+        <Header />
+        <main>
+          <Routes>
+            <Route path='/' element={<Navigate to={ROUTES.Catalog} replace />} />
+            <Route path={ROUTES.Catalog} element={<CatalogPage />} />
+            <Route path={`${ROUTES.ProductDetail}/:id`} element={<LazyProductDetailPage />} />
+            <Route
+              path={ROUTES.Basket}
+              element={
+                <ActionToastProvider>
+                  <LazyBasketPage />
+                </ActionToastProvider>
+              }
+            />
+            <Route
+              path={ROUTES.Favorites}
+              element={
+                <ActionToastProvider>
+                  <LazyFavoritesPage />
+                </ActionToastProvider>
+              }
+            />
+          </Routes>
+        </main>
+        <Footer />
+      </Suspense>
     </BrowserRouter>
   );
 }

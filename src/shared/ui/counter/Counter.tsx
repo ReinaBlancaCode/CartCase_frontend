@@ -8,8 +8,8 @@ type CounterProps = {
   maxValue: number;
   className?: string;
   style?: React.CSSProperties;
-  onIncrement: () => void;
-  onDecrement: () => void;
+  onIncrement: (e?: React.MouseEvent) => void;
+  onDecrement: (e?: React.MouseEvent) => void;
   handleKeyDownIncrement?: (e: React.KeyboardEvent) => void;
   handleKeyDownDecrement?: (e: React.KeyboardEvent) => void;
 };
