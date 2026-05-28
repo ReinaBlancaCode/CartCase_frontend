@@ -1,12 +1,9 @@
-@use "@styles/index.scss" as *;
-
-.counter{
+.counter {
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-family: 'Manrope', sans-serif;
-  
 
   &Value {
     display: block;
@@ -26,14 +23,10 @@
       pointer-events: none;
       cursor: not-allowed;
 
-      &:focus, &:focus-visible {
+      &:focus,
+      &:focus-visible {
         outline: none;
       }
     }
   }
 }
-
-
-
-
-

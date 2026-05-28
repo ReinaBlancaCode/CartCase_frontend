@@ -29,11 +29,12 @@
     // "noUncheckedSideEffectImports": true,
     /* Aliases*/
     "paths": {
-      "@/*": ["./src/*"],
-      "@common/*": ["./src/components/common/*"],
-      "@assets/*": ["./src/shared/assets/*"],
-      "@styles/*": ["./src/app/styles/*"],
-      "@shared/*": ["./src/shared/*"]
+      "@/*": [
+        "./src/*"
+      ],
+      "@styles/*": [
+        "./src/shared/styles/*"
+      ],
     }
   },
   "include": [

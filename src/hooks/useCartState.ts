@@ -1,4 +1,4 @@
-import { request } from '@/api';
+import { request } from '@/shared/api';
 import { cartSummarySchema } from '@/types/cart';
 import { useMutation, useQuery } from '@tanstack/react-query';
 
@@ -76,7 +76,6 @@ export const useClearCart = () => {
   return { cart: data, clearCart: mutate };
 };
 
-
 // ----- применить промокод к товарам в корзине ----- //
 export const useApplyPromo = (code: string) => {
   const { mutate, data } = useMutation({
@@ -103,5 +102,3 @@ export const placeOrder = () => {
   });
   return { cart: data, placeOrder: mutate };
 };
-
-

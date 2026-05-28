@@ -1,10 +1,8 @@
-@use '@styles/globals/variables' as vars;
-@use '@styles/globals/mixins' as *;
-@use '@styles/globals/reboot' as reboot;
-@use '@styles/globals/normalize' as norm;
-@use '@styles/globals/fonts' as font;
-@use '@styles/globals/container' as cont;
-@forward './globals/visually-hidden.scss';
+@use './globals/normalize';
+@use './globals/reboot';
+@use './globals/fonts';
+@use './globals/container';
+@use './globals/visually-hidden';
 
 #root {
   width: 100%;
