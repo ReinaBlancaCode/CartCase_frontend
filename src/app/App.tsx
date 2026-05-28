@@ -1,14 +1,13 @@
+import { lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import z from 'zod';
-import { Footer } from '../components/layout/Footer';
-import { Header } from '../components/layout/Header';
-import { lazy, useEffect } from 'react';
-import { RootClassManager } from '../shared/hooks/RootClassManager';
-import { useProductsState } from '../store/useProductsState';
-import { useCategoriesState } from '../store/useCategoryState';
-import CatalogPage from '../pages/CatalogPage/CatalogPage';
+import { Footer } from '@/widgets/footer';
+import { Header } from '@/widgets/header';
+import CatalogPage from '@/pages/catalog';
 import { ROUTES } from '../shared/config';
-import { ActionToastProvider } from '../shared/contexts/ActionToast';
+import { RootClassManager } from '../shared/lib/utils/RootClassManager';
+import { useCategoriesState } from '../store/useCategoryState';
+import { useProductsState } from '../store/useProductsState';
 //import { lazy, useState } from 'react';
 // import { BasketPage } from './pages/BasketPage/BasketPage';
 // import { ProductDetails } from './components/ProductDetails/ProductDetails';
@@ -32,12 +31,12 @@ import { ActionToastProvider } from '../shared/contexts/ActionToast';
 // const LazyProductDetailPage = lazy(() => import('./pages/ProductDetailPage/ProductDetailPage'));
 // const LazyBasketPage = lazy(() => import('./pages/BasketPage/BasketPage'));
 
-const LazyProductDetailPage = lazy(() => import('../pages/ProductDetailPage/ProductDetailPage'));
-const LazyBasketPage = lazy(() => import('../pages/BasketPage/BasketPage'));
-const LazyFavoritesPage = lazy(() => import('../pages/FavoritesPage/FavoritesPage'));
+const LazyProductDetailPage = lazy(() => import('@/pages/product-detail'));
+const LazyBasketPage = lazy(() => import('@/pages/basket'));
+const LazyFavoritesPage = lazy(() => import('@/pages/favorites'));
 
 function App() {
-  z.config(z.locales.ru());
+  z.config(z.locales.ru()); // русуфикация для вывода ошибка Zodа
   const fetchProducts = useProductsState((state) => state.fetchProducts);
   const fetchCategories = useCategoriesState((state) => state.fetchCategories);
 
@@ -57,22 +56,8 @@ function App() {
           <Route path='/' element={<Navigate to={ROUTES.Catalog} replace />} />
           <Route path={ROUTES.Catalog} element={<CatalogPage />} />
           <Route path={`${ROUTES.ProductDetail}/:id`} element={<LazyProductDetailPage />} />
-          <Route
-            path={ROUTES.Basket}
-            element={
-              <ActionToastProvider>
-                <LazyBasketPage />
-              </ActionToastProvider>
-            }
-          />
-          <Route
-            path={ROUTES.Favorites}
-            element={
-              <ActionToastProvider>
-                <LazyFavoritesPage />
-              </ActionToastProvider>
-            }
-          />
+          <Route path={ROUTES.Basket} element={<LazyBasketPage />} />
+          <Route path={ROUTES.Favorites} element={<LazyFavoritesPage />} />
         </Routes>
       </main>
       <Footer />

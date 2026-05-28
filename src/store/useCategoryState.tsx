@@ -1,4 +1,4 @@
-import { CategoryResponse } from '@/types/category';
+import { CategoryResponse } from '@/shared/types/category';
 import { create } from 'zustand';
 
 

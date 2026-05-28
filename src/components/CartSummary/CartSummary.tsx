@@ -1,14 +1,11 @@
-import { cn } from '@/shared/lib/utils';
-import styles from './CartSummary.module.scss';
 import { useRef, useState } from 'react';
-import { CustomInput } from '@shared/ui/Input/Input';
-import IconPromo from '@assets/icons/icon promo code.svg?react';
-import CaretDown from '@assets/icons/CaretDown.svg?react';
-import CaretRight from '@assets/icons/CaretRight.svg?react';
-import DeletePromo from '@assets/icons/Cross.svg?react';
-import { CustomButton } from '@shared/ui/button/Button';
-import Line from '@assets/icons/Line 17.svg?react';
-import { modifyItemsWord } from '@/shared/lib/modifyItemsWord';
+import { modifyItemsWord } from '@/shared/lib/utils/modifyItemsWord';
+import { cn } from '@/shared/lib';
+import { CaretDown, CaretRight, DeletePromo, IconPromo, Line } from '@/shared/assets/icons';
+import { CustomButton } from '@/shared/ui/button/Button';
+import { CustomInput } from '@/shared/ui/Input/Input';
+
+import styles from './CartSummary.module.scss';
 
 export const CartSummary = ({
   items,

@@ -1,0 +1,29 @@
+.filters {
+  &__iconWrapper {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 32px;
+
+    &--open {
+      .filters__icon,
+      .filters__title {
+        color: $primary-active;
+      }
+    }
+  }
+
+  &__icon {
+    color: $text;
+    cursor: pointer;
+    width: 24px;
+    height: 18px;
+  }
+
+  &__btn {
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    padding: 0;
+  }
+}

@@ -1,6 +1,6 @@
+import react from '@vitejs/plugin-react';
 import path from 'path';
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
 import svgr from 'vite-plugin-svgr';
 
 // https://vite.dev/config/
@@ -20,18 +20,16 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
-      '@assets': path.resolve(__dirname, 'src/shared/assets'),
-      '@styles': path.resolve(__dirname, 'src/app/styles'),
-      '@shared': path.resolve(__dirname, 'src/shared'),
+      '@styles': path.resolve(__dirname, 'src/shared/styles'),
     },
   },
   css: {
     preprocessorOptions: {
       scss: {
         additionalData: `
-          @use "@styles/globals/variables.scss" as *; 
-          @use "@styles/globals/functions.scss" as *;
-          @use "@styles/globals/mixins.scss" as *; 
+          @use "@styles/variables.scss" as *; 
+          @use "@styles/functions.scss" as *;
+          @use "@styles/mixins.scss" as *; 
         `,
       },
     },

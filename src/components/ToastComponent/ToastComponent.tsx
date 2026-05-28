@@ -1,4 +1,4 @@
-import { CustomButton } from '@shared/ui/button';
+import { CustomButton } from '@/shared/ui/button';
 import styles from './ToastComponent.module.scss';
 
 interface toastComponentProps {

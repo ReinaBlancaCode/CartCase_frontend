@@ -1,4 +1,3 @@
-export { useGetFavorites, useAddFavorite, useDeleteFavorite } from './useFavorites';
 export {
   useAddItemToCart,
   useUpdateCartItemCount,

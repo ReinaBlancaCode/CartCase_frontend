@@ -1,10 +1,9 @@
+import { cn } from '@/shared/lib/utils/utils';
+import { ProductCard } from '@/entities/product';
+import { DeleteButton, DeleteButtonActive } from '@/shared/assets/icons';
+import { IconComponent } from '@/shared/ui/icon-component';
 import { ProductCardShort } from '../Products';
-import { IconComponent } from '@shared/ui/iconComponent';
-import DeleteButton from '@assets/icons/icon-basket-delete.svg?react';
-import DeleteButtonActive from '@assets/icons/icon-basket-delete-filled.svg?react';
-import { ProductCard } from '@/types/product';
 import styles from './CartItemsList.module.scss';
-import { cn } from '@/shared/lib/utils';
 
 export const CartItemsListUI = ({
   items,
