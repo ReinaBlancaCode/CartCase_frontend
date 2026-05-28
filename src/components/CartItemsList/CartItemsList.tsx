@@ -42,7 +42,7 @@ export const CartItemsListUI = ({
       <div className={styles.cartItemsListContent}>
         <ul className={styles.cartItemsListRegister}>
           {items.map((item) => (
-            <ProductCardShort key={item.product_id} product={item.product} onClick={() => {}} />
+            <ProductCardShort key={item.product_id} product={item} onClick={() => {}} />
           ))}
         </ul>
       </div>

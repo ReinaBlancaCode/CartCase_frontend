@@ -32,6 +32,12 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
 
   const basketProducts = cart.cart_items;
   const currentProduct = basketProducts.find((el) => el.product_id === product.product_id);
+  const currentTotalPrice = currentProduct?.line_total.toLocaleString() + '₽';
+  const currentOldPrice =
+    currentProduct?.old_price &&
+    (currentProduct.old_price * currentProduct.quantity).toLocaleString() + '₽';
+
+  const productId = product.product_id;
   const isOutOfStock = product.stock === 0;
 
   const isDesktop = screenOption === 'desktop';
@@ -47,7 +53,7 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
     deleteFavoriteMutate();
   };
 
-  const { onDecrement, onIncrement } = useCountActions(product.product_id);
+  const { onDecrement, onIncrement } = useCountActions(productId);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent, action: 'increment' | 'decrement') => {
@@ -80,13 +86,14 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
   return (
     <div className={clsx(styles.productCard, isOutOfStock && styles.outOfStock)}>
       <div className={styles.productCardWrapper}>
-        <Link className={styles.productCardImage} to={`/${product.product_id}`}>
+        <Link className={styles.productCardImage} to={`/${productId}`}>
           <img src={product.image} alt={product.name} />
 
           {!isOutOfStock && product.has_discount && (
-            <div className={styles.productCardDiscount}>
-              <DiscountBadge discountPercent={product.discount_percent} />
-            </div>
+            <DiscountBadge
+              discountPercent={product.discount_percent}
+              className={styles.productCardDiscount}
+            />
           )}
 
           {isOutOfStock && <div className={styles.outOfStockOverlay} />}
@@ -108,7 +115,7 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
         <div className={styles.productCardContent}>
           <div className={styles.productCardInfo}>
             <div className={clsx(styles.productCardInfoMain, isOutOfStock && styles.outOfStock)}>
-              <Link to={`/product/${product.product_id}`} className={styles.productCardDescription}>
+              <Link to={`/product/${productId}`} className={styles.productCardDescription}>
                 <h2
                   className={clsx(styles.productCardTitle, { [styles.isOutOfStock]: isOutOfStock })}
                   title={product.name}
@@ -121,14 +128,8 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
 
               {!isOutOfStock && (
                 <div className={styles.productCardPrice}>
-                  <span className={styles.priceNew}>
-                    {product.unit_price.toLocaleString() + '₽'}
-                  </span>
-                  {product.old_price && (
-                    <span className={styles.priceOld}>
-                      {product.line_total.toLocaleString() + '₽'}
-                    </span>
-                  )}
+                  <span className={styles.priceNew}>{currentTotalPrice}</span>
+                  {currentOldPrice && <span className={styles.priceOld}>{currentOldPrice}</span>}
                 </div>
               )}
 
@@ -147,8 +148,8 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
                     ) : (
                       currentProduct && (
                         <Counter
-                          value={currentProduct?.quantity}
-                          maxValue={product.stock}
+                          value={currentProduct.quantity}
+                          maxValue={currentProduct.stock}
                           onIncrement={onIncrement}
                           onDecrement={onDecrement}
                           handleKeyDownIncrement={(e) => handleKeyDown(e, 'increment')}
@@ -158,16 +159,16 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
                     )}
                   </CustomButton>
 
-                  {!isOutOfStock && product.quantity > 1 && (
+                  {!isOutOfStock && currentProduct && currentProduct.quantity > 1 && (
                     <span className={styles.currentPrice}>
-                      {`${product.unit_price.toLocaleString()}₽ / ед`}
+                      {`${currentProduct.unit_price.toLocaleString()}₽ / ед`}
                     </span>
                   )}
 
                   {isOutOfStock && (isTablet || isMobile) && (
                     <DeleteButton
                       className={clsx(styles.productCardIconButton, styles.deleteButton)}
-                      onClick={() => removeItem(product.product_id)}
+                      onClick={() => removeItem(productId)}
                     />
                   )}
                 </div>
@@ -187,7 +188,7 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
               />
               <DeleteButton
                 className={clsx(styles.productCardIconButton)}
-                onClick={() => removeItem(product.product_id)}
+                onClick={() => removeItem(productId)}
               />
             </div>
           )}
@@ -204,23 +205,25 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
               className={clsx(styles.productCardButton, isOutOfStock && styles.outOfStock)}
               onClick={isOutOfStock ? onClick : undefined}
             >
-              <Counter
-                value={product.quantity}
-                maxValue={product.stock}
-                onIncrement={onIncrement}
-                onDecrement={onDecrement}
-                handleKeyDownIncrement={(e) => handleKeyDown(e, 'increment')}
-                handleKeyDownDecrement={(e) => handleKeyDown(e, 'decrement')}
-              />
+              {currentProduct && currentProduct.quantity > 1 && (
+                <Counter
+                  value={currentProduct.quantity}
+                  maxValue={currentProduct.stock}
+                  onIncrement={onIncrement}
+                  onDecrement={onDecrement}
+                  handleKeyDownIncrement={(e) => handleKeyDown(e, 'increment')}
+                  handleKeyDownDecrement={(e) => handleKeyDown(e, 'decrement')}
+                />
+              )}
             </CustomButton>
-            {product.quantity > 1 && (
+            {currentProduct && currentProduct.quantity > 1 && (
               <span className={styles.currentPrice}>
                 {`${product.unit_price.toLocaleString()}₽ / ед`}
               </span>
             )}
             <DeleteButton
               className={clsx(styles.productCardIconButton, styles.deleteButton)}
-              onClick={() => removeItem(product.product_id)}
+              onClick={() => removeItem(productId)}
             />
           </div>
         </div>
