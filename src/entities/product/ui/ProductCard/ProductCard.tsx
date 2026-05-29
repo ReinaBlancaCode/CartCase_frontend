@@ -25,13 +25,12 @@ export const ProductCard = memo(({ product, isFiltersOpen, renderActions }: Prod
     (state) => state.categories.find((c) => c.id === product.id)?.name
   );
   const { cart } = useCart();
-  const { onDecrement, onIncrement, currentValue } = useCountActions(product.id);
+  const { onDecrement, onIncrement } = useCountActions(product.id);
 
   const cartProducts = cart?.cart_items;
   const currentItem = cartProducts?.find((el) => el.product_id === product.id);
 
   const isInBasket = !!currentItem;
-  const isLastInBasket = product.stock === 1;
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
