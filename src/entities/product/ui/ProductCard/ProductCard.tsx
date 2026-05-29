@@ -12,7 +12,6 @@ import { DiscountBadge } from '@/shared/ui/discount-badge';
 import styles from './ProductCard.module.scss';
 import { useCart } from '@/entities/cart/api/useCart';
 
-
 export interface ProductCardProps {
   product: ProductCardType;
   isFiltersOpen?: boolean;
@@ -21,6 +20,7 @@ export interface ProductCardProps {
 
 export const ProductCard = ({ product, isFiltersOpen, renderActions }: ProductCardProps) => {
   const isOutOfStock = product.stock === 0;
+  const isLastInBasket = product.stock === 1;
 
   const categoryName = useCategoriesState(
     (state) => state.categories.find((c) => c.id === product.id)?.name
@@ -32,7 +32,6 @@ export const ProductCard = ({ product, isFiltersOpen, renderActions }: ProductCa
   const currentItem = cartProducts?.find((el) => el.product_id === product.id);
 
   const isInBasket = !!currentItem;
-  const isLastInBasket = product.stock === 1;
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -145,7 +144,9 @@ export const ProductCard = ({ product, isFiltersOpen, renderActions }: ProductCa
                 <span className={styles.productCard__ratings}>оценок</span>
               </div>
             </div>
-            <p className={styles.productCard__availability}>
+            <p
+              className={`styles.productCard__availability ${isLastInBasket ? styles['productCard__availability--last'] : ''}`}
+            >
               {isOutOfStock ? 'Нет в наличии' : `${product.stock} в наличии`}
             </p>
           </div>
