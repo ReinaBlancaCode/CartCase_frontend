@@ -6,30 +6,19 @@ import { CustomButton } from '@/shared/ui/button/Button';
 import { CustomInput } from '@/shared/ui/Input/Input';
 
 import styles from './CartSummary.module.scss';
+import { useCart } from '@/entities/cart/api/useCart';
 
-export const CartSummary = ({
-  items,
-  sum,
-  discount,
-  promos,
-}: {
-  items: number;
-  sum: number;
-  discount: number;
-  promos: {
-    name: string;
-    discription: string;
-    promoDiscount: number;
-  }[];
-}) => {
-  //const [promoDiscountSum, setPromoDiscountSum] = useState(0);
+
+export const CartSummary = () => {
+ 
+  const { cart } = useCart();
   const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
   const [isPromoShown, setIsPromoShown] = useState(false);
   const [promoInputValue, setPromoInputValue] = useState('');
 
   const promoInputRef = useRef<HTMLInputElement>(null);
 
-  const currentPromoData = promos.find((p) => p.name === appliedPromo);
+  //const currentPromoData = promos.find((p) => p.name === appliedPromo);
 
   const setInputPromo = (name: string) => {
     setPromoInputValue(name);
@@ -54,37 +43,33 @@ export const CartSummary = ({
     }
   };
 
-  const discountedSum = sum - discount;
-
-  const promoDiscountSum = currentPromoData
-    ? Math.round((currentPromoData.promoDiscount * discountedSum) / 100)
-    : 0;
-
-  const finalSum = discountedSum - promoDiscountSum;
+  const promoDiscountSum = cart.promo_discount_amount;
+  const finalSum = cart.total_amount ?? 0;
 
   return (
     <div className={cn(styles.basketSummary)}>
       <div className={cn(styles.heading, styles.flexSpaceBetween)}>
         <h3 className={cn(styles.headingTitle)}>Ваш заказ</h3>
         <span className={cn(styles.headingItems)}>
-          {items} {modifyItemsWord(items)}
+          {cart.total_items} {modifyItemsWord(cart.total_items ?? 0)}
         </span>
       </div>
 
       <div className={cn(styles.info)}>
         <div className={cn(styles.infoSum, styles.flexSpaceBetween)}>
           <span>
-            {items} {modifyItemsWord(items)}
+            {cart.total_items} {modifyItemsWord(cart.total_items ?? 0)}
           </span>
-          <span>{sum.toLocaleString()}₽</span>
+          <span>{cart?.total_amount?.toLocaleString() ?? 0}₽</span>
         </div>
         <div className={cn(styles.infoDiscount, styles.flexSpaceBetween)}>
           <span>Скидка</span>
-          <span>-{discount.toLocaleString()}₽</span>
+         
+          <span> {cart.discount_amount ? (`-${cart.discount_amount.toLocaleString()}₽}`) : 0}</span> 
         </div>
         <div className={cn(styles.infoPromo, styles.flexSpaceBetween)}>
           <span>Промокод</span>
-          <span>{appliedPromo ? `-${promoDiscountSum.toLocaleString()}₽` : 'не применен'}</span>
+          <span>{appliedPromo ? `-${promoDiscountSum?.toLocaleString()}₽` : 'не применен'}</span>
         </div>
       </div>
 

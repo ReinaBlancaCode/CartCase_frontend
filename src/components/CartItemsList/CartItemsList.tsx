@@ -1,16 +1,17 @@
 import { cn } from '@/shared/lib/utils/utils';
-import { ProductCard } from '@/entities/product';
+import { ProductCardShort } from '@/entities/product';
 import { DeleteButton, DeleteButtonActive } from '@/shared/assets/icons';
 import { IconComponent } from '@/shared/ui/icon-component';
-import { ProductCardShort } from '../Products';
+
 import styles from './CartItemsList.module.scss';
+import { CartItem } from '@/entities/cart/model/types';
 
 export const CartItemsListUI = ({
   items,
   variant = 'availableItems',
   onClick,
 }: {
-  items: ProductCard[];
+  items?: CartItem[];
   variant?: 'availableItems' | 'unavailableItems';
   onClick?: () => void;
 }) => {
@@ -41,7 +42,7 @@ export const CartItemsListUI = ({
       <div className={styles.cartItemsListContent}>
         <ul className={styles.cartItemsListRegister}>
           {items.map((item) => (
-            <ProductCardShort key={item.id} product={item} onClick={() => {}} />
+            <ProductCardShort key={item.product_id} product={item} onClick={() => {}} />
           ))}
         </ul>
       </div>

@@ -1,24 +1,28 @@
-import { useBasketState } from '@/store/useBasketState';
+import { useCart } from '@/entities/cart/api/useCart';
 
 export const useCountActions = (id: number) => {
-  const basketProduct = useBasketState((state) => state.products.find((el) => el.id === id));
-  const currentValue = basketProduct?.itemsCount || 0;
-  const updateCount = useBasketState((state) => state.updateItemsCount);
+  const { cart, addItem, updateCount, removeItem } = useCart();
+
+  const currentProduct = cart?.cart_items?.find((el) => el.product_id === id);
+  const currentValue = currentProduct?.quantity ?? 0;
 
   const onDecrement = () => {
-    if (currentValue > 0) {
-      console.log('decrement');
-      updateCount(id, currentValue - 1);
+    if (currentValue === 1) removeItem(id);
+    if (currentValue > 1) {
+      updateCount({ product_id: id, quantity: currentValue - 1 });
     }
     return;
   };
 
   const onIncrement = () => {
-    if (currentValue < basketProduct!.stock) {
-      updateCount(id, currentValue + 1);
+    if (!currentProduct) {
+      addItem({ product_id: id, quantity: 1 });
+    }
+    if (currentProduct && currentValue < currentProduct.stock) {
+      updateCount({ product_id: id, quantity: currentValue + 1 });
     }
     return;
   };
 
-  return { onDecrement, onIncrement, currentValue };
+  return { onDecrement, onIncrement, currentProduct, currentValue };
 };
