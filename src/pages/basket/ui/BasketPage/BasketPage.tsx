@@ -1,12 +1,10 @@
 import { CartItemsListUI } from '@/components/CartItemsList';
 import { CartSummary } from '@/components/CartSummary';
 import { ToastComponent } from '@/components/ToastComponent';
-import { ActionToastProvider } from '@/shared/ui/action-toast';
 import { EmptyState } from '@/shared/ui/empty-state';
 import { useState } from 'react';
 
 import styles from './BasketPage.module.scss';
-
 
 import { useCart } from '@/entities/cart/api/useCart';
 import FavoritesPage from '@/pages/favorites';
@@ -45,7 +43,7 @@ export const BasketPage = () => {
     );
 
   return (
-    <ActionToastProvider>
+    <>
       <section className={styles.basketPageSection}>
         <div className={styles.basketListGroups}>
           {avaliableProducts && (
@@ -73,6 +71,6 @@ export const BasketPage = () => {
           }}
         />
       )}
-    </ActionToastProvider>
+    </>
   );
 };
