@@ -4,10 +4,10 @@ import z from 'zod';
 import { Footer } from '@/widgets/footer';
 import { Header } from '@/widgets/header';
 import CatalogPage from '@/pages/catalog';
-import { ROUTES } from '../shared/config';
-import { RootClassManager } from '../shared/lib/utils/RootClassManager';
+import { ROUTES } from '@/shared/config';
+import { RootClassManager } from '@/shared/lib';
 import { useCategoriesState } from '../store/useCategoryState';
-import { useProductsState } from '../store/useProductsState';
+
 //import { lazy, useState } from 'react';
 // import { BasketPage } from './pages/BasketPage/BasketPage';
 // import { ProductDetails } from './components/ProductDetails/ProductDetails';
@@ -37,11 +37,10 @@ const LazyFavoritesPage = lazy(() => import('@/pages/favorites'));
 
 function App() {
   z.config(z.locales.ru()); // русуфикация для вывода ошибка Zodа
-  const fetchProducts = useProductsState((state) => state.fetchProducts);
+
   const fetchCategories = useCategoriesState((state) => state.fetchCategories);
 
   useEffect(() => {
-    fetchProducts();
     fetchCategories();
   }, []);
 

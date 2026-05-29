@@ -1,75 +1,12 @@
-.filtersSidebar {
-    width: 268px;
-    height: auto;
-    background: white;
-    //z-index: 1000;
-    display: none;
-
-    &--open {
-        display: block;
-
-        @media (max-width: 1080px) {
-            width: 175px;
-        }
-
-        @media (max-width: 1023px) {
-            width: 175px;
-        }
-
-    }
-
-
-
-    @include vp-767 {
-        width: 100%;
-    }
-
-}
-
 .catalog {
-    display: flex; 
-    flex-direction: column;
-    width: 100%;
-    max-width: 1168px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1168px;
 
-    margin-bottom: 41px;
+  margin-bottom: 41px;
 
-    @include vp-1023 {
-        margin-bottom: 60px;
-    }
-}
-
-.catalogLayout {
-    &--open {
-        display: grid;
-        gap: 32px;
-        grid-auto-flow: column;
-    
-
-        @include vp-1023 {
-            gap: 23px;
-            margin: 0 -32px;
-        }
-            @media (max-width: 1103px) {
-            margin: 0 auto;
-        }
-    }
-        
-}
-
-.productsWrapper {
-    flex: 1;
-    transition: width 0.3s ease;
-
-    // Когда фильтры закрыты - ширина на всю доступную область
-    width: 100%;
-
-    // Когда фильтры открыты - автоматическая ширина (оставшееся пространство)
-    &--filtersOpen {
-        width: auto;
-
-        @include vp-767 {
-            display: none;
-        }
-    }
+  @include vp-1023 {
+    margin-bottom: 60px;
+  }
 }

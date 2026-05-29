@@ -1,8 +1,7 @@
-import { useCallback } from 'react';
+import { memo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import clsx from 'clsx';
 import { ROUTES } from '@/shared/config';
-
 import { useCountActions } from '@/shared/lib/hooks/useCountActions';
 import { useBasketState } from '@/store/useBasketState';
 import { useCategoriesState } from '@/store/useCategoryState';
@@ -19,7 +18,7 @@ export interface ProductCardProps {
   renderActions?: (product: ProductCardType) => React.ReactNode;
 }
 
-export const ProductCard = ({ product, isFiltersOpen, renderActions }: ProductCardProps) => {
+export const ProductCard = memo(({ product, isFiltersOpen, renderActions }: ProductCardProps) => {
   const isOutOfStock = product.stock === 0;
 
   const categoryName = useCategoriesState(
@@ -198,4 +197,4 @@ export const ProductCard = ({ product, isFiltersOpen, renderActions }: ProductCa
       </div>
     </>
   );
-};
+});

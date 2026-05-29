@@ -3,7 +3,7 @@ import { deleteFavoriteReq } from '../api/deleteFavoriteReq';
 import { queryKeys } from '@/shared/config';
 import { type FavoritesResponse } from '@/entities/favorite';
 import { favoritesDeleteState } from './favoritesDeleteState';
-
+import { syncProductFavoriteStatusInCache } from '../lib/syncProductFavoriteStatusInCache';
 
 export const useDeleteFavorite = (productId: number) => {
   const queryClient = useQueryClient();
@@ -40,6 +40,7 @@ export const useDeleteFavorite = (productId: number) => {
 
     onSuccess: () => {
       favoritesDeleteState.getState().completePendingDelete(productId); // Подтверждение удаления товара из избранного в UI с помощью функции из zustand
+      syncProductFavoriteStatusInCache(queryClient, productId, false);
     },
 
     onError: (_, __, context) => {

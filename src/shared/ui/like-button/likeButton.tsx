@@ -1,8 +1,7 @@
 import React, { memo } from 'react';
 import clsx from 'clsx';
-import { IconLike, IconLikeFilled } from '@/shared/assets/icons';
+import { IconLike, IconLikeFilled } from '../../assets/icons';
 import styles from './likeButton.module.scss';
-
 
 type TLikeButtonProps = {
   isLiked: boolean;
