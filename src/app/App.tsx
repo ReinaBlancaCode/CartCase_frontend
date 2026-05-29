@@ -1,11 +1,12 @@
 import { lazy, useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, Outlet } from 'react-router-dom';
 import z from 'zod';
-import { Footer } from '@/widgets/footer';
-import { Header } from '@/widgets/header';
 import CatalogPage from '@/pages/catalog';
 import { ROUTES } from '@/shared/config';
 import { RootClassManager } from '@/shared/lib';
+import { ActionToastProvider } from '@/shared/ui/action-toast';
+import { Footer } from '@/widgets/footer';
+import { Header } from '@/widgets/header';
 import { useCategoriesState } from '../store/useCategoryState';
 
 //import { lazy, useState } from 'react';
@@ -52,11 +53,19 @@ function App() {
 
       <main>
         <Routes>
-          <Route path='/' element={<Navigate to={ROUTES.Catalog} replace />} />
-          <Route path={ROUTES.Catalog} element={<CatalogPage />} />
-          <Route path={`${ROUTES.ProductDetail}/:id`} element={<LazyProductDetailPage />} />
-          <Route path={ROUTES.Basket} element={<LazyBasketPage />} />
-          <Route path={ROUTES.Favorites} element={<LazyFavoritesPage />} />
+          <Route path='/' element={<Navigate to={ROUTES.catalog} replace />} />
+          <Route path={ROUTES.catalog} element={<CatalogPage />} />
+          <Route path={`${ROUTES.productDetail}/:id`} element={<LazyProductDetailPage />} />
+          <Route
+            element={
+              <ActionToastProvider>
+                <Outlet />
+              </ActionToastProvider>
+            }
+          >
+            <Route path={ROUTES.basket} element={<LazyBasketPage />} />
+            <Route path={ROUTES.favorites} element={<LazyFavoritesPage />} />
+          </Route>
         </Routes>
       </main>
       <Footer />

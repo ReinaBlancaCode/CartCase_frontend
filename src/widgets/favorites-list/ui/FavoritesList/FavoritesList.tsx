@@ -4,13 +4,15 @@ import {
   useDelayedRemovalInit,
   usePendingDeleteId,
 } from '@/features/favorite-actions';
-import { useGetFavorites } from '@/entities/favorite';
-import { FavoritesListProps } from './FavoritesList.props';
-import styles from './FavoritesList.module.scss';
+import { FavoriteItem, useGetFavorites } from '@/entities/favorite';
 import { ProductGrid } from '@/entities/product';
+import { FavoritesListProps } from './FavoritesList.props';
+import { useActionToast } from '@/shared/ui/action-toast';
+import styles from './FavoritesList.module.scss';
 
 export const FavoritesList = ({ title }: FavoritesListProps) => {
   useDelayedRemovalInit();
+  const { open } = useActionToast(); // Инициализируем хук для отображения тостов при удалении товара из избранного
 
   const { favorites, isLoading, isError, error, refetch } = useGetFavorites();
 
@@ -51,7 +53,11 @@ export const FavoritesList = ({ title }: FavoritesListProps) => {
       <ProductGrid
         productsData={visibleFavorites ?? []}
         renderActions={(product) => (
-          <FavoriteToggle productId={product.id} isFavorite={product.is_favorite} />
+          <FavoriteToggle
+            productId={product.id}
+            isFavorite={product.is_favorite}
+            onOpenToast={open}
+          />
         )}
       />
     </section>

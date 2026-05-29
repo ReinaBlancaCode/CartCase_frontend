@@ -1,15 +1,15 @@
-import { memo, useCallback } from 'react';
-import { Link } from 'react-router-dom';
-import clsx from 'clsx';
+import { IconStar } from '@/shared/assets/icons';
 import { ROUTES } from '@/shared/config';
 import { useCountActions } from '@/shared/lib/hooks/useCountActions';
-import { useBasketState } from '@/store/useBasketState';
-import { useCategoriesState } from '@/store/useCategoryState';
-import { type ProductCard as ProductCardType } from '../../model/types';
-import { IconStar } from '@/shared/assets/icons';
 import { CustomButton } from '@/shared/ui/button';
 import { Counter } from '@/shared/ui/counter';
 import { DiscountBadge } from '@/shared/ui/discount-badge';
+import { useBasketState } from '@/store/useBasketState';
+import { useCategoriesState } from '@/store/useCategoryState';
+import clsx from 'clsx';
+import { memo, useCallback } from 'react';
+import { Link } from 'react-router-dom';
+import { type ProductCard as ProductCardType } from '../../model/types';
 import styles from './ProductCard.module.scss';
 
 export interface ProductCardProps {
@@ -65,7 +65,7 @@ export const ProductCard = memo(({ product, isFiltersOpen, renderActions }: Prod
       >
         {renderActions && renderActions(product)}
 
-        <Link to={`${ROUTES.ProductDetail}/${product.id}`} className={styles.productCard__link}>
+        <Link to={`${ROUTES.productDetail}/${product.id}`} className={styles.productCard__link}>
           {/* Оверлей "Нет в наличии"*/}
           {isOutOfStock && <div className={styles.productCard__outOfStockOverlay}></div>}
 

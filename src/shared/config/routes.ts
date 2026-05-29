@@ -1,8 +1,8 @@
 export const ROUTES = {
-  Catalog: '/catalog',
-  ProductDetail: '/product',
-  Basket: '/basket',
-  Favorites: '/favorites',
+  catalog: '/catalog',
+  productDetail: '/product',
+  basket: '/basket',
+  favorites: '/favorites',
 } as const satisfies Record<string, string>;
 
 export type Route = typeof ROUTES;
