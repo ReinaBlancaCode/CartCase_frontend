@@ -1,23 +1,16 @@
 import clsx from 'clsx';
+import { useCallback, memo } from 'react';
 import { Link } from 'react-router-dom';
 import { useCategoriesState } from '@/store/useCategoryState';
-import { useCallback } from 'react';
 import { ROUTES } from '@/shared/config';
 import { useCountActions } from '@/shared/lib/hooks/useCountActions';
-import { type ProductCard as ProductCardType } from '../../model/types';
 import { IconStar } from '@/shared/assets/icons';
 import { CustomButton } from '@/shared/ui/button';
 import { Counter } from '@/shared/ui/counter';
 import { DiscountBadge } from '@/shared/ui/discount-badge';
-import { useBasketState } from '@/store/useBasketState';
-import { useCategoriesState } from '@/store/useCategoryState';
-import clsx from 'clsx';
-import { memo, useCallback } from 'react';
-import { Link } from 'react-router-dom';
 import { type ProductCard as ProductCardType } from '../../model/types';
 import styles from './ProductCard.module.scss';
 import { useCart } from '@/entities/cart/api/useCart';
-
 
 export interface ProductCardProps {
   product: ProductCardType;
