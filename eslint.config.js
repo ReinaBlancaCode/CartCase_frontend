@@ -55,7 +55,7 @@ export default defineConfig([
       // 300 строк — это индустриальный предел для фронтенда.
       // Если файл больше, значит компонент или виджет берет на себя слишком много (God Object).
       'max-lines': [
-        'warn',
+        'error',
         {
           max: 300,
           skipBlankLines: true,
@@ -68,7 +68,7 @@ export default defineConfig([
       // Если верстки больше 100 строк, ее пора дробить на микро-компоненты.
       // Если логики больше 100 строк, ее нужно выносить в кастомный хук.
       'max-lines-per-function': [
-        'warn',
+        'error',
         {
           max: 100,
           skipBlankLines: true,
@@ -80,11 +80,11 @@ export default defineConfig([
       // 3. Цикломатическая сложность
       // Максимум 10 ветвлений (if, else, ||, &&, тернарников) на одну функцию.
       // Запрещает писать нечитаемое спагетти из условных рендеров.
-      complexity: ['warn', 10],
+      complexity: ['error', 10],
 
       // 4. Максимальная вложенность
       // Запрещает "матрешки": например, if внутри map внутри if внутри компонента.
-      'max-depth': ['warn', 3],
+      'max-depth': ['error', 3],
     },
     settings: {
       'import/resolver': {

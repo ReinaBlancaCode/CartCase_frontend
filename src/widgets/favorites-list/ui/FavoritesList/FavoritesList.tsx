@@ -4,7 +4,7 @@ import {
   useDelayedRemovalInit,
   usePendingDeleteId,
 } from '@/features/favorite-actions';
-import { FavoriteItem, useGetFavorites } from '@/entities/favorite';
+import { useGetFavorites } from '@/entities/favorite';
 import { ProductGrid } from '@/entities/product';
 import { FavoritesListProps } from './FavoritesList.props';
 import { useActionToast } from '@/shared/ui/action-toast';

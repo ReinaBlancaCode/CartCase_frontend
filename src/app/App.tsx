@@ -1,4 +1,4 @@
-import { lazy, useEffect } from 'react';
+import { lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, Outlet } from 'react-router-dom';
 import z from 'zod';
 import CatalogPage from '@/pages/catalog';
@@ -7,7 +7,6 @@ import { RootClassManager } from '@/shared/lib';
 import { ActionToastProvider } from '@/shared/ui/action-toast';
 import { Footer } from '@/widgets/footer';
 import { Header } from '@/widgets/header';
-import { useCategoriesState } from '../store/useCategoryState';
 
 //import { lazy, useState } from 'react';
 // import { BasketPage } from './pages/BasketPage/BasketPage';
@@ -38,12 +37,6 @@ const LazyFavoritesPage = lazy(() => import('@/pages/favorites'));
 
 function App() {
   z.config(z.locales.ru()); // русуфикация для вывода ошибка Zodа
-
-  const fetchCategories = useCategoriesState((state) => state.fetchCategories);
-
-  useEffect(() => {
-    fetchCategories();
-  }, []);
 
   return (
     <BrowserRouter>
