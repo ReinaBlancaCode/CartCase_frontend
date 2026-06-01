@@ -18,6 +18,13 @@ export const favoriteItemSchema = z.object({
   is_best_seller: z.boolean(),
   is_special_offer: z.boolean(),
   category_id: z.number().int().nullable(),
+  breadcrumbs: z.array(
+    z.object({
+      id: z.number().int(),
+      name: z.string(),
+      slug: z.string().nullable(),
+    })
+  ),
   is_favorite: z.boolean().default(false),
 });
 
