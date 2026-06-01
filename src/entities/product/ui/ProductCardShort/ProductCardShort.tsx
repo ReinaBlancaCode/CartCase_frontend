@@ -32,10 +32,10 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
 
   const basketProducts = cart.cart_items;
   const currentProduct = basketProducts.find((el) => el.product_id === product.product_id);
-  const currentTotalPrice = currentProduct?.line_total.toLocaleString() + '₽';
+  const currentTotalPrice = currentProduct?.line_total.toLocaleString() + ' ₽';
   const currentOldPrice =
     currentProduct?.old_price &&
-    (currentProduct.old_price * currentProduct.quantity).toLocaleString() + '₽';
+    (currentProduct.old_price * currentProduct.quantity).toLocaleString() + ' ₽';
 
   const productId = product.product_id;
   const isOutOfStock = product.stock === 0;
@@ -122,8 +122,7 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
                 >
                   {product.name}
                 </h2>
-                {/**дб категория/подкатегория вместо product.name */}
-                <p className={styles.productCardType}>{product.name}</p>
+                <p className={styles.productCardType}>{product.product.breadcrumbs[1].name}</p>
               </Link>
 
               {!isOutOfStock && (
@@ -161,7 +160,7 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
 
                   {!isOutOfStock && currentProduct && currentProduct.quantity > 1 && (
                     <span className={styles.currentPrice}>
-                      {`${currentProduct.unit_price.toLocaleString()}₽ / ед`}
+                      {`${currentProduct.unit_price.toLocaleString()} ₽ / ед`}
                     </span>
                   )}
 
@@ -218,7 +217,7 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
             </CustomButton>
             {currentProduct && currentProduct.quantity > 1 && (
               <span className={styles.currentPrice}>
-                {`${product.unit_price.toLocaleString()}₽ / ед`}
+                {`${product.unit_price.toLocaleString()} ₽ / ед`}
               </span>
             )}
             <DeleteButton

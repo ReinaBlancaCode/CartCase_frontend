@@ -60,16 +60,16 @@ export const CartSummary = () => {
           <span>
             {cart.total_items} {modifyItemsWord(cart.total_items ?? 0)}
           </span>
-          <span>{cart?.total_amount?.toLocaleString() ?? 0}₽</span>
+          <span>{cart?.base_subtotal_amount?.toLocaleString() ?? 0} ₽</span>
         </div>
         <div className={cn(styles.infoDiscount, styles.flexSpaceBetween)}>
           <span>Скидка</span>
-         
-          <span> {cart.discount_amount ? (`-${cart.discount_amount.toLocaleString()}₽}`) : 0}</span> 
+
+          <span> {(cart.product_discount_amount?.toLocaleString() ?? 0) + ' ₽'}</span>
         </div>
         <div className={cn(styles.infoPromo, styles.flexSpaceBetween)}>
           <span>Промокод</span>
-          <span>{appliedPromo ? `-${promoDiscountSum?.toLocaleString()}₽` : 'не применен'}</span>
+          <span>{appliedPromo ? `-${promoDiscountSum?.toLocaleString()} ₽` : 'не применен'}</span>
         </div>
       </div>
 
@@ -150,7 +150,7 @@ export const CartSummary = () => {
 
       <div className={cn(styles.totalSum, styles.flexSpaceBetween)}>
         <span>Итог</span>
-        <span>{finalSum.toLocaleString()}₽</span>
+        <span>{finalSum.toLocaleString()} ₽</span>
       </div>
 
       <CustomButton element={'button'} className={cn(styles.submitButton)} onSubmit={() => {}}>

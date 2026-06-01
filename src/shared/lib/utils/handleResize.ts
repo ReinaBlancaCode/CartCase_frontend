@@ -1,4 +1,4 @@
-import { TScreenType } from "@/types";
+type TScreenType = 'mobile' | 'tablet' | 'desktop' | '';
 
 export const handleResize = (): TScreenType => {
   const w = window.innerWidth;

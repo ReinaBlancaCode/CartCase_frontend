@@ -1,7 +1,6 @@
 import clsx from 'clsx';
 import { useCallback, memo } from 'react';
 import { Link } from 'react-router-dom';
-import { useCategoriesState } from '@/store/useCategoryState';
 import { ROUTES } from '@/shared/config';
 import { useCountActions } from '@/shared/lib/hooks/useCountActions';
 import { IconStar } from '@/shared/assets/icons';
@@ -22,9 +21,7 @@ export const ProductCard = memo(({ product, isFiltersOpen, renderActions }: Prod
   const isOutOfStock = product.stock === 0;
   const isLastInBasket = product.stock === 1;
 
-  const categoryName = useCategoriesState(
-    (state) => state.categories.find((c) => c.id === product.id)?.name
-  );
+  const categoryName = product.breadcrumbs[1].name;
   const { cart } = useCart();
   const { onDecrement, onIncrement } = useCountActions(product.id);
 
@@ -78,7 +75,7 @@ export const ProductCard = memo(({ product, isFiltersOpen, renderActions }: Prod
                 styles.productCard__img,
                 isFiltersOpen && styles['productCard__img--filtersOpen']
               )}
-              src={product.image}
+              src={product?.image || ''}
               alt={product.name}
             />
 
@@ -95,7 +92,9 @@ export const ProductCard = memo(({ product, isFiltersOpen, renderActions }: Prod
                 <span className={styles.productCard__number}>
                   {product.price.toLocaleString('ru-RU')}
                 </span>
-                <span className={styles.productCard__currency}>{product.currency}</span>
+                <span className={styles.productCard__currency}>
+                  {` ${product.currency === 'RUB' ? '₽' : product.currency}`}
+                </span>
               </span>
               {product.old_price ? (
                 <span className={styles.productCard__priceOld}>
@@ -113,7 +112,7 @@ export const ProductCard = memo(({ product, isFiltersOpen, renderActions }: Prod
                       styles['productCard__currency--grey']
                     )}
                   >
-                    {product.currency}
+                    {` ${product.currency === 'RUB' ? '₽' : product.currency}`}
                   </span>
                 </span>
               ) : null}
