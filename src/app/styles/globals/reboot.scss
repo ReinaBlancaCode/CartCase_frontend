@@ -27,7 +27,7 @@ main {
 
   @include vp-767 {
     // Чтобы хедер на мобильных устройствах не перекрывал контент, делаем отступ с вычетом высоты хедера и безопасной зоны + учитываем на айфонах нижнюю панель управления
-    padding-bottom: calc(116px + env(safe-area-inset-bottom) + 16px);
+    padding-bottom: calc(66px + env(safe-area-inset-bottom) + 16px);
   }
 }
 

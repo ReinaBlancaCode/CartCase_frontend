@@ -25,3 +25,4 @@ export { default as CaretRight } from './CaretRight.svg?react';
 export { default as DeletePromo } from './Cross.svg?react';
 export { default as IconPromo } from './icon promo code.svg?react';
 export { default as Line } from './Line 17.svg?react';
+export { default as CloseButton } from './icon cross.svg?react';

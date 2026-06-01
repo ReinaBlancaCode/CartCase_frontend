@@ -8,17 +8,19 @@ export { ProductDetailPurchasePanel } from './ui/ProductDetailPurchasePanel/Prod
 export { ProductDetailSummary } from './ui/ProductDetailSummary/ProductDetailSummary';
 export { ProductDetailTopBar } from './ui/ProductDetailTopBar/ProductDetailTopBar';
 export { ProductGrid } from './ui/ProductGrid/ProductGrid';
+export { ProductCard } from './ui/ProductCard/ProductCard';
 
 //api
 export { useProductDetailQuery } from './api/useProductDetailQuery';
 export { useProductsQuery } from './api/useProductsQuery';
+export { useSimilarProductsQuery } from './api/useSimilarProductsQuery';
 
 //types
 export {
   productCardListSchema,
   productCardSchema,
   productDetailedSchema,
-  type ProductCard,
+  type ProductCard as ProductCardType,
   type ProductCardList,
   type ProductCardListResponse,
   type ProductDetailed,
