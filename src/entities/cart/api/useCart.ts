@@ -16,10 +16,10 @@ export const useCart = () => {
 
   // ----- получение данных корзины ----- //
   const { data: cart } = useSuspenseQuery({
-      queryKey: ['cart'],
-      queryFn: getCart,
-      gcTime: 1000 * 60 * 30,
-    });
+    queryKey: ['cart'],
+    queryFn: getCart,
+    gcTime: 1000 * 60 * 30,
+  });
 
   // ----- добавление первой единицы определенного товара в корзину ----- //
   const addItemToCart = useMutation({
@@ -64,6 +64,6 @@ export const useCart = () => {
     removeItem: deleteCartItem.mutate,
     clearCart: clearAllItems.mutate,
     applyPromo: applyPromoCode.mutate,
-    placeOrder: placeFinalOrder.mutate
+    placeOrder: placeFinalOrder.mutate,
   };
 };
