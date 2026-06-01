@@ -143,7 +143,7 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
                     onClick={isOutOfStock ? onClick : undefined}
                   >
                     {isOutOfStock ? (
-                      <Link to={'/similar'}>{isDesktop ? 'Смотреть похожие' : 'Похожие'}</Link>
+                      <span> {isDesktop ? 'Смотреть похожие' : 'Похожие'}</span>
                     ) : (
                       currentProduct && (
                         <Counter

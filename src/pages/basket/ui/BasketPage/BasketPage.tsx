@@ -9,9 +9,12 @@ import styles from './BasketPage.module.scss';
 import { useCart } from '@/entities/cart/api/useCart';
 import FavoritesPage from '@/pages/favorites';
 import { useGetFavorites } from '@/entities/favorite';
+import { SimilarProducts } from '@/widgets/similar-products';
 
 export const BasketPage = () => {
   const { cart, clearCart } = useCart();
+  const [similarById, setSimilarById] = useState<number | null>(null);
+
   const { favorites } = useGetFavorites();
   const basketProducts = cart?.cart_items;
   const avaliableProducts = basketProducts.filter((el) => el.is_available);
@@ -44,6 +47,13 @@ export const BasketPage = () => {
 
   return (
     <>
+      {similarById && (
+        <SimilarProducts
+          isOpen={!!similarById}
+          category_id={similarById}
+          onClose={() => setSimilarById(null)}
+        />
+      )}
       <section className={styles.basketPageSection}>
         <div className={styles.basketListGroups}>
           {avaliableProducts && (
@@ -51,17 +61,21 @@ export const BasketPage = () => {
               items={avaliableProducts}
               variant={'availableItems'}
               onClick={() => setIsToastVisible(true)}
+              setSimilarById={setSimilarById}
             />
           )}
 
           {unavaliableProducts && (
-            <CartItemsListUI items={unavaliableProducts} variant={'unavailableItems'} />
+            <CartItemsListUI
+              items={unavaliableProducts}
+              variant={'unavailableItems'}
+              setSimilarById={setSimilarById}
+            />
           )}
         </div>
 
         <CartSummary />
       </section>
-
       {isToastVisible && (
         <ToastComponent
           onClose={() => setIsToastVisible(false)}

@@ -10,10 +10,12 @@ export const CartItemsListUI = ({
   items,
   variant = 'availableItems',
   onClick,
+  setSimilarById,
 }: {
   items?: CartItem[];
   variant?: 'availableItems' | 'unavailableItems';
   onClick?: () => void;
+  setSimilarById?: (category_id: number) => void;
 }) => {
   if (!items || items.length === 0) return;
 
@@ -42,7 +44,13 @@ export const CartItemsListUI = ({
       <div className={styles.cartItemsListContent}>
         <ul className={styles.cartItemsListRegister}>
           {items.map((item) => (
-            <ProductCardShort key={item.product_id} product={item} onClick={() => {}} />
+            <ProductCardShort
+              key={item.product_id}
+              product={item}
+              onClick={() => {
+                setSimilarById?.(item.product.category_id || 0);
+              }}
+            />
           ))}
         </ul>
       </div>
