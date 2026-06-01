@@ -1,14 +1,14 @@
 import clsx from 'clsx';
+import { useCallback, memo } from 'react';
 import { Link } from 'react-router-dom';
 import { useCategoriesState } from '@/store/useCategoryState';
-import { useCallback } from 'react';
 import { ROUTES } from '@/shared/config';
 import { useCountActions } from '@/shared/lib/hooks/useCountActions';
-import { type ProductCard as ProductCardType } from '../../model/types';
 import { IconStar } from '@/shared/assets/icons';
 import { CustomButton } from '@/shared/ui/button';
 import { Counter } from '@/shared/ui/counter';
 import { DiscountBadge } from '@/shared/ui/discount-badge';
+import { type ProductCard as ProductCardType } from '../../model/types';
 import styles from './ProductCard.module.scss';
 import { useCart } from '@/entities/cart/api/useCart';
 
@@ -18,7 +18,7 @@ export interface ProductCardProps {
   renderActions?: (product: ProductCardType) => React.ReactNode;
 }
 
-export const ProductCard = ({ product, isFiltersOpen, renderActions }: ProductCardProps) => {
+export const ProductCard = memo(({ product, isFiltersOpen, renderActions }: ProductCardProps) => {
   const isOutOfStock = product.stock === 0;
   const isLastInBasket = product.stock === 1;
 
@@ -26,7 +26,7 @@ export const ProductCard = ({ product, isFiltersOpen, renderActions }: ProductCa
     (state) => state.categories.find((c) => c.id === product.id)?.name
   );
   const { cart } = useCart();
-  const { onDecrement, onIncrement, currentValue } = useCountActions(product.id);
+  const { onDecrement, onIncrement } = useCountActions(product.id);
 
   const cartProducts = cart?.cart_items;
   const currentItem = cartProducts?.find((el) => el.product_id === product.id);
@@ -62,7 +62,7 @@ export const ProductCard = ({ product, isFiltersOpen, renderActions }: ProductCa
       >
         {renderActions && renderActions(product)}
 
-        <Link to={`${ROUTES.ProductDetail}/${product.id}`} className={styles.productCard__link}>
+        <Link to={`${ROUTES.productDetail}/${product.id}`} className={styles.productCard__link}>
           {/* Оверлей "Нет в наличии"*/}
           {isOutOfStock && <div className={styles.productCard__outOfStockOverlay}></div>}
 
@@ -184,4 +184,4 @@ export const ProductCard = ({ product, isFiltersOpen, renderActions }: ProductCa
       </div>
     </>
   );
-};
+});

@@ -4,5 +4,5 @@ export interface ToggleFavoriteProps {
   height?: number;
   productId: number;
   isFavorite: boolean;
-
+  onOpenToast?: () => void;
 }

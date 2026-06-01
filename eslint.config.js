@@ -6,6 +6,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import featureSliced from '@conarti/eslint-plugin-feature-sliced';
 
 export default defineConfig([
   globalIgnores(['dist']),
@@ -17,6 +18,9 @@ export default defineConfig([
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
+    plugins: {
+      '@conarti/feature-sliced': featureSliced,
+    },
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
@@ -43,6 +47,44 @@ export default defineConfig([
       ],
       // Предупреждаем о возможных проблемах с путями
       'import/no-unresolved': 'off', // отключаем, так как у нас алиасы
+      '@conarti/feature-sliced/layers-slices': 'error',
+      '@conarti/feature-sliced/absolute-relative': ['error', { alias: '@' }],
+      '@conarti/feature-sliced/public-api': 'error',
+
+      // 1. Максимальный размер всего файла
+      // 300 строк — это индустриальный предел для фронтенда.
+      // Если файл больше, значит компонент или виджет берет на себя слишком много (God Object).
+      'max-lines': [
+        'warn',
+        {
+          max: 300,
+          skipBlankLines: true,
+          skipComments: true,
+        },
+      ],
+
+      // 2. Максимальный размер функции (самого React-компонента или кастомного хука)
+      // 100 строк (без учета пустых) — идеальный лимит.
+      // Если верстки больше 100 строк, ее пора дробить на микро-компоненты.
+      // Если логики больше 100 строк, ее нужно выносить в кастомный хук.
+      'max-lines-per-function': [
+        'warn',
+        {
+          max: 100,
+          skipBlankLines: true,
+          skipComments: true,
+          IIFEs: true,
+        },
+      ],
+
+      // 3. Цикломатическая сложность
+      // Максимум 10 ветвлений (if, else, ||, &&, тернарников) на одну функцию.
+      // Запрещает писать нечитаемое спагетти из условных рендеров.
+      complexity: ['warn', 10],
+
+      // 4. Максимальная вложенность
+      // Запрещает "матрешки": например, if внутри map внутри if внутри компонента.
+      'max-depth': ['warn', 3],
     },
     settings: {
       'import/resolver': {

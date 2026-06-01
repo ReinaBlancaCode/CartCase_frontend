@@ -1,13 +1,13 @@
-import { NavLink } from 'react-router-dom';
-import clsx from 'clsx';
 import { IconBasket, IconBasketFilled } from '@/shared/assets/icons';
 import { ROUTES } from '@/shared/config';
+import clsx from 'clsx';
+import { NavLink } from 'react-router-dom';
 import styles from './BasketLink.module.scss';
 
 export const BasketLink = () => {
   return (
     <NavLink
-      to={ROUTES.Basket}
+      to={ROUTES.basket}
       className={({ isActive }) => clsx(styles.basketLink, { [styles.active]: isActive })}
       aria-label='Перейти на страницу Корзины'
     >

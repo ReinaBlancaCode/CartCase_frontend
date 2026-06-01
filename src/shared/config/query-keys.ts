@@ -12,5 +12,6 @@ export const queryKeys = {
 
   products: {
     detail: (productId: number | undefined) => ['product', productId],
+    catalog: ['products'],
   },
 } as const;

@@ -1,0 +1,36 @@
+.productDetailPrice {
+  display: flex;
+  font-size: fluid(20px, 24px, 24px);
+  font-weight: 600;
+
+  &:has(.oldPrice) {
+    gap: 16px;
+  }
+}
+
+.oldPrice {
+  position: relative;
+  color: $text-secondary;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: $text-secondary;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+  }
+}
+
+.outOfStock {
+  font-size: 20px;
+  font-weight: 600;
+  color: $text;
+
+  @include vp-767 {
+    color: $bage;
+  }
+}
