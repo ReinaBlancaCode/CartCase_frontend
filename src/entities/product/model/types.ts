@@ -42,7 +42,6 @@ export const productCardSchema = productDetailedSchema
     description: true,
     manufacturer_country: true,
     images: true,
-    breadcrumbs: true,
   })
   .extend({
     currency: z.string(),
