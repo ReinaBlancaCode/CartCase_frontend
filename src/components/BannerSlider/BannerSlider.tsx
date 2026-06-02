@@ -1,5 +1,5 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination } from 'swiper/modules';
+import { Autoplay, Pagination } from 'swiper/modules';
 // Стили Swiper
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -8,6 +8,15 @@ import 'swiper/css/pagination';
 // Свои стили
 import styles from './BannerSlider.module.scss';
 
+const BREAKPOINTS = {
+  834: {
+    spaceBetween: 24,
+  },
+  1024: {
+    spaceBetween: 32,
+  },
+};
+
 export const BannerSlider = () => {
   // Массив с картинками
   const slides = [
@@ -15,30 +24,32 @@ export const BannerSlider = () => {
     { id: 2, image: 'src/shared/assets/images/image2-banner.webp', alt: 'Баннер 2' },
     { id: 3, image: 'src/shared/assets/images/image3-banner.webp', alt: 'Баннер 3' },
   ];
+  const renderedSlides = [...slides, ...slides];
 
   return (
     <div className={styles.sliderContainer}>
       <Swiper
-        modules={[Pagination]}
-        spaceBetween={32}
-        slidesPerView={1} // показываем 1 слайд
-        // centeredSlides={true} // убрала, так как у нас 1 слайд
+        className={styles.bannerSwiper}
+        modules={[Pagination, Autoplay]}
+        grabCursor={true}
+        initialSlide={4}
+        slidesPerView='auto'
+        centeredSlides={true}
+        breakpoints={BREAKPOINTS}
         loop={true}
-        loopAdditionalSlides={1} // добавляем 1 дополнительный клон
         pagination={{
           clickable: true, // точки можно нажимать
-          dynamicBullets: false, // можно включить для динамических точек
+          dynamicBullets: true, // можно включить для динамических точек
         }}
-        autoplay={false} // отключил автоплей для теста
-        className={styles.bannerSwiper}
+        autoplay={true}
       >
-        {slides.map((slide) => (
-          <SwiperSlide key={slide.id}>
+        {renderedSlides.map((slide, index) => (
+          <SwiperSlide key={`${slide.id}-${index}`}>
             <img
               src={slide.image}
               alt={slide.alt}
               className={styles.bannerImage}
-              // width={966}
+              width={966}
               height={340}
             />
           </SwiperSlide>
