@@ -3,6 +3,7 @@ export const ROUTES = {
   productDetail: '/product',
   basket: '/basket',
   favorites: '/favorites',
+  orderStatus: '/order-success',
 } as const satisfies Record<string, string>;
 
 export type Route = typeof ROUTES;

@@ -10,8 +10,9 @@ import { useCart } from '@/entities/cart/api/useCart';
 
 
 export const CartSummary = () => {
+
  
-  const { cart } = useCart();
+  const { cart, placeOrder } = useCart();
   const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
   const [isPromoShown, setIsPromoShown] = useState(false);
   const [promoInputValue, setPromoInputValue] = useState('');
@@ -153,7 +154,7 @@ export const CartSummary = () => {
         <span>{finalSum.toLocaleString()} ₽</span>
       </div>
 
-      <CustomButton element={'button'} className={cn(styles.submitButton)} onSubmit={() => {}}>
+      <CustomButton element={'button'} className={cn(styles.submitButton)} onClick={() => placeOrder()}>
         Оформить заказ
       </CustomButton>
     </div>

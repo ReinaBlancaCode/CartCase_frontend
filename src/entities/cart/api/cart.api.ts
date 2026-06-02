@@ -1,4 +1,4 @@
-import { cartSummarySchema } from "@/entities/cart/model/types";
+import { cartSummarySchema, orderResponseSchema } from "@/entities/cart/model/types";
 import { request } from "@/shared/api";
 
 
@@ -50,7 +50,7 @@ export function applyPromo(code: string) {
 }
 
 export function palceOrder() {
-  return request('/api/cart/checkout', cartSummarySchema, {
+  return request('/api/cart/checkout', orderResponseSchema, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
   });

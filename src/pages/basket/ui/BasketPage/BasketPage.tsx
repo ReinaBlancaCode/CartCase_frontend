@@ -7,9 +7,10 @@ import { useState } from 'react';
 import styles from './BasketPage.module.scss';
 
 import { useCart } from '@/entities/cart/api/useCart';
-import FavoritesPage from '@/pages/favorites';
 import { useGetFavorites } from '@/entities/favorite';
 import { SimilarProducts } from '@/widgets/similar-products';
+import { UndoToast } from '@/features/favorite-actions';
+import { FavoritesList } from '@/widgets/favorites-list';
 
 export const BasketPage = () => {
   const { cart, clearCart } = useCart();
@@ -39,7 +40,8 @@ export const BasketPage = () => {
         </div>
         {favoriteProducts && (
           <div className={styles.basketEmptyFavorites}>
-            <FavoritesPage />
+            <UndoToast />
+            <FavoritesList title='Товары в избранном' />
           </div>
         )}
       </>

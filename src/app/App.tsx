@@ -34,6 +34,7 @@ import { Header } from '@/widgets/header';
 const LazyProductDetailPage = lazy(() => import('@/pages/product-detail'));
 const LazyBasketPage = lazy(() => import('@/pages/basket'));
 const LazyFavoritesPage = lazy(() => import('@/pages/favorites'));
+const LazyOrderSuccessPage = lazy(() => import('@/pages/order-success'));
 
 function App() {
   z.config(z.locales.ru()); // русуфикация для вывода ошибка Zodа
@@ -57,6 +58,8 @@ function App() {
             }
           >
             <Route path={ROUTES.basket} element={<LazyBasketPage />} />
+            <Route path={`${ROUTES.orderStatus}/:id`} element={<LazyOrderSuccessPage />} />
+            {/* <Route path={ROUTES.orderStatus} element={<LazyOrderStatusPage />} /> */}
             <Route path={ROUTES.favorites} element={<LazyFavoritesPage />} />
           </Route>
         </Routes>
