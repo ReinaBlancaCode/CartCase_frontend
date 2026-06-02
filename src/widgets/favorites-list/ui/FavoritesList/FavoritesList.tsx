@@ -9,9 +9,13 @@ import { ProductGrid } from '@/entities/product';
 import { FavoritesListProps } from './FavoritesList.props';
 import { useActionToast } from '@/shared/ui/action-toast';
 import styles from './FavoritesList.module.scss';
+import { useLocation } from 'react-router';
 
 export const FavoritesList = ({ title }: FavoritesListProps) => {
   useDelayedRemovalInit();
+  
+  const page = useLocation(); // Получаем текущий путь для условного рендеринга в случае пустого списка избранного на странице корзины
+
   const { open } = useActionToast(); // Инициализируем хук для отображения тостов при удалении товара из избранного
 
   const { favorites, isLoading, isError, error, refetch } = useGetFavorites();
@@ -36,6 +40,8 @@ export const FavoritesList = ({ title }: FavoritesListProps) => {
       </div>
     );
   }
+
+  if (isEmpty && page.pathname === '/basket') return;
 
   if (isEmpty) {
     return (

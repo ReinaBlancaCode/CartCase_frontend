@@ -9,8 +9,10 @@ import {
   TNewItem,
 } from '@/entities/cart/api/cart.api';
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
 
 export const useCart = () => {
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const invalidateQueries = () => queryClient.invalidateQueries({ queryKey: ['cart'] });
 
@@ -54,7 +56,14 @@ export const useCart = () => {
   // ----- разместить заказ ----- //
   const placeFinalOrder = useMutation({
     mutationFn: () => palceOrder(),
-    onSuccess: invalidateQueries,
+    onSuccess: (data) => {
+      const orderNumber = data.id;
+      invalidateQueries();
+      navigate(`/order-success/${orderNumber}`);
+    },
+    onError: (error) => {
+      console.error('Ошибка при размещении заказа:', error);
+    },
   });
 
   return {

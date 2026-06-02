@@ -74,5 +74,45 @@ export const cartSummarySchema = z.object({
   message: z.string().nullable(),
 });
 
+export const orderResponseItemSchema = cartItemSchema
+  .omit({
+    name: true,
+    image: true,
+    old_price: true,
+    has_discount: true,
+    discount_percent: true,
+    stock: true,
+    is_available: true,
+    is_critical_stock: true,
+    availability_status: true,
+    can_checkout: true,
+    is_problem: true,
+    problem_code: true,
+    problem_message: true,
+    product: true,
+  })
+  .extend({
+    product_name: z.string(),
+    price: z.number(),
+  });
+
+export const orderResponseSchema = z.object({
+  success: z.boolean().default(true),
+  message: z.string().nullable(),
+  id: z.number().nullable(),
+  subtotal_amount: z.number().nullable().default(0),
+  discount_amount: z.number().nullable().default(0),
+  promo_discount_amount: z.number().nullable().default(0),
+  total_amount: z.number().nullable().default(0),
+  promo_code: z.string().nullable(),
+  promo_status: z.string().nullable(),
+  promo_message: z.string().nullable(),
+  promo_applicable: z.boolean().nullable().default(true),
+  promo_applied: z.boolean().default(false),
+  currency: z.string().nullable(),
+  created_at: z.string().nullable(),
+  items: orderResponseItemSchema.array(),
+});
+
 export type CartItem = z.infer<typeof cartItemSchema>;
 export type CartSummary = z.infer<typeof cartSummarySchema>;
