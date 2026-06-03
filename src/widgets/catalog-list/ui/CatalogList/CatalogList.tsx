@@ -1,8 +1,12 @@
 import { useCallback, useState } from 'react';
+
 import clsx from 'clsx';
-import { ProductCard, ProductGrid, useProductsQuery } from '@/entities/product';
-import { FavoriteToggle } from '@/features/favorite-actions';
+
 import { Filters, FiltersButton } from '@/features/catalog-filters';
+import { FavoriteToggle } from '@/features/favorite-actions';
+
+import { type ProductCardType, ProductGrid, useProductsQuery } from '@/entities/product';
+
 import styles from './CatalogList.module.scss';
 
 export const CatalogList = () => {
@@ -15,14 +19,14 @@ export const CatalogList = () => {
   };
 
   const renderActions = useCallback(
-    (product: ProductCard) => (
+    (product: ProductCardType) => (
       <FavoriteToggle productId={product.id} isFavorite={product.is_favorite} />
     ),
     []
   );
 
   if (isPending) {
-    return <div>Загрузка...</div>;
+    return <div>Загрузка...</div>; /* Временный лоадер, пока нет ui-компонента лоадера */
   }
 
   if (isError) {
@@ -30,7 +34,7 @@ export const CatalogList = () => {
     return (
       <div>
         <span>{error?.message}</span>
-        <button onClick={() => refetch()}>Повторить попытку</button>
+        <button onClick={() => void refetch()}>Повторить попытку</button>
       </div>
     );
   }

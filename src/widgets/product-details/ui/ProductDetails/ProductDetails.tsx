@@ -1,6 +1,9 @@
 import { type JSX } from 'react';
+
 import clsx from 'clsx';
-import { useMediaQuery } from '@/shared/lib';
+
+import { FavoriteToggle } from '@/features/favorite-actions';
+
 import {
   ProductDetailDescription,
   ProductDetailGallery,
@@ -10,7 +13,9 @@ import {
   ProductDetailTopBar,
   useProductDetailQuery,
 } from '@/entities/product';
-import { FavoriteToggle } from '@/features/favorite-actions';
+
+import { useMediaQuery } from '@/shared/lib';
+
 import styles from './ProductDetails.module.scss';
 
 export const ProductDetails = () => {
@@ -26,7 +31,7 @@ export const ProductDetails = () => {
     return (
       <div>
         <span>{error?.message}</span>
-        <button onClick={() => refetch()}>Повторить попытку</button>
+        <button onClick={() => void refetch()}>Повторить попытку</button>
       </div>
     );
   }

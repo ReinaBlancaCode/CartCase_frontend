@@ -1,12 +1,14 @@
 import { useCallback } from 'react';
+
+import { useCart } from '@/entities/cart';
+
 import { useCountActions } from '@/shared/lib/hooks/useCountActions';
 import { CustomButton } from '@/shared/ui/button';
 import { Counter } from '@/shared/ui/counter';
 
 import { ProductDetailPrice } from '../ProductDetailPrice/ProductDetailPrice';
-import { ProductDetailPurchasePanelProps } from './ProductDetailPurchasePanel.props';
 import styles from './ProductDetailPurchasePanel.module.scss';
-import { useCart } from '@/entities/cart/api/useCart';
+import { type ProductDetailPurchasePanelProps } from './ProductDetailPurchasePanel.props';
 
 export const ProductDetailPurchasePanel = ({
   product,
