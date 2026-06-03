@@ -17,7 +17,7 @@ import { EmptyState } from '@/shared/ui/empty-state';
 import styles from './BasketPage.module.scss';
 
 export const BasketPage = () => {
-  const { cart, clearCart, isSuccess } = useCart();
+  const { cart, clearCart, isSuccess, isLoading } = useCart();
   const [similarById, setSimilarById] = useState<number | null>(null);
   const [similarProductId, setSimilarProductId] = useState<number | null>(null);
 
@@ -32,7 +32,9 @@ export const BasketPage = () => {
 
   const onCleanBasket = () => clearCart();
 
-  if (!isSuccess && (!basketProducts || basketProducts.length === 0))
+  if (isLoading) return <p>Загрузка...</p>;
+
+  if (isSuccess && (!basketProducts || basketProducts.length === 0))
     return (
       <>
         <div className={styles.basketEmptyList}>
