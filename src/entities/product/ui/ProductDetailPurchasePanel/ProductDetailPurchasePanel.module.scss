@@ -1,5 +1,6 @@
 .productDetailPurchasePanel {
   width: 100%;
+  max-width: fluid(375px, 307px, 268px);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -13,7 +14,7 @@
     bottom: 65px;
     left: 0;
     display: block;
-    width: 100%;
+    max-width: 100%;
     background-color: $base;
     border-radius: 16px 16px 0 0;
     z-index: 1000;

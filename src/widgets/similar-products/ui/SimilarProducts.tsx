@@ -1,12 +1,21 @@
-import { ModalUI } from '@/shared/ui/modal';
-import { SimilarProductsProps } from './SimilarProducts.props';
+import { FavoriteToggle } from '@/features/favorite-actions';
+
 import { ProductCard, useSimilarProductsQuery } from '@/entities/product';
+
+import { ModalUI } from '@/shared/ui/modal';
+
 import styles from './SimilarProducts.module.scss';
+import { type SimilarProductsProps } from './SimilarProducts.props';
 
-export const SimilarProducts = ({ isOpen, category_id, onClose }: SimilarProductsProps) => {
-  const { similarProducts } = useSimilarProductsQuery(category_id);
+export const SimilarProducts = ({
+  isOpen,
+  categoryId,
+  productId,
+  onClose,
+}: SimilarProductsProps) => {
+  const { similarProducts } = useSimilarProductsQuery(categoryId);
 
-  const slicedProducts = similarProducts?.slice(0, 6);
+  const slicedProducts = similarProducts?.slice(0, 6).filter((product) => product.id !== productId);
 
   if (!isOpen) return null;
 
@@ -16,7 +25,12 @@ export const SimilarProducts = ({ isOpen, category_id, onClose }: SimilarProduct
       <ul className={styles.similarProductsList}>
         {slicedProducts?.map((product) => (
           <li key={product.id}>
-            <ProductCard product={product} />
+            <ProductCard
+              product={product}
+              renderActions={() => (
+                <FavoriteToggle productId={product.id} isFavorite={product.is_favorite} />
+              )}
+            />
           </li>
         ))}
       </ul>

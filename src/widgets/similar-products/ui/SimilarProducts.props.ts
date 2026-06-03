@@ -1,5 +1,6 @@
 export interface SimilarProductsProps {
   isOpen: boolean;
-  category_id: number;
+  categoryId: number;
+  productId: number;
   onClose: () => void;
 }

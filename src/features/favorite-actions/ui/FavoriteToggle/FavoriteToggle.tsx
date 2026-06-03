@@ -1,9 +1,11 @@
 import { memo } from 'react';
+
 import { LikeButton } from '@/shared/ui/like-button';
+
 import { favoritesDeleteState } from '../../model/favoritesDeleteState';
 import { useAddFavorite } from '../../model/useAddFavorite';
 import { useDeleteFavorite } from '../../model/useDeleteFavorite';
-import { ToggleFavoriteProps } from './FavoriteToggle.props';
+import { type ToggleFavoriteProps } from './FavoriteToggle.props';
 
 export const FavoriteToggle = memo(
   ({
@@ -49,3 +51,5 @@ export const FavoriteToggle = memo(
     );
   }
 );
+
+FavoriteToggle.displayName = 'FavoriteToggle';

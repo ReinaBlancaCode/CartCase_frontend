@@ -1,7 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { addFavoriteReq } from '../api/addFavoriteReq';
+
 import { queryKeys } from '@/shared/config';
 
+import { addFavoriteReq } from '../api/addFavoriteReq';
 import { syncProductFavoriteStatusInCache } from '../lib/syncProductFavoriteStatusInCache';
 
 export const useAddFavorite = (productId: number) => {
@@ -11,8 +12,7 @@ export const useAddFavorite = (productId: number) => {
     mutationFn: () => addFavoriteReq(productId),
     mutationKey: queryKeys.favorites.add(productId),
     onSuccess: () => {
-      (syncProductFavoriteStatusInCache(queryClient, productId, true),
-        queryClient.invalidateQueries({ queryKey: ['favorites'] }));
+      syncProductFavoriteStatusInCache(queryClient, productId, true);
     },
   });
 

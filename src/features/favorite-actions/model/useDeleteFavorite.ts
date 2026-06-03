@@ -1,9 +1,12 @@
-import { useQueryClient, useMutation } from '@tanstack/react-query';
-import { deleteFavoriteReq } from '../api/deleteFavoriteReq';
-import { queryKeys } from '@/shared/config';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+
 import { type FavoritesResponse } from '@/entities/favorite';
-import { favoritesDeleteState } from './favoritesDeleteState';
+
+import { queryKeys } from '@/shared/config';
+
+import { deleteFavoriteReq } from '../api/deleteFavoriteReq';
 import { syncProductFavoriteStatusInCache } from '../lib/syncProductFavoriteStatusInCache';
+import { favoritesDeleteState } from './favoritesDeleteState';
 
 export const useDeleteFavorite = (productId: number) => {
   const queryClient = useQueryClient();
@@ -41,7 +44,6 @@ export const useDeleteFavorite = (productId: number) => {
     onSuccess: () => {
       favoritesDeleteState.getState().completePendingDelete(productId); // Подтверждение удаления товара из избранного в UI с помощью функции из zustand
       syncProductFavoriteStatusInCache(queryClient, productId, false);
-      queryClient.invalidateQueries({ queryKey: ['favorites'] });
     },
 
     onError: (_, __, context) => {

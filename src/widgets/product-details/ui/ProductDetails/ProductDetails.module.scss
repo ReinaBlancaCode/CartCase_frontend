@@ -1,6 +1,7 @@
 .productDetailsWrapper {
   display: flex;
   gap: fluid(16px, 24px, 32px);
+  justify-content: space-between;
 
   @include vp-767 {
     padding-top: 8px;
@@ -16,6 +17,7 @@
   display: flex;
   flex-direction: column;
   gap: 32px;
+  max-width: fluid(375px, 439px, 468px);
 }
 
 .productInfoColumn {
@@ -26,6 +28,7 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  max-width: 307px;
 }
 
 .toggleFavoriteTopBar,
