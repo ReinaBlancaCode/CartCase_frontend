@@ -5,3 +5,4 @@ node_modules
 *.css.map
 !*.module.css
 !*.module.css.map
+*.tsbuildinfo
