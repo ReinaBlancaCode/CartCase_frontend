@@ -34,7 +34,7 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
     (currentProduct.old_price * currentProduct.quantity).toLocaleString() + ' ₽';
 
   const productId = product.product_id;
-  const isOutOfStock = product.stock > 0;
+  const isOutOfStock = product.stock === 0;
   const isFavorite = favorites?.some((item) => item.id === productId) ?? false;
 
   const isDesktop = screenOption === 'desktop';
