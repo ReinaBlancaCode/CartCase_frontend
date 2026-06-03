@@ -1,6 +1,9 @@
 import clsx from 'clsx';
-import { UndoToast } from '@/features/favorite-actions';
+
 import { FavoritesList } from '@/widgets/favorites-list';
+
+import { UndoToast } from '@/features/favorite-actions';
+
 import styles from './FavoritesPage.module.scss';
 
 export const FavoritesPage = () => {

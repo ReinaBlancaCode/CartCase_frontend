@@ -1,12 +1,15 @@
-import { lazy } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, Outlet } from 'react-router-dom';
+import { Suspense, lazy } from 'react';
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
+
 import z from 'zod';
-import CatalogPage from '@/pages/catalog';
+
+import { Footer } from '@/widgets/footer';
+import { Header } from '@/widgets/header';
+
 import { ROUTES } from '@/shared/config';
 import { RootClassManager } from '@/shared/lib';
 import { ActionToastProvider } from '@/shared/ui/action-toast';
-import { Footer } from '@/widgets/footer';
-import { Header } from '@/widgets/header';
+import { PagePreloader } from '@/shared/ui/page-preloader';
 
 //import { lazy, useState } from 'react';
 // import { BasketPage } from './pages/BasketPage/BasketPage';
@@ -31,6 +34,7 @@ import { Header } from '@/widgets/header';
 // const LazyProductDetailPage = lazy(() => import('./pages/ProductDetailPage/ProductDetailPage'));
 // const LazyBasketPage = lazy(() => import('./pages/BasketPage/BasketPage'));
 
+const LazyCatalogPage = lazy(() => import('@/pages/catalog'));
 const LazyProductDetailPage = lazy(() => import('@/pages/product-detail'));
 const LazyBasketPage = lazy(() => import('@/pages/basket'));
 const LazyFavoritesPage = lazy(() => import('@/pages/favorites'));
@@ -42,31 +46,29 @@ function App() {
   return (
     <BrowserRouter>
       <RootClassManager />
-      {/* <Suspense fallback={<LoadingFallback />}> */}
       <Header />
-
       <main>
-        <Routes>
-          <Route path='/' element={<Navigate to={ROUTES.catalog} replace />} />
-          <Route path={ROUTES.catalog} element={<CatalogPage />} />
-          <Route path={`${ROUTES.productDetail}/:id`} element={<LazyProductDetailPage />} />
-          <Route
-            element={
-              <ActionToastProvider>
-                <Outlet />
-              </ActionToastProvider>
-            }
-          >
-            <Route path={ROUTES.basket} element={<LazyBasketPage />} />
-            <Route path={`${ROUTES.orderStatus}/:id`} element={<LazyOrderSuccessPage />} />
-            {/* <Route path={ROUTES.orderStatus} element={<LazyOrderStatusPage />} /> */}
-            <Route path={ROUTES.favorites} element={<LazyFavoritesPage />} />
-          </Route>
-        </Routes>
+        <Suspense fallback={<PagePreloader />}>
+          <Routes>
+            <Route path='/' element={<Navigate to={ROUTES.catalog} replace />} />
+            <Route path={ROUTES.catalog} element={<LazyCatalogPage />} />
+            <Route path={`${ROUTES.productDetail}/:id`} element={<LazyProductDetailPage />} />
+            <Route
+              element={
+                <ActionToastProvider>
+                  <Outlet />
+                </ActionToastProvider>
+              }
+            >
+              <Route path={ROUTES.basket} element={<LazyBasketPage />} />
+              <Route path={`${ROUTES.orderStatus}/:id`} element={<LazyOrderSuccessPage />} />
+              {/* <Route path={ROUTES.orderStatus} element={<LazyOrderStatusPage />} /> */}
+              <Route path={ROUTES.favorites} element={<LazyFavoritesPage />} />
+            </Route>
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
-
-      {/* </Suspense> */}
     </BrowserRouter>
   );
 }

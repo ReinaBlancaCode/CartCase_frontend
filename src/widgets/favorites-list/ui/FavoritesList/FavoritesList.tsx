@@ -1,19 +1,23 @@
-import { EmptyState } from '@/shared/ui/empty-state';
+import { useLocation } from 'react-router';
+
 import {
   FavoriteToggle,
   useDelayedRemovalInit,
   usePendingDeleteId,
 } from '@/features/favorite-actions';
+
 import { useGetFavorites } from '@/entities/favorite';
 import { ProductGrid } from '@/entities/product';
-import { FavoritesListProps } from './FavoritesList.props';
+
 import { useActionToast } from '@/shared/ui/action-toast';
+import { EmptyState } from '@/shared/ui/empty-state';
+
 import styles from './FavoritesList.module.scss';
-import { useLocation } from 'react-router';
+import { type FavoritesListProps } from './FavoritesList.props';
 
 export const FavoritesList = ({ title }: FavoritesListProps) => {
   useDelayedRemovalInit();
-  
+
   const page = useLocation(); // Получаем текущий путь для условного рендеринга в случае пустого списка избранного на странице корзины
 
   const { open } = useActionToast(); // Инициализируем хук для отображения тостов при удалении товара из избранного
@@ -36,7 +40,7 @@ export const FavoritesList = ({ title }: FavoritesListProps) => {
       // Временный блок для отображения ошибки, пока нет ui-компонента для ошибок
       <div>
         <span>{error?.message}</span>
-        <button onClick={() => refetch()}>Повторить попытку</button>
+        <button onClick={() => void refetch()}>Повторить попытку</button>
       </div>
     );
   }
