@@ -1,20 +1,25 @@
+import { useState } from 'react';
+
 import { CartItemsListUI } from '@/components/CartItemsList';
 import { CartSummary } from '@/components/CartSummary';
 import { ToastComponent } from '@/components/ToastComponent';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { useState } from 'react';
 
-import styles from './BasketPage.module.scss';
+import { FavoritesList } from '@/widgets/favorites-list';
+import { SimilarProducts } from '@/widgets/similar-products';
+
+import { UndoToast } from '@/features/favorite-actions';
 
 import { useCart } from '@/entities/cart/api/useCart';
 import { useGetFavorites } from '@/entities/favorite';
-import { SimilarProducts } from '@/widgets/similar-products';
-import { UndoToast } from '@/features/favorite-actions';
-import { FavoritesList } from '@/widgets/favorites-list';
+
+import { EmptyState } from '@/shared/ui/empty-state';
+
+import styles from './BasketPage.module.scss';
 
 export const BasketPage = () => {
   const { cart, clearCart, isSuccess } = useCart();
   const [similarById, setSimilarById] = useState<number | null>(null);
+  const [similarProductId, setSimilarProductId] = useState<number | null>(null);
 
   const { favorites } = useGetFavorites();
   const basketProducts = cart?.cart_items;
@@ -52,7 +57,8 @@ export const BasketPage = () => {
       {similarById && (
         <SimilarProducts
           isOpen={!!similarById}
-          category_id={similarById}
+          categoryId={similarById}
+          productId={similarProductId!}
           onClose={() => setSimilarById(null)}
         />
       )}
@@ -65,6 +71,7 @@ export const BasketPage = () => {
               variant={'availableItems'}
               onClick={() => setIsToastVisible(true)}
               setSimilarById={setSimilarById}
+              setSimilarProductId={setSimilarProductId}
             />
           )}
 
@@ -73,6 +80,7 @@ export const BasketPage = () => {
               items={unavaliableProducts}
               variant={'unavailableItems'}
               setSimilarById={setSimilarById}
+              setSimilarProductId={setSimilarProductId}
             />
           )}
         </div>

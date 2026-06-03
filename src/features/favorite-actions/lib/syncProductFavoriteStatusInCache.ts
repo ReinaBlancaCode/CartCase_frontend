@@ -1,6 +1,8 @@
-import { ProductCardList, ProductDetailed } from '@/entities/product';
+import { type QueryClient } from '@tanstack/react-query';
+
+import { type ProductCardList, type ProductDetailed } from '@/entities/product';
+
 import { queryKeys } from '@/shared/config';
-import { QueryClient } from '@tanstack/react-query';
 
 type SyncProductFavoriteStatusInCache = (
   queryClient: QueryClient,
@@ -15,15 +17,24 @@ export const syncProductFavoriteStatusInCache: SyncProductFavoriteStatusInCache 
   productId,
   isFavorite
 ) => {
+  // ----- Обновление данных в кэше у каталога товаров ----- //
   queryClient.setQueryData<ProductCardList>(queryKeys.products.catalog, (old) => {
     if (!old) return old;
 
     return old.map((item) => (item.id === productId ? { ...item, is_favorite: isFavorite } : item));
   });
 
+  // ----- Обновление данных в кэше у страницы товара ----- //
   queryClient.setQueryData<ProductDetailed>(queryKeys.products.detail(productId), (old) => {
     if (!old) return old;
 
     return { ...old, is_favorite: isFavorite };
+  });
+
+  // ----- Обновление данных в кэше у похожих товаров ----- //
+  queryClient.setQueriesData<ProductCardList>({ queryKey: ['similar'] }, (old) => {
+    if (!old) return old;
+
+    return old.map((item) => (item.id === productId ? { ...item, is_favorite: isFavorite } : item));
   });
 };
