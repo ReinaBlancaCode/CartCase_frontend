@@ -7,14 +7,12 @@ import { type TScreenType } from '@/shared/types';
 import { CustomButton } from '@/shared/ui/button';
 import { Counter } from '@/shared/ui/counter';
 import { DeleteButton } from '@/shared/ui/delete-button';
-import { LikeButton } from '@/shared/ui/like-button';
 import styles from './productCardShort.module.scss';
 import { CartItem } from '@/entities/cart/model/types';
-
-import { useAddFavorite } from '@/features/favorite-actions/model/useAddFavorite';
-import { useDeleteFavorite } from '@/features/favorite-actions/model/useDeleteFavorite';
 import { DiscountBadge } from '@/shared/ui/discount-badge';
 import { useCart } from '@/entities/cart/api/useCart';
+import { FavoriteToggle } from '@/features/favorite-actions/ui/FavoriteToggle/FavoriteToggle';
+import { useGetFavorites } from '@/entities/favorite';
 
 export interface ProductCardShortProps {
   product: CartItem;
@@ -25,9 +23,7 @@ export interface ProductCardShortProps {
 
 export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) => {
   const { cart, removeItem } = useCart();
-  const { addFavoriteMutate, isFavorite } = useAddFavorite(product.product_id);
-  const { deleteFavoriteMutate } = useDeleteFavorite(product.product_id);
-
+  const { favorites } = useGetFavorites();
   const [screenOption, setScreenOption] = useState<TScreenType>(() => handleResize());
 
   const basketProducts = cart.cart_items;
@@ -39,6 +35,7 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
 
   const productId = product.product_id;
   const isOutOfStock = product.stock === 0;
+  const isFavorite = favorites?.some((item) => item.id === productId) ?? false;
 
   const isDesktop = screenOption === 'desktop';
   const isTablet = screenOption === 'tablet';
@@ -47,11 +44,6 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
   const showDesktopButtons = isDesktop;
   const showTabletCart = !isOutOfStock && (isTablet || isMobile);
   const showCartStatus = isOutOfStock || (!isOutOfStock && isDesktop);
-
-  const toggleLike = () => {
-    if (isFavorite) addFavoriteMutate();
-    deleteFavoriteMutate();
-  };
 
   const { onDecrement, onIncrement } = useCountActions(productId);
 
@@ -86,7 +78,7 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
   return (
     <div className={clsx(styles.productCard, isOutOfStock && styles.outOfStock)}>
       <div className={styles.productCardWrapper}>
-        <Link className={styles.productCardImage} to={`/${productId}`}>
+        <Link className={styles.productCardImage} to={`/product/${productId}`}>
           <img src={product.image} alt={product.name} />
 
           {!isOutOfStock && product.has_discount && (
@@ -99,15 +91,16 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
           {isOutOfStock && <div className={styles.outOfStockOverlay} />}
 
           {showMobileLike && (
-            <LikeButton
-              isLiked={isFavorite !== undefined && isFavorite}
-              onClick={toggleLike}
+            <FavoriteToggle
               className={clsx(
+                styles.toggleFavoriteGallery,
                 styles.productCardIconButton,
-                isFavorite && styles.isFavorite,
-                isOutOfStock && styles.outOfStock,
                 styles.aboveImg
               )}
+              productId={product.product_id}
+              isFavorite={isFavorite}
+              width={24}
+              height={24}
             />
           )}
         </Link>
@@ -180,13 +173,15 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
 
           {showDesktopButtons && (
             <div className={styles.productCardIconButtons}>
-              <LikeButton
-                isLiked={isFavorite ? true : false}
-                onClick={toggleLike}
-                className={clsx(styles.productCardIconButton, isOutOfStock && styles.outOfStock)}
+              <FavoriteToggle
+                className={clsx(styles.toggleFavoriteGallery, styles.productCardIconButton)}
+                productId={product.product_id}
+                isFavorite={isFavorite}
+                width={24}
+                height={24}
               />
               <DeleteButton
-                className={clsx(styles.productCardIconButton)}
+                className={clsx(styles.productCardIconButton, styles.deleteButton)}
                 onClick={() => removeItem(productId)}
               />
             </div>
@@ -198,13 +193,14 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
         <div className={styles.productCartStatusWrapper}>
           <div className={styles.productCartStatus}>
             <CustomButton
+              element={!isOutOfStock ? 'counter' : 'link'}
               disabled={isOutOfStock}
               aria-disabled={isOutOfStock}
-              aria-lable='Смотреть похожие товары'
+              aria-lable={isOutOfStock && 'Смотреть похожие товары'}
               className={clsx(styles.productCardButton, isOutOfStock && styles.outOfStock)}
               onClick={isOutOfStock ? onClick : undefined}
             >
-              {currentProduct && currentProduct.quantity > 1 && (
+              {currentProduct && currentProduct.quantity > 0 && (
                 <Counter
                   value={currentProduct.quantity}
                   maxValue={currentProduct.stock}

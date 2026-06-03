@@ -13,7 +13,7 @@ import { UndoToast } from '@/features/favorite-actions';
 import { FavoritesList } from '@/widgets/favorites-list';
 
 export const BasketPage = () => {
-  const { cart, clearCart } = useCart();
+  const { cart, clearCart, isSuccess } = useCart();
   const [similarById, setSimilarById] = useState<number | null>(null);
 
   const { favorites } = useGetFavorites();
@@ -27,7 +27,7 @@ export const BasketPage = () => {
 
   const onCleanBasket = () => clearCart();
 
-  if (!basketProducts || basketProducts.length === 0)
+  if (!isSuccess && (!basketProducts || basketProducts.length === 0))
     return (
       <>
         <div className={styles.basketEmptyList}>
@@ -56,6 +56,7 @@ export const BasketPage = () => {
           onClose={() => setSimilarById(null)}
         />
       )}
+
       <section className={styles.basketPageSection}>
         <div className={styles.basketListGroups}>
           {avaliableProducts && (
@@ -76,7 +77,7 @@ export const BasketPage = () => {
           )}
         </div>
 
-        <CartSummary />
+        {avaliableProducts.length > 0 && <CartSummary />}
       </section>
       {isToastVisible && (
         <ToastComponent

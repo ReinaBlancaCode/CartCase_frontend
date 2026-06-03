@@ -17,7 +17,7 @@ export const useCart = () => {
   const invalidateQueries = () => queryClient.invalidateQueries({ queryKey: ['cart'] });
 
   // ----- получение данных корзины ----- //
-  const { data: cart } = useSuspenseQuery({
+  const { data: cart, isSuccess } = useSuspenseQuery({
     queryKey: ['cart'],
     queryFn: getCart,
     gcTime: 1000 * 60 * 30,
@@ -68,6 +68,7 @@ export const useCart = () => {
 
   return {
     cart,
+    isSuccess,
     addItem: addItemToCart.mutate,
     updateCount: updateCartItemCount.mutate,
     removeItem: deleteCartItem.mutate,

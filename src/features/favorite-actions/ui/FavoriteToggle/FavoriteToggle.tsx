@@ -30,10 +30,21 @@ export const FavoriteToggle = memo(
     return (
       <LikeButton
         className={className}
-        onClick={() => toggleFavorite()}
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleFavorite();
+        }}
         isLiked={isFavorite}
         width={width}
         height={height}
+        onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleFavorite();
+          }
+        }}
       />
     );
   }

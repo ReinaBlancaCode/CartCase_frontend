@@ -10,7 +10,10 @@ export const useAddFavorite = (productId: number) => {
   const { mutate, data } = useMutation({
     mutationFn: () => addFavoriteReq(productId),
     mutationKey: queryKeys.favorites.add(productId),
-    onSuccess: () => syncProductFavoriteStatusInCache(queryClient, productId, true),
+    onSuccess: () => {
+      (syncProductFavoriteStatusInCache(queryClient, productId, true),
+        queryClient.invalidateQueries({ queryKey: ['favorites'] }));
+    },
   });
 
   return { isFavorite: data?.is_favorite, addFavoriteMutate: mutate };
