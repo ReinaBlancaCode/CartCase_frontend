@@ -41,6 +41,7 @@ export const useDeleteFavorite = (productId: number) => {
     onSuccess: () => {
       favoritesDeleteState.getState().completePendingDelete(productId); // Подтверждение удаления товара из избранного в UI с помощью функции из zustand
       syncProductFavoriteStatusInCache(queryClient, productId, false);
+      queryClient.invalidateQueries({ queryKey: ['favorites'] });
     },
 
     onError: (_, __, context) => {

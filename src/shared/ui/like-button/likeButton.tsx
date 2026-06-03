@@ -8,16 +8,17 @@ type TLikeButtonProps = {
   className?: string;
   styles?: React.CSSProperties;
   disabled?: boolean;
-  onClick: () => void;
-  onKeyDown?: () => void;
+  onClick: (e: React.MouseEvent<HTMLDivElement>) => void;
+  onKeyDown?: (e: React.KeyboardEvent<HTMLDivElement>) => void;
   width?: number;
   height?: number;
 };
 
 export const LikeButton: React.FC<TLikeButtonProps> = memo(
-  ({ isLiked, onClick, className, width, height, disabled }) => (
+  ({ isLiked, onClick, className, width, height, disabled, onKeyDown }) => (
     <div
       onClick={disabled ? undefined : onClick}
+      onKeyDown={disabled ? undefined : onKeyDown}
       className={clsx(styles.likeButton, isLiked && styles.isLiked, className)}
       role='button'
       tabIndex={disabled ? -1 : 0}

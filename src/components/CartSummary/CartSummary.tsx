@@ -8,10 +8,7 @@ import { CustomInput } from '@/shared/ui/Input/Input';
 import styles from './CartSummary.module.scss';
 import { useCart } from '@/entities/cart/api/useCart';
 
-
 export const CartSummary = () => {
-
- 
   const { cart, placeOrder } = useCart();
   const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
   const [isPromoShown, setIsPromoShown] = useState(false);
@@ -35,10 +32,10 @@ export const CartSummary = () => {
     }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const input = e.target.value;
-    const allowedChars = input.match(/[a-zA-Z0-9\p{P}\p{S}]/gu) || [];
+  const handleChange = (value: string) => {
+    const allowedChars = value.match(/[a-zA-Z0-9\p{P}\p{S}]/gu) || [];
     const cleanValue = allowedChars.join('');
+    
     if (cleanValue.length <= 10) {
       setPromoInputValue(cleanValue);
     }
@@ -78,7 +75,7 @@ export const CartSummary = () => {
         <CustomInput
           ref={promoInputRef}
           value={promoInputValue}
-          onChange={() => handleChange}
+          onChange={handleChange}
           type={'text'}
           placeholder='введите промокод'
         />
@@ -154,7 +151,11 @@ export const CartSummary = () => {
         <span>{finalSum.toLocaleString()} ₽</span>
       </div>
 
-      <CustomButton element={'button'} className={cn(styles.submitButton)} onClick={() => placeOrder()}>
+      <CustomButton
+        element={'button'}
+        className={cn(styles.submitButton)}
+        onClick={() => placeOrder()}
+      >
         Оформить заказ
       </CustomButton>
     </div>
