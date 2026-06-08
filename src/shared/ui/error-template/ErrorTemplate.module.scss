@@ -1,4 +1,5 @@
 .errorTemplate {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -9,10 +10,25 @@
 
 .wrapper {
   width: 100%;
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+
+  @include vp-767 {
+    flex-direction: column;
+  }
+}
+
+.illustration {
+  display: none;
+  width: 200px;
+  height: 128px;
+  margin-bottom: 28px;
+  filter: drop-shadow(0px 0px 25px rgba(255, 245, 154, 1));
+
+  @include vp-767 {
+    display: block;
+  }
 }
 
 .content {
@@ -20,36 +36,50 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: fluid(16px, 28px, 20px);
 }
 
 .title {
-  font-size: 200px;
+  font-size: fluid(120px, 176px, 200px);
   font-weight: 600;
   margin: 0;
   line-height: 0.8;
 }
 
 .description {
-  font-size: 20px;
+  font-size: fluid('-', 16px, 20px);
   font-weight: 600;
   margin: 0;
-  max-width: 300px;
+  max-width: fluid('-', 238px, 300px);
   text-align: center;
 }
 
 .illustrationLeft,
 .illustrationRight {
-  position: absolute;
-  top: 50%;
+  filter: drop-shadow(0px 0px 25px #fff59a);
+
+  @include vp-1023 {
+    position: fixed;
+    top: 34%;
+  }
+
+  @include vp-767 {
+    display: none;
+  }
 }
 
 .illustrationLeft {
-  transform: rotate(-25deg) translateY(-50%);
-  left: 12%;
+  margin-right: -20px;
+
+  @include vp-1023 {
+    left: fluid(-8%, -2%, 20%);
+  }
 }
 
 .illustrationRight {
-  transform: rotate(25deg) rotate3d(0, 1, 0, 180deg) translateY(-50%);
-  right: 12%;
+  margin-left: -20px;
+
+  @include vp-1023 {
+    right: fluid(-8%, -2%, 20%);
+  }
 }

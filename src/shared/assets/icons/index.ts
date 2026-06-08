@@ -28,3 +28,5 @@ export { default as Line } from './Line 17.svg?react';
 export { default as CloseButton } from './icon cross.svg?react';
 export { default as ArrowBackIcon } from './arrow-back.svg?react';
 export { default as SupportIcon } from './icon-support.svg?react';
+export { default as OrderSuccessIcon } from './order-success.svg?react';
+export { default as ErrorPageIcon } from './Vector.svg?react';
