@@ -1,0 +1,19 @@
+.notFoundPage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-grow: 1;
+  padding-bottom: 56px;
+}
+
+.returnBack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  background-color: transparent;
+  border: none;
+  font-weight: 600;
+  padding: 4px;
+  gap: 10px;
+}

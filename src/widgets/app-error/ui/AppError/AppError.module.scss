@@ -1,0 +1,64 @@
+.appError {
+  position: relative;
+  min-height: 100svh;
+
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+    background-image: url('../assets/waves.svg');
+    background-repeat: repeat-y;
+    background-size: 100%;
+
+    @include vp-1023 {
+      background-image: url('../assets/waves-tablet.svg');
+    }
+
+    @include vp-767 {
+      background-image: url('../assets/waves-mobile.svg');
+    }
+  }
+}
+
+.errorDescription {
+  position: absolute;
+  left: fluid(0px, 0px, 100px);
+  top: fluid(158px, 152px, 178px);
+  display: flex;
+  flex-direction: column;
+  gap: fluid(12px, 24px, 24px);
+  font-size: fluid(18px, 24px, 28px);
+  font-weight: 600;
+
+  @include vp-767 {
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+}
+
+.navActions {
+  position: absolute;
+  bottom: fluid(48px, 130px, 48px);
+  left: fluid(4px, 8px, 4px);
+  display: flex;
+  flex-direction: column;
+  gap: fluid(24px, 20px, 20px);
+  width: fit-content;
+}
+
+.navAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 16px;
+  gap: 10px;
+  border: none;
+  background-color: transparent;
+  width: fit-content;
+  padding: 4px;
+}

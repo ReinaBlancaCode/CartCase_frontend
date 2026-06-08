@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { queryKeys } from '@/shared/config';
+
 import { request } from '@/shared/api';
+import { queryKeys } from '@/shared/config';
+
 import { favoritesResponseSchema } from '../model/types';
 
 // Получение списка избранных товаров
