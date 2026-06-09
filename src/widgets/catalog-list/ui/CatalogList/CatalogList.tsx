@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import clsx from 'clsx';
 
@@ -10,7 +11,10 @@ import { type ProductCardType, ProductGrid, useProductsQuery } from '@/entities/
 import styles from './CatalogList.module.scss';
 
 export const CatalogList = () => {
-  const { products, isPending, isError, error, refetch } = useProductsQuery();
+  const [searchParams] = useSearchParams();
+  const { products, isPending, isError, error, refetch } = useProductsQuery(
+    searchParams.toString()
+  );
 
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
