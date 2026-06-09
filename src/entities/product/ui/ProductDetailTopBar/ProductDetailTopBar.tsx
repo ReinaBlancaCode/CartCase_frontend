@@ -1,18 +1,24 @@
+import { Link } from 'react-router-dom';
+
 import { ShareHoverIcon, ShareIcon } from '@/shared/assets/icons';
+import { ROUTES } from '@/shared/config';
 import { CustomButton } from '@/shared/ui/button';
+
 import styles from './ProductDetailTopBar.module.scss';
-import { ProductDetailTopBarProps } from './ProductDetailTopBar.props';
+import { type ProductDetailTopBarProps } from './ProductDetailTopBar.props';
 
 export const ProductDetailTopBar = ({ product, actions }: ProductDetailTopBarProps) => {
   return (
     <div className={styles.productDetailTopBar}>
       <div className={styles.breadcrumbs}>
-        <span className={styles.crumb}>главная</span>
+        <Link className={styles.crumb} to='/'>
+          главная
+        </Link>
 
-        {product.breadcrumbs.map(({ slug }) => (
-          <span className={styles.crumb} key={slug}>
+        {product.breadcrumbs.map(({ slug, id }) => (
+          <Link className={styles.crumb} to={`${ROUTES.catalog}?category_id=${id}`} key={id}>
             {slug}
-          </span>
+          </Link>
         ))}
       </div>
       <div className={styles.actions}>
