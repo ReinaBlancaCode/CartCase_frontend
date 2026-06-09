@@ -143,11 +143,13 @@ export const ProductCard = memo(({ product, isFiltersOpen, renderActions }: Prod
                 <span className={styles.productCard__ratings}>оценок</span>
               </div>
             </div>
+            
             <p
-              className={`styles.productCard__availability ${isLastInBasket ? styles['productCard__availability--last'] : ''}`}
+              className={`${styles.productCard__availability} ${isLastInBasket ? styles['productCard__availability--last'] : ''}`}
             >
               {isOutOfStock ? '0 в наличии' : `${product.stock} в наличии`}
             </p>
+
           </div>
           <CustomButton
             element={(isInBasket && !isOutOfStock) ? 'counter' : 'button'}

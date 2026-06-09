@@ -8,6 +8,22 @@ import { CustomInput } from '@/shared/ui/Input/Input';
 import styles from './CartSummary.module.scss';
 import { useCart } from '@/entities/cart/api/useCart';
 
+//моковые данные промокодов
+const promos = [
+  {
+    name: 'PROMO12345',
+    description: 'Скидка 15% при заказе от 2000 руб.',
+  },
+  {
+    name: 'ProMoCa25%',
+    description: 'Скидка 25% при заказе от 5000 руб.',
+  },
+  {
+    name: 'DCANDEL30%',
+    description: 'Скидка 30% при заказе товаров определенной категории',
+  },
+];
+
 export const CartSummary = () => {
   const { cart, placeOrder } = useCart();
   const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
@@ -100,6 +116,7 @@ export const CartSummary = () => {
         {appliedPromo && <span className={styles.promoCodeConfirm}>промокод применен</span>}
       </div>
 
+{/* отображаем список промокодов из моковых данных */}
       <div className={cn(styles.promoCodeList)}>
         <div className={cn(styles.flexSpaceBetween)}>
           <div className={cn(styles.promoCodeListHeader)}>
@@ -120,7 +137,7 @@ export const CartSummary = () => {
                   <div className={cn(styles.promoCodeListItem)}>
                     <span className={cn(styles.promoCodeListItemName)}>{promo.name}</span>
                     <span className={cn(styles.promoCodeListItemDiscription)}>
-                      {promo.discription}
+                      {promo.description}
                     </span>
                   </div>
                   <CustomButton
