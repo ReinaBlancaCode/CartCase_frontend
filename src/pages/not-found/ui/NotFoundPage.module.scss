@@ -1,12 +1,14 @@
 .notFoundPage {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   flex-grow: 1;
-  padding-bottom: 56px;
 }
 
 .returnBack {
+  position: absolute;
+  left: 0;
+  bottom: fluid(24px, 40px, 56px);
   display: flex;
   align-items: center;
   justify-content: center;

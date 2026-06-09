@@ -1,9 +1,7 @@
 @use 'sass:math';
 
-// Функция реализует плавное изменение CSS-значений между тремя контрольными точками (breakpoints):
-// 1. Mobile (<= 375px)
-// 2. Tablet (834px)
-// 3. Desktop (>= 1280px)
+// Функция реализует плавное изменение CSS-значений между тремя контрольными точками
+// Поддерживает передачу '-' для наследования значений
 @function fluid(
   $mobile-value,
   $tablet-value,
@@ -12,6 +10,22 @@
   $tablet-breakpoint: 834px,
   $desktop-breakpoint: 1280px
 ) {
+  
+  // 1. Обработка прочерков и наследование значений
+  @if $mobile-value == '-' {
+    $mobile-value: $tablet-value;
+  }
+  
+  @if $desktop-value == '-' {
+    $desktop-value: $tablet-value;
+  }
+  
+  @if $tablet-value == '-' {
+    // Если планшет не указан, берем мобильное значение (или десктопное, если мобильное тоже было '-')
+    $tablet-value: $mobile-value;
+  }
+
+  // 2. Основные вычисления (выполняются уже с гарантированными числами)
   $slope1: math.div($tablet-value - $mobile-value, $tablet-breakpoint - $mobile-breakpoint);
   $intercept1: $mobile-value - ($slope1 * $mobile-breakpoint);
   $line1: calc(#{$intercept1} + #{$slope1} * clamp($mobile-breakpoint, 100vw, $desktop-breakpoint));
