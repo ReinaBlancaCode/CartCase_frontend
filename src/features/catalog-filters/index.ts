@@ -1,2 +1,1 @@
-export { Filters } from './ui/filters/Filters';
-export { FiltersButton } from './ui/filters-button/FiltersButton';
+export { FilterToggle } from './ui/filter-toggle/FilterToggle';

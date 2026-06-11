@@ -1,0 +1,20 @@
+.catalogFilters {
+  &.open {
+    .toggle {
+      color: $primary-active;
+    }
+  }
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background-color: transparent;
+  padding: 0;
+  border: none;
+  font-size: fluid('-', 16px, 20px);
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
