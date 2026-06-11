@@ -1,0 +1,18 @@
+stages:
+  - validate
+
+lint_and_typecheck:
+  stage: validate
+  image: node:20-alpine 
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm run lint # Запуск линтера
+    - npx tsc --noEmit # Запуск проверки типов TypeScript
+  only:
+    - merge_requests
