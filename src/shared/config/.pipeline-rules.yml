@@ -1,9 +1,10 @@
 stages:
   - validate
+  - review
 
 lint_and_typecheck:
   stage: validate
-  image: node:20-alpine 
+  image: node:20-alpine
   cache:
     key:
       files:
@@ -14,5 +15,17 @@ lint_and_typecheck:
     - npm ci --cache .npm --prefer-offline
     - npm run lint # Запуск линтера
     - npx tsc --noEmit # Запуск проверки типов TypeScript
-  only:
-    - merge_requests
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+ai_review:
+  stage: review
+  image: codiumai/pr-agent:latest
+  script:
+    - python -m pr_agent.cli --pr_url=$CI_PROJECT_URL/-/merge_requests/$CI_MERGE_REQUEST_IID --action=review
+  variables:
+    git_provider: 'gitlab'
+    OPENAI_KEY: $OPENAI_API_KEY
+    GITLAB_PERSONAL_ACCESS_TOKEN: $GITLAB_TOKEN
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
