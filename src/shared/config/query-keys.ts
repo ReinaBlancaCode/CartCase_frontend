@@ -15,4 +15,5 @@ export const queryKeys = {
     catalog: ['products'],
     similar: (categoryId: number) => ['similar', categoryId],
   },
+  filtersData: ['filtersData'],
 } as const;
