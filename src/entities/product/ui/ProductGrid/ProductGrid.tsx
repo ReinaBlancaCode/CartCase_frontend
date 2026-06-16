@@ -1,8 +1,10 @@
+import { memo } from 'react';
+
 import clsx from 'clsx';
-import { type ProductCard as ProductCardType, type ProductCardList } from '../../model/types';
+
+import { type ProductCardList, type ProductCard as ProductCardType } from '../../model/types';
 import { ProductCard } from '../ProductCard/ProductCard';
 import styles from './ProductGrid.module.scss';
-import { memo } from 'react';
 
 export interface productGridProps {
   productsData: ProductCardList;
@@ -27,3 +29,5 @@ export const ProductGrid = memo(
     );
   }
 );
+
+ProductGrid.displayName = 'ProductGrid';

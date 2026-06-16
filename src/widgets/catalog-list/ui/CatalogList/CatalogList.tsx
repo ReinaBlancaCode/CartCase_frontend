@@ -1,13 +1,16 @@
 import { useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
+import clsx from 'clsx';
+
 import { FavoriteToggle } from '@/features/favorite-actions';
 
 import { type ProductCardType, ProductGrid, useProductsQuery } from '@/entities/product';
 
 import styles from './CatalogList.module.scss';
+import { type CatalogListProps } from './CatalogList.props';
 
-export const CatalogList = () => {
+export const CatalogList = ({ isFiltersOpen }: CatalogListProps) => {
   const [searchParams] = useSearchParams();
   const { products, isPending, isError, error, refetch } = useProductsQuery(
     searchParams.toString()
@@ -35,10 +38,20 @@ export const CatalogList = () => {
   }
 
   return (
-    <>
-      <div className={` ${styles['catalogLayout--open']}`}>
-        <ProductGrid productsData={products ?? []} renderActions={renderActions} />
-      </div>
-    </>
+    <div
+      className={clsx(styles.catalogLayout, {
+        [styles['catalogLayout--open']]: isFiltersOpen,
+      })}
+    >
+      {products && products?.length > 1 ? (
+        <ProductGrid
+          productsData={products}
+          renderActions={renderActions}
+          isFiltersOpen={isFiltersOpen}
+        />
+      ) : (
+        <span>Товары не найдены</span>
+      )}
+    </div>
   );
 };
