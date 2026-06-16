@@ -1,0 +1,60 @@
+.catalogFilters {
+  position: relative;
+  height: fit-content;
+  width: 0;
+  max-width: 268px;
+  margin-right: 0;
+  transition:
+    width 0.3s ease-out,
+    margin-right 0.3s ease-out;
+
+  @include vp-767 {
+    max-width: 100%;
+    transition: width 0s;
+  }
+
+  &.open {
+    width: 100%;
+    margin-right: 32px;
+
+    @include vp-767 {
+      margin-right: 0;
+    }
+
+    .toggle {
+      color: $primary-active;
+    }
+
+    .content {
+      opacity: 1;
+    }
+  }
+}
+
+.toggle {
+  position: absolute;
+  top: fluid(-58px, -70px, '-');
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background-color: transparent;
+  padding: 0;
+  border: none;
+  font-size: fluid('-', 16px, 20px);
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  opacity: 0;
+  min-width: 268px;
+  transition:
+    opacity 0.3s ease,
+    min-width 0.3s ease,
+    transform 0.3s ease;
+}
