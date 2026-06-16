@@ -1,10 +1,11 @@
-import { useId, useState } from 'react';
+import { useId } from 'react';
 
+import { useFilterParams } from '../../model/useFilterParams';
 import styles from './FilterToggle.module.scss';
 import { type FilterToggleProps } from './FilterToggle.props';
 
-export const FilterToggle = ({ label }: FilterToggleProps) => {
-  const [isChecked, setIsChecked] = useState(false);
+export const FilterToggle = ({ label, queryParam }: FilterToggleProps) => {
+  const { isChecked, handleChecked } = useFilterParams(queryParam);
   const inputId = useId();
 
   return (
@@ -16,9 +17,9 @@ export const FilterToggle = ({ label }: FilterToggleProps) => {
           type='checkbox'
           id={inputId}
           checked={isChecked}
-          onChange={(e) => setIsChecked(e.target.checked)}
+          onChange={handleChecked}
         />
-        <span className={styles.toggleCheckbox}></span>
+        <span className={styles.customToggleCheckbox}></span>
       </label>
     </div>
   );
