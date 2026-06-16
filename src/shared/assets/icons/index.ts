@@ -30,3 +30,5 @@ export { default as ArrowBackIcon } from './arrow-back.svg?react';
 export { default as SupportIcon } from './icon-support.svg?react';
 export { default as OrderSuccessIcon } from './order-success.svg?react';
 export { default as ErrorPageIcon } from './Vector.svg?react';
+export { default as FiltersIcon } from './icon-filters.svg?react';
+export { default as СhevronDownIcon } from './chevron-down.svg?react';

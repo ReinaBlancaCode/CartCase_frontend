@@ -1,26 +1,20 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import clsx from 'clsx';
 
-import { Filters, FiltersButton } from '@/features/catalog-filters';
 import { FavoriteToggle } from '@/features/favorite-actions';
 
 import { type ProductCardType, ProductGrid, useProductsQuery } from '@/entities/product';
 
 import styles from './CatalogList.module.scss';
+import { type CatalogListProps } from './CatalogList.props';
 
-export const CatalogList = () => {
+export const CatalogList = ({ isFiltersOpen }: CatalogListProps) => {
   const [searchParams] = useSearchParams();
   const { products, isPending, isError, error, refetch } = useProductsQuery(
     searchParams.toString()
   );
-
-  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
-
-  const toggleFilters = () => {
-    setIsFiltersOpen(!isFiltersOpen);
-  };
 
   const renderActions = useCallback(
     (product: ProductCardType) => (
@@ -44,28 +38,20 @@ export const CatalogList = () => {
   }
 
   return (
-    <>
-      <FiltersButton isOpen={isFiltersOpen} onClick={toggleFilters} />
-
-      <div
-        className={clsx(styles.catalogLayout, {
-          [styles['catalogLayout--open']]: isFiltersOpen,
-        })}
-      >
-        <aside
-          className={clsx(styles.filtersSidebar, {
-            [styles['filtersSidebar--open']]: isFiltersOpen,
-          })}
-        >
-          <Filters />
-        </aside>
-
+    <div
+      className={clsx(styles.catalogLayout, {
+        [styles['catalogLayout--open']]: isFiltersOpen,
+      })}
+    >
+      {products && products?.length > 1 ? (
         <ProductGrid
-          productsData={products ?? []}
-          isFiltersOpen={isFiltersOpen}
+          productsData={products}
           renderActions={renderActions}
+          isFiltersOpen={isFiltersOpen}
         />
-      </div>
-    </>
+      ) : (
+        <span>Товары не найдены</span>
+      )}
+    </div>
   );
 };

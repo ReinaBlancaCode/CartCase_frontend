@@ -1,0 +1,49 @@
+.filterToggle {
+  width: 100%;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.labelText {
+  font-size: fluid(20px, 16px, 20px);
+  font-weight: 600;
+  user-select: none;
+}
+
+.inputCheckbox:checked + .customToggleCheckbox {
+  background-color: $primary-active;
+
+  &::after {
+    transform: translate(20px, -50%);
+  }
+}
+
+.customToggleCheckbox {
+  width: 51px;
+  height: 31px;
+  background-color: $secondary;
+  border-radius: 24px;
+  position: relative;
+  transition: background-color 0.3s ease 0.1s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 27px;
+    height: 27px;
+    background-color: $base;
+    border-radius: 50%;
+    box-shadow:
+      0px 3px 8px rgba(0, 0, 0, 0.15),
+      0px 3px 1px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease;
+  }
+}

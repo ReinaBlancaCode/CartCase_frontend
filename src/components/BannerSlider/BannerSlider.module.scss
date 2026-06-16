@@ -1,21 +1,19 @@
 .sliderContainer {
   width: calc(100% + 112px);
   position: relative;
-  margin-block-start: 20px;
+  padding-top: fluid(20px, 12px, 20px);
   margin-left: -56px;
-  margin-bottom: 32px;
+
   overflow: hidden;
 
   @include vp-1023 {
     width: calc(100% + 64px);
     margin-left: -32px;
-    margin-block-start: 12px;
   }
 
   @include vp-767 {
     width: 100%;
     margin: 0;
-    margin-block-start: 20px;
   }
 }
 

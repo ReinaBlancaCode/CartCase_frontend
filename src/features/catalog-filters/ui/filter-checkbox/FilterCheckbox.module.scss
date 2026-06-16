@@ -1,0 +1,42 @@
+.filterCheckbox {
+  padding: 1px 0;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.inputCheckbox:checked + .customCheckbox {
+  border-color: $text;
+  &::after {
+    opacity: 1;
+  }
+}
+
+.customCheckbox {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 1px $text-secondary solid;
+  border-radius: 4px;
+  transition: border-color 0.2s ease;
+
+  &::after {
+    content: '';
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: $text;
+    border-radius: 2px;
+    width: 16px;
+    height: 16px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+}

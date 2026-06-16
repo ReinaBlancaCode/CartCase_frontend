@@ -1,0 +1,49 @@
+.accordion {
+  display: flex;
+  flex-direction: column;
+
+  &.open {
+    .chevronIcon {
+      transform: rotate(180deg);
+    }
+
+    .list {
+      max-height: 548px;
+      padding: 16px 0 0;
+    }
+  }
+}
+
+.heading {
+  font-size: fluid(20px, 16px, 20px);
+  user-select: none;
+}
+
+.trigger {
+  display: flex;
+  font-weight: 600;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+}
+
+.chevronIcon {
+  transition: transform 0.3s ease;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 0;
+  gap: 12px;
+  overflow: hidden;
+  transition:
+    max-height 0.3s ease-in-out,
+    padding 0.3s ease-in-out;
+}
