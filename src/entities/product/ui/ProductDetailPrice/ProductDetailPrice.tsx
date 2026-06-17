@@ -1,5 +1,5 @@
-import { ProductDetailPriceProps } from './ProductDetailPrice.props';
 import styles from './ProductDetailPrice.module.scss';
+import { type ProductDetailPriceProps } from './ProductDetailPrice.props';
 
 export const ProductDetailPrice = ({ price, oldPrice, isOutOfStock }: ProductDetailPriceProps) => {
   return !isOutOfStock ? (

@@ -2,6 +2,20 @@
   display: flex;
   flex-direction: column;
   row-gap: fluid(20px, 24px, 32px);
+
+  &.outOfStock {
+    .rating {
+      color: $text-secondary;
+
+      @include vp-767 {
+        color: $bage;
+      }
+
+      .iconStar {
+        color: inherit;
+      }
+    }
+  }
 }
 
 .pricingAndRating {
@@ -21,6 +35,10 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
+}
+
+.iconStar {
+  color: $bage;
 }
 
 .reviewsCount {

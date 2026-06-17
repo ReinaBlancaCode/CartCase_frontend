@@ -1,4 +1,4 @@
-import { ProductDetailed } from '../../model/types';
+import { type ProductDetailed } from '../../model/types';
 
 export interface ProductDetailSummaryProps {
   product: ProductDetailed;
