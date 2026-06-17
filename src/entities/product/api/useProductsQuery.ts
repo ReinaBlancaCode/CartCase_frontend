@@ -8,7 +8,7 @@ import { productCardListSchema } from '../model/types';
 export const useProductsQuery = (query: string) => {
   const { data, isPending, isError, error, refetch } = useQuery({
     queryFn: () => request(`/api/catalog/products${query ? `?${query}` : ''}`, productCardListSchema),
-    queryKey: [queryKeys.products, query],
+    queryKey: [queryKeys.products.catalog, query],
     staleTime: Infinity,
   });
 

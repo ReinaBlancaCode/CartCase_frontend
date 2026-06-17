@@ -19,7 +19,7 @@ export const syncProductFavoriteStatusInCache: SyncProductFavoriteStatusInCache 
   isFavorite
 ) => {
   // ----- Обновление данных в кэше у каталога товаров ----- //
-  queryClient.setQueryData<ProductCardList>(queryKeys.products.catalog, (old) => {
+  queryClient.setQueriesData<ProductCardList>({ queryKey: [queryKeys.products.catalog] }, (old) => {
     if (!old) return old;
 
     return old.map((item) => (item.id === productId ? { ...item, is_favorite: isFavorite } : item));
