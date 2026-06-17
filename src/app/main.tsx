@@ -20,6 +20,15 @@ const client = new QueryClient({
   },
 });
 
+// TypeScript only:
+declare global {
+  interface Window {
+    __TANSTACK_QUERY_CLIENT__: import('@tanstack/query-core').client;
+  }
+}
+
+window.__TANSTACK_QUERY_CLIENT__ = client;
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={client}>

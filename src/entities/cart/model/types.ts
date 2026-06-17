@@ -37,6 +37,7 @@ export const cartItemSchema = z.object({
   stock: z.number().default(0),
   is_available: z.boolean().default(true),
   is_critical_stock: z.boolean().default(true),
+  is_favorite: z.boolean(),
   availability_status: z.string(),
   can_checkout: z.boolean().default(true),
   is_problem: z.boolean().default(true),

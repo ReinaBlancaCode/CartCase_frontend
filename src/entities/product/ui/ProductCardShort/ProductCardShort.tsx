@@ -35,7 +35,7 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
 
   const productId = product.product_id;
   const isOutOfStock = product.stock === 0;
-  const isFavorite = favorites?.some((item) => item.id === productId) ?? false;
+  const isFavorite = product.is_favorite;
 
   const isDesktop = screenOption === 'desktop';
   const isTablet = screenOption === 'tablet';
