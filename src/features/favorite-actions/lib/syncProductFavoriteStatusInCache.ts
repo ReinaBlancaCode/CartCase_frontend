@@ -1,5 +1,6 @@
 import { type QueryClient } from '@tanstack/react-query';
 
+import { type CartSummary } from '@/entities/cart';
 import { type ProductCardList, type ProductDetailed } from '@/entities/product';
 
 import { queryKeys } from '@/shared/config';
@@ -36,5 +37,16 @@ export const syncProductFavoriteStatusInCache: SyncProductFavoriteStatusInCache 
     if (!old) return old;
 
     return old.map((item) => (item.id === productId ? { ...item, is_favorite: isFavorite } : item));
+  });
+
+  queryClient.setQueryData<CartSummary>(['cart'], (old) => {
+    if (!old) return old;
+
+    return {
+      ...old,
+      cart_items: old.cart_items.map((item) =>
+        item.product_id === productId ? { ...item, is_favorite: isFavorite } : item
+      ),
+    };
   });
 };
