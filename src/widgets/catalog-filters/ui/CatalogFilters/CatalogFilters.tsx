@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import clsx from 'clsx';
 
 import {
@@ -16,6 +17,11 @@ import { type CatalogFiltersProps } from './CatalogFilters.props';
 
 export const CatalogFilters = ({ isOpen, setIsOpen }: CatalogFiltersProps) => {
   const { filtersData } = useFiltersData(isOpen);
+  const [openCategories, setOpenCategories] = useState<Record<number, boolean>>({});
+
+  const handleCategoryCheckedChange = (categoryId: number, checked: boolean) => {
+    setOpenCategories((prev) => ({ ...prev, [categoryId]: checked }));
+  };
 
   return (
     <aside className={clsx(styles.catalogFilters, { [styles.open]: isOpen })}>
@@ -39,9 +45,21 @@ export const CatalogFilters = ({ isOpen, setIsOpen }: CatalogFiltersProps) => {
                   label={name}
                   key={id}
                   queryParam={{ name: 'category_id', value: id.toString() }}
+                  hasChevron
+                  onCheckedChange={(checked) => handleCategoryCheckedChange(id, checked)}
                 />
               ),
+              subcomponent: filtersData.subcategories
+                ?.filter((subcategory) => subcategory.parent_id === id)
+                .map((subcategory) => (
+                  <FilterCheckbox
+                    label={subcategory.name}
+                    key={subcategory.id}
+                    queryParam={{ name: 'subcategory_id', value: subcategory.id.toString() }}
+                  />
+                )),
               queryParam: 'category_id',
+              isSubOpen: !!openCategories[id],
             }))}
           />
 

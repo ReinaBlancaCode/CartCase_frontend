@@ -10,11 +10,21 @@
   user-select: none;
 }
 
-.inputCheckbox:checked + .customCheckbox {
-  border-color: $text;
-  &::after {
-    opacity: 1;
+.inputCheckbox:checked {
+  & ~ .chevronIcon {
+    transform: rotate(180deg);
   }
+
+  & ~ .customCheckbox {
+    border-color: $primary-active;
+    &::after {
+      opacity: 1;
+    }
+  }
+}
+
+.chevronIcon {
+  transition: transform 0.3s ease;
 }
 
 .customCheckbox {
@@ -32,7 +42,7 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-color: $text;
+    background-color: $primary-active;
     border-radius: 2px;
     width: 16px;
     height: 16px;

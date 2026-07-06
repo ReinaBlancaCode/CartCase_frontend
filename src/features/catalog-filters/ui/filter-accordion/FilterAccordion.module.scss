@@ -7,7 +7,7 @@
       transform: rotate(180deg);
     }
 
-    .list {
+    .list{
       max-height: 548px;
       padding: 16px 0 0;
     }
@@ -34,7 +34,8 @@
   transition: transform 0.3s ease;
 }
 
-.list {
+.list,
+.sublist {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -46,4 +47,11 @@
   transition:
     max-height 0.3s ease-in-out,
     padding 0.3s ease-in-out;
+}
+
+.sublist {
+  &.open {
+    max-height: 548px;
+    padding: 12px 0 0;
+  }
 }
