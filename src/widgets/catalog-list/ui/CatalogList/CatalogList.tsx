@@ -43,7 +43,7 @@ export const CatalogList = ({ isFiltersOpen }: CatalogListProps) => {
         [styles['catalogLayout--open']]: isFiltersOpen,
       })}
     >
-      {products && products?.length > 1 ? (
+      {products && products?.length > 0 ? (
         <ProductGrid
           productsData={products}
           renderActions={renderActions}

@@ -23,11 +23,23 @@ export const FilterAccordion = ({ title, items }: FilterAccordionProps) => {
         </button>
       </h3>
       <ul className={styles.list}>
-        {items.map((item, index) => (
-          <li className={styles.item} key={index}>
-            {item.component}
-          </li>
-        ))}
+        {items.map((item, index) => {
+          return (
+            <li className={styles.item} key={index}>
+              <div className={styles.componentWrapper}>{item.component}</div>
+
+              {item.subcomponent && (
+                <ul className={clsx(styles.sublist, { [styles.open]: item.isSubOpen })}>
+                  {item.subcomponent.map((subcomponent, subIndex) => (
+                    <li className={styles.subitem} key={subIndex}>
+                      <div className={styles.componentWrapper}>{subcomponent}</div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
