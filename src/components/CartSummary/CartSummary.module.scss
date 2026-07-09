@@ -1,5 +1,6 @@
 .basketSummary {
-  max-height: 587px;
+  //max-height: 587px;
+  height: 100%;
   width: 45.778%;
   padding: 24px;
   display: flex;
@@ -40,6 +41,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
   }
 }
 
@@ -128,6 +130,12 @@
       border-color: $success-active;
     }
   }
+
+  &.error {
+    & input {
+      border-color: #d50000;
+    }
+  }
 }
 
 .promoCodeConfirm {
@@ -139,6 +147,17 @@
   top: calc(100% + 4px);
   left: 16px;
   color: $success-active;
+}
+
+.promoCodeError {
+  position: absolute;
+  font-family: 'Manrope', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: calc(4 / 3);
+  top: calc(100% + 4px);
+  left: 16px;
+  color: #d50000;
 }
 
 .promoCode {

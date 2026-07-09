@@ -1,57 +1,72 @@
-import { useRef, useState } from 'react';
-import { modifyItemsWord } from '@/shared/lib/utils/modifyItemsWord';
-import { cn } from '@/shared/lib';
-import { CaretDown, CaretRight, DeletePromo, IconPromo, Line } from '@/shared/assets/icons';
-import { CustomButton } from '@/shared/ui/button/Button';
-import { CustomInput } from '@/shared/ui/Input/Input';
+import { useEffect, useRef, useState } from 'react';
 
-import styles from './CartSummary.module.scss';
 import { useCart } from '@/entities/cart/api/useCart';
 
-//моковые данные промокодов
-const promos = [
-  {
-    name: 'PROMO12345',
-    description: 'Скидка 15% при заказе от 2000 руб.',
-  },
-  {
-    name: 'ProMoCa25%',
-    description: 'Скидка 25% при заказе от 5000 руб.',
-  },
-  {
-    name: 'DCANDEL30%',
-    description: 'Скидка 30% при заказе товаров определенной категории',
-  },
-];
+import { CaretDown, CaretRight, DeletePromo, IconPromo, Line } from '@/shared/assets/icons';
+import { cn } from '@/shared/lib';
+import { modifyItemsWord } from '@/shared/lib/utils/modifyItemsWord';
+import { CustomInput } from '@/shared/ui/Input/Input';
+import { CustomButton } from '@/shared/ui/button/Button';
+
+import styles from './CartSummary.module.scss';
 
 export const CartSummary = () => {
-  const { cart, placeOrder } = useCart();
-  const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
+  const { cart, placeOrder, promoCodes, removePromo, applyPromo } = useCart();
+  // const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
+  //дублирует логику, делаем запрос на сервер и оттуда вытаскиваем текущий промокод
   const [isPromoShown, setIsPromoShown] = useState(false);
-  const [promoInputValue, setPromoInputValue] = useState('');
+  const [promoInputValue, setPromoInputValue] = useState(cart.promo_code ?? '');
+  const [isErrorPromo, setIsErrorPromo] = useState(false);
 
   const promoInputRef = useRef<HTMLInputElement>(null);
 
-  //const currentPromoData = promos.find((p) => p.name === appliedPromo);
+  const currentAppliedPromo = cart.promo_code;
 
-  const setInputPromo = (name: string) => {
-    setPromoInputValue(name);
+  //СИНХРОНИЗАЦИЯ: Чтобы инпут обновлялся, когда промокод применяется или удаляется
+  useEffect(() => {
+    setPromoInputValue(currentAppliedPromo ?? '');
+  }, [currentAppliedPromo]);
+
+  //применение промокода и отправка на бэк
+  const handleApplyPromo = (code: string) => {
+    applyPromo(code, {
+      onSuccess: () => {
+        setIsErrorPromo(false);
+      },
+      onError: (error) => {
+        console.error('Поймали ошибку:', error);
+        setIsErrorPromo(true);
+      },
+    });
   };
 
+  //удаление промокода и отправка на бэк
+  const handleRemovePromo = () => {
+    removePromo();
+    setPromoInputValue('');
+  };
+
+  // Переключение промокода из списка доступных
   const handleTogglePromo = (code: string) => {
-    if (appliedPromo === code) {
-      setAppliedPromo(null);
-      setInputPromo('');
+    // 1. Если текущий промокод совпадает с выбранным, удаляем его
+    if (currentAppliedPromo === code) {
+      handleRemovePromo();
     } else {
-      setAppliedPromo(code);
-      setInputPromo(code);
+      // 2. Иначе удаляем текущий промокод и применяем выбранный
+      handleRemovePromo();
+      handleApplyPromo(code);
     }
   };
 
+  //проверка промокода
+  const hasActivePromo = Boolean(cart?.promo_code);
+  console.log('hasActivePromo', hasActivePromo);
+
+  //ввод промокода input
   const handleChange = (value: string) => {
     const allowedChars = value.match(/[a-zA-Z0-9\p{P}\p{S}]/gu) || [];
     const cleanValue = allowedChars.join('');
-    
+
     if (cleanValue.length <= 10) {
       setPromoInputValue(cleanValue);
     }
@@ -83,11 +98,19 @@ export const CartSummary = () => {
         </div>
         <div className={cn(styles.infoPromo, styles.flexSpaceBetween)}>
           <span>Промокод</span>
-          <span>{appliedPromo ? `-${promoDiscountSum?.toLocaleString()} ₽` : 'не применен'}</span>
+          <span>
+            {currentAppliedPromo ? `-${promoDiscountSum?.toLocaleString()} ₽` : 'не применен'}
+          </span>
         </div>
       </div>
 
-      <div className={cn(styles.promoCodeInput, appliedPromo && styles.success)}>
+      <div
+        className={cn(
+          styles.promoCodeInput,
+          currentAppliedPromo && styles.success,
+          isErrorPromo && styles.error
+        )}
+      >
         <CustomInput
           ref={promoInputRef}
           value={promoInputValue}
@@ -95,14 +118,13 @@ export const CartSummary = () => {
           type={'text'}
           placeholder='введите промокод'
         />
-        {appliedPromo ? (
+        {currentAppliedPromo ? (
           <DeletePromo
             width={24}
             height={24}
             className={cn(styles.promoCodeInputButton)}
             onClick={() => {
-              setInputPromo('');
-              setAppliedPromo(null);
+              handleRemovePromo();
             }}
           />
         ) : (
@@ -110,13 +132,16 @@ export const CartSummary = () => {
             width={24}
             height={24}
             className={cn(styles.promoCodeInputButton)}
-            onClick={() => {}}
+            onClick={() => {
+              handleApplyPromo(promoInputValue);
+            }}
           />
         )}
-        {appliedPromo && <span className={styles.promoCodeConfirm}>промокод применен</span>}
+        {currentAppliedPromo && <span className={styles.promoCodeConfirm}>промокод применен</span>}
+        {isErrorPromo && <span className={styles.promoCodeError}>промокод недействителен</span>}
       </div>
 
-{/* отображаем список промокодов из моковых данных */}
+      {/* отображаем список промокодов */}
       <div className={cn(styles.promoCodeList)}>
         <div className={cn(styles.flexSpaceBetween)}>
           <div className={cn(styles.promoCodeListHeader)}>
@@ -130,14 +155,14 @@ export const CartSummary = () => {
         </div>
         {isPromoShown && (
           <div className={cn(styles.promoCodeRegister)}>
-            {promos.map((promo) => {
-              const isCurrentAdded = appliedPromo === promo.name;
+            {promoCodes.map((promo) => {
+              const isCurrentAdded = currentAppliedPromo === promo.code;
               return (
-                <div key={promo.name} className={cn(styles.promoCodeRegisterItem)}>
+                <div key={promo.code} className={cn(styles.promoCodeRegisterItem)}>
                   <div className={cn(styles.promoCodeListItem)}>
-                    <span className={cn(styles.promoCodeListItemName)}>{promo.name}</span>
+                    <span className={cn(styles.promoCodeListItemName)}>{promo.code}</span>
                     <span className={cn(styles.promoCodeListItemDiscription)}>
-                      {promo.description}
+                      {promo.discount_label}
                     </span>
                   </div>
                   <CustomButton
@@ -145,7 +170,7 @@ export const CartSummary = () => {
                     element={'promoCode'}
                     className={cn(styles.promoCodeListItemButton)}
                     onClick={() => {
-                      handleTogglePromo(promo.name);
+                      handleTogglePromo(promo.code);
                     }}
                   >
                     {isCurrentAdded ? 'Применен' : 'Применить'}

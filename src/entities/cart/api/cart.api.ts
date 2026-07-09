@@ -1,6 +1,10 @@
-import { cartSummarySchema, orderResponseSchema } from "@/entities/cart/model/types";
-import { request } from "@/shared/api";
+import {
+  cartSummarySchema,
+  orderResponseSchema,
+  promoCodeListResponseSchema,
+} from '@/entities/cart/model/types';
 
+import { request } from '@/shared/api';
 
 export type TNewItem = {
   product_id: number;
@@ -41,11 +45,26 @@ export function clearCart() {
   });
 }
 
+export function allPromoCodes() {
+  return request('/api/cart/promo-codes', promoCodeListResponseSchema, {
+    method: 'GET',
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
 export function applyPromo(code: string) {
   return request('/api/cart/promo-code', cartSummarySchema, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(code),
+    body: JSON.stringify({ code }),
+  });
+}
+
+//удалить промокод из корзины
+export function removePromo() {
+  return request('/api/cart/promo-code', cartSummarySchema, {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' },
   });
 }
 
