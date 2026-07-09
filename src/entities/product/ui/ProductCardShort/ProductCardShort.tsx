@@ -5,8 +5,8 @@ import clsx from 'clsx';
 
 import { FavoriteToggle } from '@/features/favorite-actions/ui/FavoriteToggle/FavoriteToggle';
 
-import { useCart } from '@/entities/cart/api/useCart';
 import type { CartItem } from '@/entities/cart';
+import { useCart } from '@/entities/cart/api/useCart';
 
 import { useCountActions } from '@/shared/lib/hooks/useCountActions';
 import { handleResize } from '@/shared/lib/utils/handleResize';
@@ -199,7 +199,7 @@ export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) =>
               element={!isOutOfStock ? 'counter' : 'link'}
               disabled={isOutOfStock}
               aria-disabled={isOutOfStock}
-              aria-lable={isOutOfStock && 'Смотреть похожие товары'}
+              aria-label={isOutOfStock && 'Смотреть похожие товары'}
               className={clsx(styles.productCardButton, isOutOfStock && styles.outOfStock)}
               onClick={isOutOfStock ? onClick : undefined}
             >

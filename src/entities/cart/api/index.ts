@@ -5,6 +5,6 @@ export {
   deleteItemFromCart,
   clearCart,
   applyPromo,
-  palceOrder,
+  placeOrder,
   type TNewItem,
 } from './cart.api';

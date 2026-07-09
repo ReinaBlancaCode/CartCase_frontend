@@ -68,7 +68,7 @@ export function removePromo() {
   });
 }
 
-export function palceOrder() {
+export function placeOrder() {
   return request('/api/cart/checkout', orderResponseSchema, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

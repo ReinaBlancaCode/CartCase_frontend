@@ -1,26 +1,31 @@
+import { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 
 import {
-  TNewItem,
+  type TNewItem,
   addItem,
   allPromoCodes,
   applyPromo,
   clearCart,
   deleteItemFromCart,
   getCart,
-  palceOrder,
+  placeOrder as placeOrderRequest,
   removePromo,
   updateItemQuantity,
 } from './cart.api';
 
+let isCheckoutInFlight = false;
+
 export const useCart = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const invalidateQueries = () => {
-    queryClient.invalidateQueries({ queryKey: ['cart'] });
-    queryClient.invalidateQueries({ queryKey: ['cart', 'promo-codes'] });
+  const isPlacingOrderRef = useRef(false);
+
+  const invalidateQueries = async () => {
+    await queryClient.invalidateQueries({ queryKey: ['cart'] });
+    await queryClient.invalidateQueries({ queryKey: ['cart', 'promo-codes'] });
   };
   // const invalidateQueries = () => queryClient.invalidateQueries({ queryKey: ['cart'] });
 
@@ -83,16 +88,30 @@ export const useCart = () => {
 
   // ----- разместить заказ ----- //
   const placeFinalOrder = useMutation({
-    mutationFn: () => palceOrder(),
+    mutationFn: () => placeOrderRequest(),
     onSuccess: (data) => {
       const orderNumber = data.id;
+      isCheckoutInFlight = false;
+      isPlacingOrderRef.current = false;
       void invalidateQueries();
       void navigate(`/order-success/${orderNumber}`);
     },
     onError: (error) => {
+      isCheckoutInFlight = false;
+      isPlacingOrderRef.current = false;
       console.error('Ошибка при размещении заказа:', error);
     },
   });
+
+  const placeOrder = () => {
+    if (isCheckoutInFlight || isPlacingOrderRef.current || placeFinalOrder.isPending) {
+      return;
+    }
+
+    isCheckoutInFlight = true;
+    isPlacingOrderRef.current = true;
+    placeFinalOrder.mutate();
+  };
 
   return {
     cart,
@@ -104,7 +123,8 @@ export const useCart = () => {
     clearCart: clearAllItems.mutate,
     applyPromo: applyPromoCode.mutate,
     removePromo: removePromoCode.mutate,
-    placeOrder: placeFinalOrder.mutate,
+    placeOrder,
+    isPlacingOrder: placeFinalOrder.isPending,
     promoCodes: promoCodesData?.promo_codes || [],
   };
 };
