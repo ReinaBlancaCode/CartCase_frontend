@@ -115,5 +115,36 @@ export const orderResponseSchema = z.object({
   items: orderResponseItemSchema.array(),
 });
 
+// Схема для категорий внутри промокода
+const promoCategorySchema = z.object({
+  id: z.number(),
+  name: z.string(),
+});
+
+// Схема для одного промокода (PromoCodeItemResponse)
+const promoCodeItemSchema = z.object({
+  code: z.string(),
+  description: z.string().nullable(),
+  discount_type: z.enum(['percent', 'fixed']),
+  discount_value: z.number(),
+  discount_label: z.string(),
+  min_order_amount: z.number().nullable(),
+  active_until: z.string().nullable(), // даты обычно приходят строкой (например, "2026-07-31")
+  scope_type: z.enum(['order', 'category']),
+  categories: z.array(promoCategorySchema),
+  is_applied: z.boolean(),
+  can_apply: z.boolean(),
+  discount_amount: z.number(),
+  status: z
+    .enum(['applicable', 'applied', 'conditions_not_met', 'blocked_by_active_promo'])
+    .or(z.string()),
+  message: z.string().nullable(),
+});
+
+// Финальная схема ответа бэкенда (PromoCodeListResponse)
+export const promoCodeListResponseSchema = z.object({
+  promo_codes: z.array(promoCodeItemSchema),
+});
+
 export type CartItem = z.infer<typeof cartItemSchema>;
 export type CartSummary = z.infer<typeof cartSummarySchema>;

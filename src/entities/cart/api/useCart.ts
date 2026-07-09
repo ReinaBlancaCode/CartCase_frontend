@@ -1,26 +1,44 @@
+import { useNavigate } from 'react-router-dom';
+
+import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+
 import {
+  TNewItem,
   addItem,
+  allPromoCodes,
+  applyPromo,
   clearCart,
   deleteItemFromCart,
   getCart,
-  updateItemQuantity,
-  applyPromo,
   palceOrder,
-  TNewItem,
+  removePromo,
+  updateItemQuantity,
 } from '@/entities/cart/api/cart.api';
-import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
 
 export const useCart = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const invalidateQueries = () => queryClient.invalidateQueries({ queryKey: ['cart'] });
+  const invalidateQueries = () => {
+    queryClient.invalidateQueries({ queryKey: ['cart'] });
+    queryClient.invalidateQueries({ queryKey: ['cart', 'promo-codes'] });
+  };
+  // const invalidateQueries = () => queryClient.invalidateQueries({ queryKey: ['cart'] });
 
   // ----- получение данных корзины ----- //
-  const { data: cart, isSuccess, isLoading } = useSuspenseQuery({
+  const {
+    data: cart,
+    isSuccess,
+    isLoading,
+  } = useSuspenseQuery({
     queryKey: ['cart'],
     queryFn: getCart,
     gcTime: 1000 * 60 * 30,
+  });
+
+  // ----- получение всех доступных промокодов ----- //
+  const { data: promoCodesData, isLoading: isPromoLoading } = useQuery({
+    queryKey: ['cart', 'promo-codes'],
+    queryFn: () => allPromoCodes(),
   });
 
   // ----- добавление первой единицы определенного товара в корзину ----- //
@@ -51,6 +69,16 @@ export const useCart = () => {
   const applyPromoCode = useMutation({
     mutationFn: (code: string) => applyPromo(code),
     onSuccess: invalidateQueries,
+    onError: (error) => {
+      console.error('Ошибка при применении промокода:', error);
+    },
+    throwOnError: false,
+  });
+
+  // ----- удалить промокод из корзины ----- //
+  const removePromoCode = useMutation({
+    mutationFn: () => removePromo(),
+    onSuccess: invalidateQueries,
   });
 
   // ----- разместить заказ ----- //
@@ -69,12 +97,14 @@ export const useCart = () => {
   return {
     cart,
     isSuccess,
-    isLoading,
+    isLoading: isLoading || isPromoLoading,
     addItem: addItemToCart.mutate,
     updateCount: updateCartItemCount.mutate,
     removeItem: deleteCartItem.mutate,
     clearCart: clearAllItems.mutate,
     applyPromo: applyPromoCode.mutate,
+    removePromo: removePromoCode.mutate,
     placeOrder: placeFinalOrder.mutate,
+    promoCodes: promoCodesData?.promo_codes || [],
   };
 };
