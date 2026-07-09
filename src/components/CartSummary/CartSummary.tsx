@@ -11,14 +11,16 @@ import { CustomButton } from '@/shared/ui/button/Button';
 import styles from './CartSummary.module.scss';
 
 export const CartSummary = () => {
-  const { cart, placeOrder, promoCodes, removePromo, applyPromo } = useCart();
+  const { cart, placeOrder, isPlacingOrder, promoCodes, removePromo, applyPromo } = useCart();
   // const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
   //дублирует логику, делаем запрос на сервер и оттуда вытаскиваем текущий промокод
   const [isPromoShown, setIsPromoShown] = useState(false);
   const [promoInputValue, setPromoInputValue] = useState(cart.promo_code ?? '');
   const [isErrorPromo, setIsErrorPromo] = useState(false);
+  const [isOrderSubmitting, setIsOrderSubmitting] = useState(false);
 
   const promoInputRef = useRef<HTMLInputElement>(null);
+  const isOrderSubmittingRef = useRef(false);
 
   const currentAppliedPromo = cart.promo_code;
 
@@ -60,7 +62,6 @@ export const CartSummary = () => {
 
   //проверка промокода
   const hasActivePromo = Boolean(cart?.promo_code);
-  console.log('hasActivePromo', hasActivePromo);
 
   //ввод промокода input
   const handleChange = (value: string) => {
@@ -74,6 +75,16 @@ export const CartSummary = () => {
 
   const promoDiscountSum = cart.promo_discount_amount;
   const finalSum = cart.total_amount ?? 0;
+
+  const handlePlaceOrder = () => {
+    if (isOrderSubmittingRef.current || isOrderSubmitting || isPlacingOrder) {
+      return;
+    }
+
+    isOrderSubmittingRef.current = true;
+    setIsOrderSubmitting(true);
+    placeOrder();
+  };
 
   return (
     <div className={cn(styles.basketSummary)}>
@@ -200,7 +211,9 @@ export const CartSummary = () => {
       <CustomButton
         element={'button'}
         className={cn(styles.submitButton)}
-        onClick={() => placeOrder()}
+        onClick={handlePlaceOrder}
+        type='button'
+        disabled={isOrderSubmitting || isPlacingOrder}
       >
         Оформить заказ
       </CustomButton>
