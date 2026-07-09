@@ -1,18 +1,22 @@
-import { Link } from 'react-router-dom';
-import clsx from 'clsx';
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+
+import clsx from 'clsx';
+
+import { FavoriteToggle } from '@/features/favorite-actions/ui/FavoriteToggle/FavoriteToggle';
+
+import { useCart } from '@/entities/cart/api/useCart';
+import type { CartItem } from '@/entities/cart';
+
 import { useCountActions } from '@/shared/lib/hooks/useCountActions';
 import { handleResize } from '@/shared/lib/utils/handleResize';
 import { type TScreenType } from '@/shared/types';
 import { CustomButton } from '@/shared/ui/button';
 import { Counter } from '@/shared/ui/counter';
 import { DeleteButton } from '@/shared/ui/delete-button';
-import styles from './productCardShort.module.scss';
-import { CartItem } from '@/entities/cart/model/types';
 import { DiscountBadge } from '@/shared/ui/discount-badge';
-import { useCart } from '@/entities/cart/api/useCart';
-import { FavoriteToggle } from '@/features/favorite-actions/ui/FavoriteToggle/FavoriteToggle';
-import { useGetFavorites } from '@/entities/favorite';
+
+import styles from './productCardShort.module.scss';
 
 export interface ProductCardShortProps {
   product: CartItem;
@@ -23,7 +27,6 @@ export interface ProductCardShortProps {
 
 export const ProductCardShort = ({ product, onClick }: ProductCardShortProps) => {
   const { cart, removeItem } = useCart();
-  const { favorites } = useGetFavorites();
   const [screenOption, setScreenOption] = useState<TScreenType>(() => handleResize());
 
   const basketProducts = cart.cart_items;

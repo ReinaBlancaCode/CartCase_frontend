@@ -13,7 +13,7 @@ import {
   palceOrder,
   removePromo,
   updateItemQuantity,
-} from '@/entities/cart/api/cart.api';
+} from './cart.api';
 
 export const useCart = () => {
   const navigate = useNavigate();
@@ -86,8 +86,8 @@ export const useCart = () => {
     mutationFn: () => palceOrder(),
     onSuccess: (data) => {
       const orderNumber = data.id;
-      invalidateQueries();
-      navigate(`/order-success/${orderNumber}`);
+      void invalidateQueries();
+      void navigate(`/order-success/${orderNumber}`);
     },
     onError: (error) => {
       console.error('Ошибка при размещении заказа:', error);

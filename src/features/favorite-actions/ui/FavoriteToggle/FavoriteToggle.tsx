@@ -12,8 +12,8 @@ export const FavoriteToggle = memo(
     productId,
     className,
     isFavorite,
-    width = 21,
-    height = 18,
+    width = 24,
+    height = 24,
     onOpenToast,
   }: ToggleFavoriteProps) => {
     const { addFavoriteMutate } = useAddFavorite(productId); // хук для добавления товара в избранное

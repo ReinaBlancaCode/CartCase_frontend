@@ -1,10 +1,10 @@
+import { request } from '@/shared/api';
+
 import {
   cartSummarySchema,
   orderResponseSchema,
   promoCodeListResponseSchema,
-} from '@/entities/cart/model/types';
-
-import { request } from '@/shared/api';
+} from '../model/types';
 
 export type TNewItem = {
   product_id: number;
