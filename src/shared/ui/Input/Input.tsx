@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+
 import styles from './Input.module.scss';
 
 type CustomInputProps = {
@@ -12,6 +13,7 @@ type CustomInputProps = {
 
   /** Если это иконка-кнопка (например, проверить промокод) */
   actionIcon?: React.ReactNode;
+  disabled: boolean;
   onActionClick?: () => void;
 };
 
@@ -34,7 +36,7 @@ export const CustomInput = forwardRef<HTMLInputElement, CustomInputProps>(
 
         {/* Если промокод (иконка-кнопка) */}
         {actionIcon && onActionClick && (
-          <button type="button" className={styles.customInput__action} onClick={onActionClick}>
+          <button type='button' className={styles.customInput__action} onClick={onActionClick}>
             {actionIcon}
           </button>
         )}
@@ -42,3 +44,5 @@ export const CustomInput = forwardRef<HTMLInputElement, CustomInputProps>(
     );
   }
 );
+
+CustomInput.displayName = 'CustomInput';

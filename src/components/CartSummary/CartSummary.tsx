@@ -94,12 +94,16 @@ export const CartSummary = () => {
         <div className={cn(styles.infoDiscount, styles.flexSpaceBetween)}>
           <span>Скидка</span>
 
-          <span> {(cart.product_discount_amount?.toLocaleString() ?? 0) + ' ₽'}</span>
+          <span>
+            {cart.product_discount_amount !== 0
+              ? `-${cart.product_discount_amount?.toLocaleString()} ₽`
+              : '0 ₽'}
+          </span>
         </div>
         <div className={cn(styles.infoPromo, styles.flexSpaceBetween)}>
           <span>Промокод</span>
           <span>
-            {currentAppliedPromo ? `-${promoDiscountSum?.toLocaleString()} ₽` : 'не применен'}
+            {promoDiscountSum !== 0 ? `-${promoDiscountSum?.toLocaleString()} ₽` : 'не применен'}
           </span>
         </div>
       </div>
