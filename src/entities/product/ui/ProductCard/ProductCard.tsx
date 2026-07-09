@@ -1,15 +1,48 @@
-import clsx from 'clsx';
-import { useCallback, memo } from 'react';
+import { memo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
+
+
+
+import clsx from 'clsx';
+
+
+
+import { useCart } from '@/entities/cart/api/useCart';
+
+
+
+import { IconStar } from '@/shared/assets/icons';
 import { ROUTES } from '@/shared/config';
 import { useCountActions } from '@/shared/lib/hooks/useCountActions';
-import { IconStar } from '@/shared/assets/icons';
 import { CustomButton } from '@/shared/ui/button';
 import { Counter } from '@/shared/ui/counter';
 import { DiscountBadge } from '@/shared/ui/discount-badge';
+
+
+
 import { type ProductCard as ProductCardType } from '../../model/types';
 import styles from './ProductCard.module.scss';
-import { useCart } from '@/entities/cart/api/useCart';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 export interface ProductCardProps {
   product: ProductCardType;
@@ -55,7 +88,11 @@ export const ProductCard = memo(({ product, isFiltersOpen, renderActions }: Prod
   return (
     <>
       <div
-        className={clsx(styles.productCard, isFiltersOpen && styles['productCard--filtersOpen'])}
+        className={clsx(
+          styles.productCard,
+          isFiltersOpen && styles['productCard--filtersOpen'],
+          isOutOfStock && styles['outOfStock']
+        )}
       >
         {renderActions && renderActions(product)}
 
@@ -143,16 +180,15 @@ export const ProductCard = memo(({ product, isFiltersOpen, renderActions }: Prod
                 <span className={styles.productCard__ratings}>оценок</span>
               </div>
             </div>
-            
+
             <p
               className={`${styles.productCard__availability} ${isLastInBasket ? styles['productCard__availability--last'] : ''}`}
             >
               {isOutOfStock ? '0 в наличии' : `${product.stock} в наличии`}
             </p>
-
           </div>
           <CustomButton
-            element={(isInBasket && !isOutOfStock) ? 'counter' : 'button'}
+            element={isInBasket && !isOutOfStock ? 'counter' : 'button'}
             width={'full'}
             height={'default'}
             onClick={handleAddToCart}
@@ -186,3 +222,5 @@ export const ProductCard = memo(({ product, isFiltersOpen, renderActions }: Prod
     </>
   );
 });
+
+ProductCard.displayName = 'ProductCard';

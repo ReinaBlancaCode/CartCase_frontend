@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { useCart } from '@/entities/cart/api/useCart';
+import { useCart } from '@/entities/cart';
 
 import { CaretDown, CaretRight, DeletePromo, IconPromo, Line } from '@/shared/assets/icons';
 import { cn } from '@/shared/lib';
