@@ -55,7 +55,7 @@ export const CatalogFilters = ({ isOpen, setIsOpen }: CatalogFiltersProps) => {
                   <FilterCheckbox
                     label={subcategory.name}
                     key={subcategory.id}
-                    queryParam={{ name: 'subcategory_id', value: subcategory.id.toString() }}
+                    queryParam={{ name: 'category_id', value: subcategory.id.toString() }}
                   />
                 )),
               queryParam: 'category_id',
